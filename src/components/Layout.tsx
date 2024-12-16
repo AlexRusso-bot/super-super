@@ -1,8 +1,8 @@
-import { DynamicModule } from './DynamicModule'
+import { DynamicModule } from '$utils'
 
 export const Layout = () => (
-  <>
-      <DynamicModule path="header" />
-      <DynamicModule path="body" />
-  </>
+	<>
+		<header>Header</header>
+		<DynamicModule path="timesheet" />
+	</>
 )
