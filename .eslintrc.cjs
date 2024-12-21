@@ -4,4 +4,7 @@ module.exports = {
 	},
 	extends: ['@atomazing-org/eslint-config'],
 	ignorePatterns: ['.eslintrc.cjs'],
+	rules: {
+		'import/no-unresolved': ['error', { ignore: ['telegram-web-app'] }],
+	},
 }

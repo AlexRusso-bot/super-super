@@ -1,10 +1,9 @@
-import react from '@vitejs/plugin-react-swc'
+import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import externalize from 'vite-plugin-externalize-dependencies'
 import tsconfigPaths from 'vite-tsconfig-paths'
 
 import type { UserConfig } from 'vite'
-
-const mode = process.env.NODE_ENV ? JSON.stringify(process.env.NODE_ENV) : 'production'
 
 const previewServer = {
 	port: 3030,
@@ -13,22 +12,17 @@ const previewServer = {
 	},
 } as const satisfies UserConfig['preview']
 
+const external = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'telegram-web-app']
+
 // https://vitejs.dev/config/
 export default defineConfig({
-	mode,
-	define: {
-		'process.env.NODE_ENV': mode,
-	},
-	plugins: [react(), tsconfigPaths()],
+	plugins: [react(), tsconfigPaths(), externalize({ externals: external })],
+	esbuild: { jsxDev: false },
 	build: {
 		target: 'esnext',
 		minify: false,
-		modulePreload: {
-			polyfill: false,
-		},
-		rollupOptions: {
-			external: ['react', 'react-dom/client'],
-		},
+		modulePreload: { polyfill: false },
+		rollupOptions: { external },
 	},
 	preview: previewServer,
 })

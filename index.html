@@ -11,15 +11,21 @@
 		<script type="importmap">
 			{
 				"imports": {
-					"react": "/react.js",
-					"react-dom/client": "./react-dom-client.js"
+					"react": "./deps/react.js",
+					"react/jsx-runtime": "./deps/jsx-runtime.js",
+					"react-dom": "./deps/react-dom.js",
+					"react-dom/client": "./deps/react-dom-client.js",
+					"scheduler": "./deps/scheduler.js",
+					"telegram-web-app": "./deps/telegram-web-app.js"
 				}
 			}
 		</script>
-		<link rel="modulepreload" href="/react.js" />
-		<link rel="modulepreload" href="/react-dom-client.js" />
-		<link rel="modulepreload" href="/react-dom.js" />
-		<link rel="modulepreload" href="/scheduler.js" />
+		<link rel="modulepreload" href="./deps/jsx-runtime.js" />
+		<link rel="modulepreload" href="./deps/react.js" />
+		<link rel="modulepreload" href="./deps/react-dom-client.js" />
+		<link rel="modulepreload" href="./deps/react-dom.js" />
+		<link rel="modulepreload" href="./deps/scheduler.js" />
+		<link rel="modulepreload" href="./deps/telegram-web-app.js" />
 		<script src="./src/index.tsx" type="module"></script>
 	</head>
 	<body style="height: 100%">
