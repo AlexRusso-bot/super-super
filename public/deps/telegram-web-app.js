@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/filename-case -- okay for public scripts */
 const loadTelegramWebAppScript = () => {
 	const { resolve, promise, reject } = Promise.withResolvers()
 

@@ -30,8 +30,7 @@ export const DynamicModuleImporter = ({
 	path,
 	props,
 }: DynamicModuleImporterProps) => {
-	const jsPath = `/${path}.js`
-	const ModuleComponent = useMemo(() => lazy(() => import(/* @vite-ignore */ jsPath)), [jsPath])
+	const ModuleComponent = useMemo(() => lazy(() => import(/* @vite-ignore */ path)), [path])
 
 	return (
 		<Suspense fallback={loadingFallback}>

@@ -1,14 +1,15 @@
 {
 	"name": "@super-app-module/host",
-	"version": "1.0.0",
+	"version": "0.0.1",
 	"description": "Host app",
 	"type": "module",
 	"files": [
-		"/dist"
+		"dist"
 	],
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
+		"build:dev": "vite build --mode dev-release",
 		"preview": "vite preview",
 		"preview:watch": "concurrently \"vite preview -l silent\" \"vite build --watch\"",
 		"format": "npm run format:eslint && npm run format:prettier",
