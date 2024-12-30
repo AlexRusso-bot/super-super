@@ -1,48 +1,33 @@
 {
-	"name": "@super-app-module/host",
-	"version": "0.0.1",
-	"description": "Host app",
-	"type": "module",
-	"files": [
-		"dist"
+	"name": "atomazing-org",
+	"version": "1.0.0",
+	"description": "Super app monorepo",
+	"private": true,
+	"workspaces": [
+		"host",
+		"packages/*"
 	],
 	"scripts": {
-		"dev": "vite",
-		"build": "vite build",
-		"build:dev": "vite build --mode dev-release",
-		"preview": "vite preview",
-		"preview:watch": "concurrently \"vite preview -l silent\" \"vite build --watch\"",
-		"format": "npm run format:eslint && npm run format:prettier",
-		"format:eslint": "npm run lint:eslint -- --fix",
-		"format:prettier": "npm run lint:prettier -- --write",
-		"lint": "npm run lint:eslint && npm run lint:prettier && npm run lint:ts",
-		"lint:eslint": "eslint \"**/*.{js,ts,tsx}\"",
-		"lint:prettier": "prettier \"**/*.{json,js,ts,tsx}\" --check",
-		"lint:ts": "tsc --noEmit",
-		"clean": "rimraf dist node_modules",
-		"debug:eslint": "eslint --print-config \"./src/index.ts\" > eslint-output-config.json",
-		"debug:prettier": "prettier \"./src/index.ts\" --loglevel debug",
-		"debug:ts": "tsc --showConfig",
+		"build": "turbo run build",
+		"format": "turbo run format",
+		"format:eslint": "turbo run format:eslint",
+		"format:prettier": "turbo run format:prettier",
+		"lint": "turbo run lint --parallel",
+		"lint:eslint": "turbo run lint:eslint",
+		"lint:prettier": "turbo run lint:prettier",
+		"lint:ts": "turbo run lint:ts --parallel",
+		"clean": "turbo run clean && rimraf node_modules",
 		"prepare": "husky"
 	},
-	"dependencies": {
-		"react": "18.3.1",
-		"react-dom": "18.3.1"
-	},
 	"devDependencies": {
-		"@atomazing-org/eslint-config": "1.1.0",
 		"@types/node": "22.10.1",
-		"@types/react": "18.3.14",
-		"@types/react-dom": "18.3.2",
-		"@types/telegram-web-app": "7.10.1",
-		"@vitejs/plugin-react": "4.3.4",
-		"concurrently": "9.1.0",
+		"check-dependency-version-consistency": "5.0.0",
 		"husky": "9.1.7",
-		"prettier": "^3.4.2",
-		"typescript": "5.5.4",
-		"vite": "6.0.5",
-		"vite-plugin-externalize-dependencies": "1.0.1",
-		"vite-tsconfig-paths": "5.1.4"
+		"lint-staged": "15.2.11",
+		"prettier": "3.4.2",
+		"rimraf": "6.0.1",
+		"turbo": "2.3.3",
+		"typescript": "5.5.4"
 	},
 	"packageManager": "npm@10.9.0",
 	"engines": {

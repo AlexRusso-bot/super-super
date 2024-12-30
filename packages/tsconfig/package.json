@@ -1,0 +1,28 @@
+{
+	"name": "@atomazing-org/tsconfig",
+	"version": "1.0.1",
+	"description": "Common Typescript config for atomazing-org",
+	"type": "module",
+	"files": [
+		"./ts-reset.d.ts",
+		"./tsconfig.base.json",
+		"./tsconfig.node.json"
+	],
+	"exports": {
+		"./tsconfig.base.json": "./tsconfig.base.json",
+		"./tsconfig.node.json": "./tsconfig.node.json",
+		"./ts-reset.d.ts": "./ts-reset.d.ts"
+	},
+	"scripts": {
+		"format": "npm run format:prettier",
+		"format:prettier": "npm run lint:prettier -- --write",
+		"lint": "npm run lint:prettier",
+		"lint:prettier": "prettier \"**/*.{json,js,ts,tsx}\" --check --ignore-path ../../.prettierignore",
+		"clean": "rimraf .turbo dist node_modules",
+		"debug:prettier": "prettier \"./tsconfig.base.json\" --loglevel debug --ignore-path ../../.prettierignore"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	}
+}
