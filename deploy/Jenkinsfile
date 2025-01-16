@@ -1,0 +1,201 @@
+import ru.lanit.bpm.pipeline.Constants
+
+// ================== <MANUAL SECTION> ==================
+def projectName = 'super-app' // имя проекта, например clan, pampa, kevin
+// secrets
+def techAcc = 'creds_portal' // технический аккаунт
+def kubeconfig = 'kubeconfig_portal-qa' // кубеконфиг, файл
+def kubeconfigProd = 'kubeconfig_portal-prod' // кубеконфиг для прода, файл
+def jenkinsCaBundlePath = '/etc/pki/tls/certs/ca-bundle.trust.crt' // системное хранилище сертификатов CentOS (OS ноды Jenkins)
+def nodeCaBundlePath = '/etc/ssl/certs/ca-certificates.crt' // системное хранилище сертификатов Debian (OS образа pipeline/releases/node:20)
+
+// ================== </MANUAL SECTION> ==================
+def appId = 'rasa-admin-front'
+
+// build stage images
+def buildImage = 'pipeline/releases/node:20-npm'
+def buildArgs = " -v ${jenkinsCaBundlePath}:${nodeCaBundlePath} "
+
+// docker
+def dockerImage = "$Constants.DOCKER_REGISTRY/$projectName/REPOSITORY/$appId:${BUILD_NUMBER}"
+def nightlyTag = dockerImage.replaceAll( 'REPOSITORY', Constants.DOCKER_REPO_NIGHTLY )
+def releaseTag = dockerImage.replaceAll( 'REPOSITORY', Constants.DOCKER_REPO_RELEASE )
+
+// helm vars
+def helmImage = 'alpine/helm:3.11.3'
+def argsString = "-e KUBECONFIG=/kubeconfig -v \$CONFIG_TO_REPLACE:/kubeconfig $Constants.DOCKER_RUN_REQUIRED_ARGS"
+
+def qaHelmArgs = argsString.replaceAll('CONFIG_TO_REPLACE', 'KUBECONF')
+def prodHelmArgs = argsString.replaceAll('CONFIG_TO_REPLACE', 'KUBECONF_PROD')
+
+pipeline {
+    agent none
+
+    stages {
+        stage("STAGE: Checkout") {
+            agent { label 'docker' }
+            environment {
+                TECH_CREDS = credentials("${techAcc}") // распаковка в TECH_CREDS_USR / TECH_CREDS_PSW
+                DOCKER_CONFIG = "${WORKSPACE}/.docker"
+            }
+            steps {
+                script {
+                    checkout scm
+                    sh 'docker login -u "${TECH_CREDS_USR}" -p "${TECH_CREDS_PSW}" ' + Constants.DOCKER_REGISTRY
+                }
+            }
+        }
+
+        stage("STAGE: Build"){
+            agent { label 'docker' }
+
+            environment {
+                DOCKER_CONFIG = "${WORKSPACE}/.docker"
+                NODE_ENV = "development"
+                TECH_CREDS = credentials("${techAcc}") // распаковка в TECH_CREDS_USR / TECH_CREDS_PSW
+                NPM_REGISTRY = "https://nexus.bpm.lanit/repository/npm-all"
+                // NPM_CONFIG_USERCONFIG = "${WORKSPACE}/.npmrc" // необходимо включить, если npm будет работать непосредственно на jenkins агенте вместо отдельного контейнера
+            }
+
+            stages{
+                stage("step: npm build") {
+                    agent {
+                        docker {
+                            image buildImage
+                            args buildArgs
+                            registryUrl 'https://' + Constants.DOCKER_REGISTRY
+                            registryCredentialsId techAcc
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        script {
+                            def NPM_AUTH = sh(script: """echo -n "\${TECH_CREDS_USR}:\${TECH_CREDS_PSW}" | base64""", returnStdout: true).trim()
+                            sh "npm config set cafile ${nodeCaBundlePath}"
+                            sh "npm config set registry ${NPM_REGISTRY}"
+                            sh "set +x ; npm config set _auth=${NPM_AUTH}"
+                            sh "npm config fix"
+
+                            sh "rm -rf node_modules && npm ci --logs-dir=. && npm run build --logs-dir=."
+                        }
+                    }
+                }
+
+                stage("step: docker build") {
+                    steps {
+                        script {
+                            sh "echo building $nightlyTag"
+                            sh 'pwd'
+                            sh "docker build --force-rm=true -t $nightlyTag ."
+                            sh "docker push $nightlyTag"
+                        }
+                    }
+                }
+
+                stage("step: set chart versions") {
+                    steps {
+                        dir("deploy") {
+                            sh 'chmod +x ./scripts/updateServiceChartVersion.sh'
+                            sh './scripts/updateServiceChartVersion.sh $BUILD_NUMBER'
+                            stash(name: 'infra')
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Deploy to QA?') {
+            input {
+                message "Deploy to qa?"
+                ok "Deploy"
+            }
+            steps {
+                echo 'Deploy to qa'
+            }
+        }
+
+        stage("STAGE: Deploy to QA") {
+            agent { label 'docker' }
+            environment {
+                KUBECONF = credentials("${kubeconfig}")
+            }
+            stages {
+                stage("step: helm deploy qa") {
+                    agent {
+                        docker {
+                            image helmImage
+                            args qaHelmArgs
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        dir("deploy"){
+                            unstash('infra')
+                            sh 'chmod +x ./scripts/deploy.sh'
+                            sh "./scripts/deploy.sh -c $appId -p $projectName -e qa "
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Deploy to prod?') {
+            input {
+                message "Deploy to prod?"
+                ok "Deploy"
+            }
+            steps {
+                echo 'Deploy to prod'
+            }
+        }
+
+        stage("STAGE: Deploy to Prod") {
+            agent { label 'docker' }
+            environment {
+                KUBECONF_PROD = credentials("${kubeconfigProd}")
+            }
+            stages {
+                stage("step: move image to release") {
+                    agent { label 'docker' }
+                    steps {
+                        sh "docker tag $nightlyTag $releaseTag"
+                        sh "docker push $releaseTag"
+                    }
+                }
+
+                stage("step: helm deploy prod") {
+                    agent {
+                        docker {
+                            image helmImage
+                            args prodHelmArgs
+                            reuseNode true
+                        }
+                    }
+                    steps {
+                        dir("deploy") {
+                            unstash 'infra'
+                            sh 'chmod +x ./scripts/deploy.sh'
+                            sh "./scripts/deploy.sh -c $appId -p $projectName -e prod"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            node('docker') {
+                script {
+                    sh "docker logout $Constants.DOCKER_REGISTRY"
+                }
+                cleanWs(cleanWhenNotBuilt: false,
+                        deleteDirs: true,
+                        disableDeferredWipeout: true,
+                        notFailBuild: true,
+                        patterns: [[pattern: '.gitignore', type: 'INCLUDE'],
+                                [pattern: '.propsfile', type: 'EXCLUDE']])
+            }
+        }
+    }
+}
