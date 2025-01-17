@@ -1,0 +1,7 @@
+# количество подов
+replicaCount: 1
+
+# глобальные переменные
+nginx:
+  proxy_pass:
+    API_URL: "https://jsonplaceholder.typicode.com"

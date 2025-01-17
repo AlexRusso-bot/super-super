@@ -1,0 +1,15 @@
+apiVersion: v2
+name: super-app
+description: A Helm chart for Kubernetes
+
+type: application
+
+# обновляется скриптом
+version: 0.1.0
+
+# обновляется конвейером
+appVersion: "0.1.0"
+
+annotations:
+  # обновляется конвейером
+  serviceCommitHash: ""
