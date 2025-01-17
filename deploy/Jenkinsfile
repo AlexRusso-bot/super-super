@@ -1,201 +1,96 @@
 import ru.lanit.bpm.pipeline.Constants
 
-// ================== <MANUAL SECTION> ==================
-def projectName = 'super-app' // имя проекта, например clan, pampa, kevin
-// secrets
-def techAcc = 'creds_portal' // технический аккаунт
-def kubeconfig = 'kubeconfig_portal-qa' // кубеконфиг, файл
-def kubeconfigProd = 'kubeconfig_portal-prod' // кубеконфиг для прода, файл
-def jenkinsCaBundlePath = '/etc/pki/tls/certs/ca-bundle.trust.crt' // системное хранилище сертификатов CentOS (OS ноды Jenkins)
-def nodeCaBundlePath = '/etc/ssl/certs/ca-certificates.crt' // системное хранилище сертификатов Debian (OS образа pipeline/releases/node:20)
-
-// ================== </MANUAL SECTION> ==================
-def appId = 'rasa-admin-front'
-
-// build stage images
-def buildImage = 'pipeline/releases/node:20-npm'
-def buildArgs = " -v ${jenkinsCaBundlePath}:${nodeCaBundlePath} "
+def projectName = 'portal' // имя проекта, например clan, pampa, kevin
+def appId = 'super-app-host' // имя приложения
 
 // docker
 def dockerImage = "$Constants.DOCKER_REGISTRY/$projectName/REPOSITORY/$appId:${BUILD_NUMBER}"
 def nightlyTag = dockerImage.replaceAll( 'REPOSITORY', Constants.DOCKER_REPO_NIGHTLY )
-def releaseTag = dockerImage.replaceAll( 'REPOSITORY', Constants.DOCKER_REPO_RELEASE )
-
-// helm vars
-def helmImage = 'alpine/helm:3.11.3'
-def argsString = "-e KUBECONFIG=/kubeconfig -v \$CONFIG_TO_REPLACE:/kubeconfig $Constants.DOCKER_RUN_REQUIRED_ARGS"
-
-def qaHelmArgs = argsString.replaceAll('CONFIG_TO_REPLACE', 'KUBECONF')
-def prodHelmArgs = argsString.replaceAll('CONFIG_TO_REPLACE', 'KUBECONF_PROD')
 
 pipeline {
-    agent none
+    agent {
+        kubernetes {
+        }
+    }
 
+    options { timestamps () }
+    
+    tools {
+        nodejs 'nodejs-20'
+        dockerTool 'docker'
+        oc 'oc-with-helm'
+    }
+  
     stages {
-        stage("STAGE: Checkout") {
-            agent { label 'docker' }
-            environment {
-                TECH_CREDS = credentials("${techAcc}") // распаковка в TECH_CREDS_USR / TECH_CREDS_PSW
-                DOCKER_CONFIG = "${WORKSPACE}/.docker"
-            }
+        stage('npm build') {
             steps {
-                script {
-                    checkout scm
-                    sh 'docker login -u "${TECH_CREDS_USR}" -p "${TECH_CREDS_PSW}" ' + Constants.DOCKER_REGISTRY
-                }
-            }
-        }
-
-        stage("STAGE: Build"){
-            agent { label 'docker' }
-
-            environment {
-                DOCKER_CONFIG = "${WORKSPACE}/.docker"
-                NODE_ENV = "development"
-                TECH_CREDS = credentials("${techAcc}") // распаковка в TECH_CREDS_USR / TECH_CREDS_PSW
-                NPM_REGISTRY = "https://nexus.bpm.lanit/repository/npm-all"
-                // NPM_CONFIG_USERCONFIG = "${WORKSPACE}/.npmrc" // необходимо включить, если npm будет работать непосредственно на jenkins агенте вместо отдельного контейнера
-            }
-
-            stages{
-                stage("step: npm build") {
-                    agent {
-                        docker {
-                            image buildImage
-                            args buildArgs
-                            registryUrl 'https://' + Constants.DOCKER_REGISTRY
-                            registryCredentialsId techAcc
-                            reuseNode true
-                        }
-                    }
-                    steps {
-                        script {
-                            def NPM_AUTH = sh(script: """echo -n "\${TECH_CREDS_USR}:\${TECH_CREDS_PSW}" | base64""", returnStdout: true).trim()
-                            sh "npm config set cafile ${nodeCaBundlePath}"
-                            sh "npm config set registry ${NPM_REGISTRY}"
-                            sh "set +x ; npm config set _auth=${NPM_AUTH}"
-                            sh "npm config fix"
-
-                            sh "rm -rf node_modules && npm ci --logs-dir=. && npm run build --logs-dir=."
-                        }
-                    }
-                }
-
-                stage("step: docker build") {
-                    steps {
-                        script {
-                            sh "echo building $nightlyTag"
-                            sh 'pwd'
-                            sh "docker build --force-rm=true -t $nightlyTag ."
-                            sh "docker push $nightlyTag"
-                        }
-                    }
-                }
-
-                stage("step: set chart versions") {
-                    steps {
-                        dir("deploy") {
-                            sh 'chmod +x ./scripts/updateServiceChartVersion.sh'
-                            sh './scripts/updateServiceChartVersion.sh $BUILD_NUMBER'
-                            stash(name: 'infra')
+                container('jnlp') {
+                    withCredentials([[$class: 'VaultUsernamePasswordCredentialBinding', credentialsId: 'portal-nonprod-creds', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME']]) {
+                        withEnv(['NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/LanitRootCA.crt']) {
+                            script {
+                                sh """
+                                    echo "//nexus.bpm.lanit/:_auth=\$(echo -n '${USERNAME}:${PASSWORD}' | base64)" > .npmrc
+                                    npm ci
+                                    npm run build
+                                """
+                            }
                         }
                     }
                 }
             }
         }
-
-        stage('Deploy to QA?') {
-            input {
-                message "Deploy to qa?"
-                ok "Deploy"
-            }
+        stage('docker build') {
             steps {
-                echo 'Deploy to qa'
-            }
-        }
-
-        stage("STAGE: Deploy to QA") {
-            agent { label 'docker' }
-            environment {
-                KUBECONF = credentials("${kubeconfig}")
-            }
-            stages {
-                stage("step: helm deploy qa") {
-                    agent {
-                        docker {
-                            image helmImage
-                            args qaHelmArgs
-                            reuseNode true
-                        }
-                    }
-                    steps {
-                        dir("deploy"){
-                            unstash('infra')
-                            sh 'chmod +x ./scripts/deploy.sh'
-                            sh "./scripts/deploy.sh -c $appId -p $projectName -e qa "
-                        }
+                container('jnlp') {
+                    withCredentials([[$class: 'VaultUsernamePasswordCredentialBinding', credentialsId: 'portal-nonprod-creds', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME']]) {
+                        sh """
+                            echo \${PASSWORD} | docker login -u \${USERNAME} --password-stdin $Constants.DOCKER_REGISTRY
+                            echo building $nightlyTag
+                            docker build -t $nightlyTag .
+                            docker push $nightlyTag
+                        """
                     }
                 }
             }
         }
-
-        stage('Deploy to prod?') {
-            input {
-                message "Deploy to prod?"
-                ok "Deploy"
-            }
+        stage('deploy') {
             steps {
-                echo 'Deploy to prod'
-            }
-        }
-
-        stage("STAGE: Deploy to Prod") {
-            agent { label 'docker' }
-            environment {
-                KUBECONF_PROD = credentials("${kubeconfigProd}")
-            }
-            stages {
-                stage("step: move image to release") {
-                    agent { label 'docker' }
-                    steps {
-                        sh "docker tag $nightlyTag $releaseTag"
-                        sh "docker push $releaseTag"
+                container('jnlp') {
+                    withCredentials([[$class: 'VaultUsernamePasswordCredentialBinding', credentialsId: 'portal-nonprod-creds', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME']]) {
+                        sh "oc login --server=https://api.os.bpm.lanit:6443 -u \${USERNAME} -p \${PASSWORD}"
                     }
-                }
-
-                stage("step: helm deploy prod") {
-                    agent {
-                        docker {
-                            image helmImage
-                            args prodHelmArgs
-                            reuseNode true
-                        }
+                    dir('deploy') {
+                        sh """
+                            chmod +x ./scripts/updateServiceChartVersion.sh
+                            ./scripts/updateServiceChartVersion.sh $BUILD_NUMBER
+                        """
                     }
-                    steps {
-                        dir("deploy") {
-                            unstash 'infra'
-                            sh 'chmod +x ./scripts/deploy.sh'
-                            sh "./scripts/deploy.sh -c $appId -p $projectName -e prod"
-                        }
+                    dir('deploy/helm') {
+                        sh """
+                            echo Start deploy $appId to qa environment with namespace $projectName-qa
+                            helm template --debug $appId ./ -f values.yaml -f qa/values.yaml
+                            helm upgrade --debug --timeout 2m --install $appId ./ --atomic -n $projectName-qa -f values.yaml -f qa/values.yaml
+                        """
                     }
                 }
             }
         }
     }
-
     post {
         always {
-            node('docker') {
-                script {
-                    sh "docker logout $Constants.DOCKER_REGISTRY"
-                }
-                cleanWs(cleanWhenNotBuilt: false,
-                        deleteDirs: true,
-                        disableDeferredWipeout: true,
-                        notFailBuild: true,
-                        patterns: [[pattern: '.gitignore', type: 'INCLUDE'],
-                                [pattern: '.propsfile', type: 'EXCLUDE']])
+            sh 'echo "build done"'
+        }
+        success {
+            script {
+                writeFile file: 'build-info.properties', text: "BACKEND_IMAGE=$nightlyTag"
+                archiveArtifacts artifacts: 'build-info.properties', fingerprint: true
             }
+        }
+        failure {
+            emailext body: "${appId} build/deploy <a style=\"color:red; font-weight: bold;\" href=\"$BUILD_URL\">Failed</a>",
+                    mimeType: 'text/html',
+                    subject: "${appId} build/deploy failed",
+                    to: 'mkorotkov@lanit.ru'
         }
     }
 }
