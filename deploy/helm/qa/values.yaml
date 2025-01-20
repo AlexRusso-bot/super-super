@@ -5,3 +5,6 @@ replicaCount: 1
 nginx:
   proxy_pass:
     API_URL: "https://jsonplaceholder.typicode.com"
+
+environment:
+  kind: qa
