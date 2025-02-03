@@ -13,4 +13,4 @@ spec:
       targetPort: 3000
   selector:
     app: {{ .Chart.Name }}
-  type: LoadBalancer
+  type: ClusterIP
