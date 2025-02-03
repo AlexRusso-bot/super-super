@@ -1,17 +1,36 @@
 namespace: default
 
+# глобальные переменные
+global:
+  docker:
+    host: doxus.bpm.lanit
+    project: portal
+  fluentbit:
+    image: public/fluent/fluent-bit:3.0.7
+    elasticHost: elk.bpm.lanit
+    elasticPort: 30200
+
 image:
   name: super-app
   tag: 1.0.0
 
+# количество подов
+replicaCount: 1
+
+# порты у пода
+ports:
+  - external: 80
+    target: 3000
+    type: HTTP
+
 # ресурсы приложения
 resources:
-  requests:
-    memory: "16Mi"
-    cpu: "50m"
   limits:
-    memory: "128Mi"
-    cpu: "100m"
+    cpu: 200m
+    memory: 512Mi
+  requests:
+    cpu: 200m
+    memory: 512Mi
 
 # указание liveness, readiness probe для k8s/OS
 probes:
@@ -44,9 +63,6 @@ volumes:
     path: /var/cache/nginx/client_temp/
   nginx-pid:
     path: /tmp/
-
-# количество подов
-replicaCount: 1
 
 # глобальные переменные
 nginx:
