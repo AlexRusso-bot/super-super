@@ -1,6 +1,6 @@
 # Namespace
 {{- define "service.namespace" -}}
-{{ .Values.docker.project }}-{{ .Values.environment }}
+{{ .Values.docker.project }}-{{ .Values.environment.kind }}
 {{- end -}}
 
 # Определяем образ сервиса
