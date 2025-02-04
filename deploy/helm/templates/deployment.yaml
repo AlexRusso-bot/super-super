@@ -1,45 +1,37 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Chart.Name }}
-  namespace: {{ .Release.Namespace }}
+  name: {{ .Chart.Name }}-d
   labels:
-    app: {{ .Chart.Name }}
+    {{ include "service.labels" . | nindent 4 }}
 spec:
-  replicas: 1
+  replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
-      app: {{ .Chart.Name }}
+      {{ include "service.namespace" . }}/app-selector: {{ .Chart.Name }}
+      {{ include "service.labels" . | nindent 6 }}
   template:
     metadata:
       labels:
-        app: {{ .Chart.Name }}
+        workload: {{ .Chart.Name }}
+        deployment: {{ .Chart.Name }}-d
+        app.kubernetes.io/type: workload
+        app.kubernetes.io/part-of: {{ .Chart.Name }}
+        {{ include "service.namespace" . }}/app-selector: {{ .Chart.Name }}
+        {{ include "service.labels" . | nindent 8 }}
     spec:
       containers:
         - name: {{ .Chart.Name }}
-          image: "{{ .Values.image.name }}:{{ .Values.image.tag }}"
-          volumeMounts:
-            - name: {{ .Values.environment.kind }}-nginx-config
-              mountPath: /etc/nginx/nginx.conf
-              subPath: nginx.conf
-              readOnly: true
-            - name: log
-              mountPath: /var/log/nginx
+          image: {{ include "service.image" .}}
           ports:
-            - containerPort: 3000
-          resources:
-            requests:
-              memory: {{ .Values.resources.requests.memory }}
-              cpu: {{ .Values.resources.requests.cpu }}
-            limits:
-              memory: {{ .Values.resources.limits.memory }}
-              cpu: {{ .Values.resources.limits.cpu }}
+            {{ include "service.ports" . | nindent 12 }}
+          volumeMounts:
+            {{ include "service.volumes" . | nindent 12}}
+          {{ include "service.resources" . | nindent 10 }}
       volumes:
-        - name: {{ .Values.environment.kind }}-nginx-config
-          configMap:
-            name: {{ .Values.environment.kind }}-nginx-config
-            items:
-              - key: nginx.conf
-                path: nginx.conf
-        - name: log
-          emptyDir: { }
+        - name: nginx-config
+          configMap: 
+            name: {{ .Chart.Name }}-nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        {{- toYaml .Values.volumes | nindent 8 }}
