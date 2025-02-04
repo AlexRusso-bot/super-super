@@ -1,5 +1,5 @@
 {
-	"name": "atomazing-org",
+	"name": "super-app",
 	"version": "1.0.0",
 	"description": "Super app monorepo",
 	"private": true,
@@ -9,6 +9,7 @@
 	],
 	"scripts": {
 		"build": "turbo run build",
+		"build:publish": "turbo run build --filter=./packages/* --env-mode=loose && npm run build:dev-release -w host",
 		"format": "turbo run format",
 		"format:eslint": "turbo run format:eslint",
 		"format:prettier": "turbo run format:prettier",

@@ -1,4 +1,4 @@
 {
-	"extends": "@atomazing-org/tsconfig/tsconfig.base.json",
+	"extends": "@super-app/tsconfig/tsconfig.base.json",
 	"include": ["src"]
 }

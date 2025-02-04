@@ -1,5 +1,5 @@
 {
-	"name": "@atomazing-org/host",
+	"name": "@super-app/host",
 	"version": "0.0.3",
 	"description": "Host app",
 	"type": "module",
@@ -9,8 +9,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
-		"deploy": "npm run build:dev && npm publish",
-		"build:dev": "vite build --mode dev-release",
+		"build:dev-release": "vite build --mode dev-release",
 		"preview": "vite preview",
 		"preview:watch": "concurrently \"vite preview -l silent\" \"vite build --watch\"",
 		"format": "npm run format:eslint && npm run format:prettier",
@@ -29,12 +28,12 @@
 	"dependencies": {
 		"react": "18.3.1",
 		"react-dom": "18.3.1",
-		"@atomazing-org/vite-config": "*"
+		"@super-app/vite-config": "*"
 	},
 	"devDependencies": {
 		"@atomazing-org/eslint-config": "1.1.0",
-		"@atomazing-org/tsconfig": "*",
-		"@atomazing-org/telegram-web-app": "*",
+		"@super-app/tsconfig": "*",
+		"@super-app/telegram-web-app": "*",
 		"@types/react": "18.3.14",
 		"@types/react-dom": "18.3.2",
 		"@vitejs/plugin-react": "4.3.4",
@@ -50,6 +49,6 @@
 	},
 	"publishConfig": {
 		"access": "public",
-		"registry": "https://registry.npmjs.org/"
+		"registry": "https://nexus.bpm.lanit/repository/npm-releases/"
 	}
 }

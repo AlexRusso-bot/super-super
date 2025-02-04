@@ -14,15 +14,15 @@ export interface ModuleConfig {
 
 	/**
 	 * The name of the host package that will consume this module. Should match the package.json name field of the host.
-	 * You can use it with specified version `'@atomazing-org/host@0.0.1'` - preferred.
-	 * Or you can omit the exact version, and then it will use the `latest` tag - `'@atomazing-org/host'`
-	 * @example '@atomazing-org/host@0.0.1'
+	 * You can use it with specified version `'@super-app/host@0.0.1'` - preferred.
+	 * Or you can omit the exact version, and then it will use the `latest` tag - `'@super-app/host'`
+	 * @example '@super-app/host@0.0.1'
 	 */
 	hostPackage: string
 
 	/**
 	 * Optional custom NPM registry URL for fetching the host module.
-	 * @default 'https://registry.npmjs.org/'
+	 * @default 'https://nexus.bpm.lanit/repository/npm-releases/'
 	 * @example 'https://registry.npmjs.org/'
 	 */
 	npmRegistryUrl?: string
