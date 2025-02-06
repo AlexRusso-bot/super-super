@@ -16,9 +16,9 @@
 #
 {{- define "service.ports" -}}
 {{- range .Values.ports }}
-- port: {{ .servicePort | default .containerPort }}
-  targetPort: {{ .containerPort }}
-  name: {{ .name }}
+- name: {{ .name }}
+  containerPort: {{ .containerPort }}
+  protocol: {{ .protocol | default "TCP" }}
 {{- end -}}
 {{- end -}}
 
@@ -36,8 +36,18 @@ app.kubernetes.io/managed-by: helm
 {{- define "service.volumes" -}}
 {{- range .Values.volumes }}
 - name: {{ .name }}
-  mountPath: {{ .mountPath  }}
+  emptyDir: {}
 {{- end -}}
+{{- end -}}
+
+#
+{{- define "service.volumeMounts" -}}
+{{- range .Values.volumes }}
+- name: {{ .name }}
+  {{- if .emptyDir.enabled }}
+  mountPath: {{ .emptyDir.mountPath }}
+  {{- end }}
+{{- end }}
 {{- end -}}
 
 #

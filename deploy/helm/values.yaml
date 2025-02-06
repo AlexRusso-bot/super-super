@@ -20,11 +20,17 @@ ports:
 
 volumes:
   - name: nginx-log
-    mountPath: /var/log/nginx/
+    emptyDir: 
+      enabled: true
+      mountPath: /var/log/nginx/
   - name: nginx-empty
-    mountPath: /var/cache/nginx/client_temp/
+    emptyDir: 
+      enabled: true
+      mountPath: /var/cache/nginx/client_temp/
   - name: nginx-pid
-    mountPath: /tmp/
+    emptyDir: 
+      enabled: true
+      mountPath: /tmp/
 
 resources:
   requests:
