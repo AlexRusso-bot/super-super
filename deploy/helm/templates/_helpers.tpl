@@ -5,7 +5,7 @@
 
 # Определяем образ сервиса
 {{- define "service.image" -}}
-{{ default "doxus.bpm.lanit" .Values.docker.host }}/{{ default "nightly" .Values.docker.repository }}/{{ .Chart.Name }}:{{ .Chart.AppVersion }}
+{{ default "doxus.bpm.lanit" .Values.docker.host }}/{{ .Values.docker.project }}/{{ default "nightly-builds" .Values.docker.repository }}/{{ .Chart.Name }}:{{ .Chart.AppVersion }}
 {{- end -}}
 
 # Определяем образ fluentbit
