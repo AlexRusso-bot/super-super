@@ -3,8 +3,10 @@ import ru.lanit.bpm.pipeline.Constants
 def projectName = 'portal' // имя проекта, например clan, pampa, kevin
 def appId = 'super-app-host' // имя приложения
 
+def VERSION = "0.1.${sprintf('%04d', currentBuild.number)}"
+
 // docker
-def dockerImage = "$Constants.DOCKER_REGISTRY/$projectName/REPOSITORY/$appId:${BUILD_NUMBER}"
+def dockerImage = "$Constants.DOCKER_REGISTRY/$projectName/REPOSITORY/$appId:${VERSION}"
 def nightlyTag = dockerImage.replaceAll( 'REPOSITORY', Constants.DOCKER_REPO_NIGHTLY )
 
 pipeline {
@@ -59,14 +61,9 @@ pipeline {
                     withCredentials([[$class: 'VaultUsernamePasswordCredentialBinding', credentialsId: 'portal-nonprod-creds', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME']]) {
                         sh "oc login --server=https://api.os.bpm.lanit:6443 -u \${USERNAME} -p \${PASSWORD}"
                     }
-                    dir('deploy') {
-                        sh """
-                            chmod +x ./scripts/updateServiceChartVersion.sh
-                            ./scripts/updateServiceChartVersion.sh $BUILD_NUMBER
-                        """
-                    }
                     dir('deploy/helm') {
                         sh """
+                            sed -i 's/appVersion: .*/appVersion: ${VERSION}/' Chart.yaml
                             echo Start deploy $appId to qa environment with namespace $projectName-qa
                             helm template --debug $appId ./ -f values.yaml -f qa/values.yaml
                             helm upgrade --debug --timeout 2m --install $appId ./ --atomic -n $projectName-qa -f values.yaml -f qa/values.yaml

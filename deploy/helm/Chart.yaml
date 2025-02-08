@@ -1,14 +1,14 @@
 apiVersion: v2
-name: super-app
+name: super-app-host
 description: A Helm chart for Kubernetes
 
 type: application
 
 # обновляется скриптом
-version: 0.1.0
+version: 1.0.0
 
 # обновляется конвейером
-appVersion: "0.1.0"
+appVersion: 0.1.1
 
 annotations:
   # обновляется конвейером
