@@ -1,4 +1,4 @@
-export const NPM_REGISTRY = 'https://registry.npmjs.org/'
+export const NPM_REGISTRY = 'https://nexus.bpm.lanit/repository/npm-releases/'
 export const DEV_DIR = '.dev'
 export const MODULE_ENTRYPOINT = '/src/index.tsx'
 

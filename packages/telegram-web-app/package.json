@@ -1,5 +1,5 @@
 {
-	"name": "@atomazing-org/telegram-web-app",
+	"name": "@super-app/telegram-web-app",
 	"version": "0.0.1",
 	"description": "Telegram Web App js wrapper",
 	"type": "module",
@@ -27,7 +27,7 @@
 		"@types/telegram-web-app": "7.10.1"
 	},
 	"devDependencies": {
-		"@atomazing-org/tsconfig": "*",
+		"@super-app/tsconfig": "*",
 		"tsup": "8.3.5"
 	},
 	"packageManager": "npm@10.9.0",
@@ -37,6 +37,6 @@
 	},
 	"publishConfig": {
 		"access": "public",
-		"registry": "https://registry.npmjs.org/"
+		"registry": "https://nexus.bpm.lanit/repository/npm-releases/"
 	}
 }

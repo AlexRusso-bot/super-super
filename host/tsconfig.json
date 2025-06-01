@@ -1,5 +1,5 @@
 {
-	"extends": "@atomazing-org/tsconfig/tsconfig.base.json",
+	"extends": "@super-app/tsconfig/tsconfig.base.json",
 	"compilerOptions": {
 		/* Project Specific */
 		"baseUrl": "src",

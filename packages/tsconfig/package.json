@@ -1,7 +1,7 @@
 {
-	"name": "@atomazing-org/tsconfig",
+	"name": "@super-app/tsconfig",
 	"version": "1.0.1",
-	"description": "Common Typescript config for atomazing-org",
+	"description": "Common Typescript config for super-app",
 	"type": "module",
 	"files": [
 		"./ts-reset.d.ts",
@@ -23,6 +23,6 @@
 	},
 	"publishConfig": {
 		"access": "public",
-		"registry": "https://registry.npmjs.org/"
+		"registry": "https://nexus.bpm.lanit/repository/npm-releases/"
 	}
 }

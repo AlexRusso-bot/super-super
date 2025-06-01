@@ -1,7 +1,7 @@
 import { bold, cyan, red, gray, dim } from 'colorette'
 
 class Logger {
-	static #name = bold(cyan('[@atomazing-org/vite-config]'))
+	static #name = bold(cyan('[@super-app/vite-config]'))
 	static get #timestamp() {
 		const timeFormat = new Intl.DateTimeFormat('en', {
 			hour12: false,
