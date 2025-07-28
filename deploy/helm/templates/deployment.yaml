@@ -1,38 +1,30 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Chart.Name }}-d
+  name: {{ .Release.Name }}-d
   labels:
     {{ include "service.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicas }}
   selector:
     matchLabels:
-      {{ include "service.namespace" . }}/app-selector: {{ .Chart.Name }}
-      {{ include "service.labels" . | nindent 6 }}
+      app.kubernetes.io/name: {{ .Release.Name }}
   template:
     metadata:
       labels:
-        workload: {{ .Chart.Name }}
-        deployment: {{ .Chart.Name }}-d
+        workload: {{ .Release.Name }}
+        app.kubernetes.io/name: {{ .Release.Name }}
         app.kubernetes.io/type: workload
-        app.kubernetes.io/part-of: {{ .Chart.Name }}
-        {{ include "service.namespace" . }}/app-selector: {{ .Chart.Name }}
-        {{ include "service.labels" . | nindent 8 }}
+        app.kubernetes.io/part-of: {{ .Release.Name }}
+        app.kubernetes.io/deployed-at: {{ now | date "Mon.2006-01-02.15-04-05.MST" | quote }}
     spec:
       containers:
-        - name: {{ .Chart.Name }}
+        - name: {{ .Release.Name }}
           image: {{ include "service.image" .}}
           ports:
             {{ include "service.ports" . | nindent 12 }}
           volumeMounts:
-            - name: nginx-config
-              mountPath: /etc/nginx/nginx.conf
-              subPath: nginx.conf
             {{ include "service.volumeMounts" . | nindent 12}}
           {{ include "service.resources" . | nindent 10 }}
       volumes:
-        - name: nginx-config
-          configMap: 
-            name: {{ .Chart.Name }}-nginx-config
         {{ include "service.volumes" . | nindent 8 }}

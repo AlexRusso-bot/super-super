@@ -1,38 +1,104 @@
 {
-	"name": "super-app",
-	"version": "1.0.0",
-	"description": "Super app monorepo",
+	"name": "facade",
+	"version": "0.1.0",
 	"private": true,
-	"workspaces": [
-		"host",
-		"packages/*"
-	],
+	"type": "module",
+	"husky": {
+		"hooks": {
+			"pre-commit": "npm run format"
+		}
+	},
 	"scripts": {
-		"build": "turbo run build",
-		"build:publish": "turbo run build --filter=./packages/* --env-mode=loose && npm run build:dev-release -w host",
-		"format": "turbo run format",
-		"format:eslint": "turbo run format:eslint",
-		"format:prettier": "turbo run format:prettier",
-		"lint": "turbo run lint --parallel",
-		"lint:eslint": "turbo run lint:eslint",
-		"lint:prettier": "turbo run lint:prettier",
-		"lint:ts": "turbo run lint:ts --parallel",
-		"clean": "turbo run clean && rimraf node_modules",
-		"prepare": "husky"
+		"build": "tsc && cross-env VITE_API=server vite build",
+		"preview": "vite preview",
+		"dev": "vite",
+		"dev:host": "vite --host",
+		"dev:mock": "cross-env VITE_API=mock vite",
+		"test": "vitest",
+		"format:eslint": "npm run lint:eslint -- --fix",
+		"format:prettier": "npm run lint:prettier -- --write",
+		"format": "npm run format:eslint && npm run format:prettier",
+		"lint:eslint": "eslint \"**/*.{js,ts,tsx}\"",
+		"lint:prettier": "prettier \"**/*.{json,js,ts,tsx}\" --check",
+		"lint:ts": "tsc --noEmit",
+		"lint": "npm run lint:eslint && npm run lint:prettier && npm run lint:ts",
+		"generate": "vite generate",
+		"clean": "rimraf node_modules",
+		"prepare": "husky install",
+		"plop": "plop"
+	},
+	"dependencies": {
+		"@atomazing-org/design-system": "1.0.46",
+		"@emotion/css": "^11.13.5",
+		"@emotion/react": "^11.14.0",
+		"@emotion/styled": "^11.14.1",
+		"@hookform/resolvers": "^5.1.1",
+		"@lingui/core": "^5.3.3",
+		"@lingui/detect-locale": "^5.3.3",
+		"@lingui/react": "^5.3.3",
+		"@module-federation/vite": "^1.6.0",
+		"@mui/icons-material": "^7.2.0",
+		"@mui/material": "^7.2.0",
+		"@reduxjs/toolkit": "^2.8.2",
+		"cross-env": "^7.0.3",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0",
+		"react-hook-form": "^7.60.0",
+		"react-hot-toast": "^2.5.2",
+		"react-redux": "^9.2.0",
+		"react-router": "^7.6.3",
+		"react-router-dom": "^7.6.3",
+		"uuid": "^11.1.0",
+		"workbox-build": "^7.3.0",
+		"workbox-window": "^7.3.0",
+		"yup": "^1.6.1"
 	},
 	"devDependencies": {
-		"@types/node": "22.10.1",
-		"check-dependency-version-consistency": "5.0.0",
-		"husky": "9.1.7",
-		"lint-staged": "15.2.11",
-		"prettier": "3.4.2",
-		"rimraf": "6.0.1",
-		"turbo": "2.3.3",
-		"typescript": "5.5.4"
+		"@atomazing-org/eslint-config": "2.4.0",
+		"@atomazing-org/mock-plop": "^1.0.9",
+		"@lingui/babel-plugin-lingui-macro": "^5.3.2",
+		"@lingui/cli": "^5.3.2",
+		"@lingui/conf": "^5.3.2",
+		"@lingui/vite-plugin": "^5.3.2",
+		"@types/node": "^24.0.13",
+		"@types/react": "^19.1.8",
+		"@types/react-dom": "^19.1.6",
+		"@types/uuid": "^10.0.0",
+		"@vitejs/plugin-basic-ssl": "^2.1.0",
+		"@vitejs/plugin-react": "^4.6.0",
+		"eslint": "^9.31.0",
+		"husky": "^9.1.7",
+		"msw": "^2.10.4",
+		"plop": "^4.0.1",
+		"prettier": "^3.6.2",
+		"typescript": "^5.8.3",
+		"vite": "^7.0.4",
+		"vite-plugin-checker": "^0.10.0",
+		"vite-plugin-pwa": "^1.0.1",
+		"vite-plugin-qrcode": "^0.3.0",
+		"vite-tsconfig-paths": "^5.1.4",
+		"vitest": "^3.2.4"
 	},
-	"packageManager": "npm@10.9.0",
-	"engines": {
-		"node": ">=22.11",
-		"npm": ">=10"
+	"browserslist": {
+		"production": [
+			">0.2%",
+			"not dead",
+			"not op_mini all"
+		],
+		"development": [
+			"last 1 chrome version",
+			"last 1 firefox version",
+			"last 1 safari version"
+		]
+	},
+	"msw": {
+		"workerDirectory": "public"
+	},
+	"prettier": {
+		"useTabs": true,
+		"arrowParens": "avoid",
+		"semi": false,
+		"singleQuote": true,
+		"printWidth": 100
 	}
 }

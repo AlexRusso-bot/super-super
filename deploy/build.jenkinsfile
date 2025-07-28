@@ -1,0 +1,13 @@
+commonBuildPipeline(
+    appType: 'frontend',
+    appMinorVersion: '1',
+    appName: 'super-app-host',
+    projectName: 'super-app-host',
+    environment: 'qa',
+    appGitURL: 'https://bitbucket.bpm.lanit/scm/portal/super-app-host.git',
+    nodejsVersion: 'nodejs-22',
+    dockerVersion: 'docker-latest',
+    mailRecipients: '',
+    enableQC: false,
+    enableAutoDeploy: false
+)

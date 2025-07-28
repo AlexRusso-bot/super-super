@@ -1,17 +1,10 @@
-# dependencies
-node_modules
-package-lock.json
+/node_modules
+/dist
+/public
+/.idea/
+.iml
+.json
+.html
+src/templates/**
 
-# build
-dist
-public
-
-# code editors
-.idea
-.vscode
-
-# misc
-.DS_Store
-.turbo
-eslint-output-config*.json
-*.hbs
+npm-debug.log*

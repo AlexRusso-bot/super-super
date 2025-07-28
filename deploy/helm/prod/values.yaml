@@ -6,5 +6,17 @@ nginx:
   proxy_pass:
     API_URL: "https://jsonplaceholder.typicode.com"
 
+ingress:
+  hosts:
+    host: "super-app-host.apps.k8s.bpm.lanit"
+
 environment:
   kind: prod
+  variables:
+    FIRST_VARIABLE: "value for first variable (from k8s PROD environment)"
+    SECOND_VARIABLE: "value for second variable (from k8s PROD environment)"
+
+auth:
+  data:
+    LOGIN: 'login'
+    PASSWORD: 'password'

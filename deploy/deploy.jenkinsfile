@@ -1,0 +1,9 @@
+commonDeployPipeline(
+    appName: 'super-app-host',
+    projectName: 'super-app-host',
+    appGitURL: 'https://bitbucket.bpm.lanit/scm/portal/super-app-host.git',
+    appGitBranch: 'master',
+    chartGitPath: 'deploy/helm',
+    environment: 'qa',
+    dockerVersion: 'docker-latest'
+    )

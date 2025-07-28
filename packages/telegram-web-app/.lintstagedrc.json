@@ -1,4 +1,0 @@
-{
-	"**/*.{js,ts,tsx}": ["prettier --write"],
-	"**/*.json": "prettier --write"
-}

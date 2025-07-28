@@ -1,21 +1,30 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+### Idea
+*.iml
+.idea/
+
+##MF
+.__mf__temp/*
+
 # dependencies
-node_modules
-
-# build
-dist
-
-# code editors
+/node_modules
+/.pnp
+.pnp.js
 .idea
-.vscode
+/dev-dist
+
+# testing
+/coverage
+
+# production
+/dist
 
 # misc
 .DS_Store
-.turbo
-coverage
-test-report.xml
-eslint-output-config*.json
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# bak files
-.bak
-deploy/helm/templates/deployment.yaml.bak
-deploy/helm/values.yaml.bak
+npm-debug.log*
+/public/mockServiceWorker.js

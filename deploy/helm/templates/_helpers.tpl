@@ -1,3 +1,4 @@
+# Переиспользуемые шаблоны
 # Namespace
 {{- define "service.namespace" -}}
 {{ .Values.docker.project }}-{{ .Values.environment.kind }}
@@ -5,7 +6,7 @@
 
 # Определяем образ сервиса
 {{- define "service.image" -}}
-{{ default "doxus.bpm.lanit" .Values.docker.host }}/{{ .Values.docker.project }}/{{ default "nightly-builds" .Values.docker.repository }}/{{ .Chart.Name }}:{{ .Chart.AppVersion }}
+{{ default "doxus.bpm.lanit" .Values.docker.host }}/{{ .Values.docker.project }}/{{ default "nightly-builds" .Values.docker.repository }}/{{ .Release.Name }}:{{ .Chart.AppVersion }}
 {{- end -}}
 
 # Определяем образ fluentbit
@@ -22,35 +23,44 @@
 {{- end -}}
 {{- end -}}
 
-#
+# Метаданные Kubernetes, которые используются для описания приложений в кластере
 {{- define "service.labels" -}}
-app.kubernetes.io/name: {{ .Chart.Name }}
-app.kubernetes.io/part-of: super-app
+app.kubernetes.io/name: {{ .Release.Name }}
+app.kubernetes.io/part-of: {{ .Release.Name }}
 app.kubernetes.io/version: {{ .Chart.AppVersion }}
 app.kubernetes.io/component: frontend
-app.kubernetes.io/deployed-at: {{ now | date "Mon.2006-01-02.15-04-05.MST" | quote }}
 app.kubernetes.io/managed-by: helm
 {{- end -}}
 
-#
+# Config type of storage
 {{- define "service.volumes" -}}
 {{- range .Values.volumes }}
 - name: {{ .name }}
-  emptyDir: {}
+  {{- if .subPath }}
+  configMap:
+    name: {{ .name }}
+    items:
+      - key: {{ .subPath }}
+        path: {{ .subPath }}
+  {{- end }}
+  {{- if not .subPath }}
+  emptyDir: { }
+  {{- end }}
 {{- end -}}
 {{- end -}}
 
-#
+# Path to mount new files
 {{- define "service.volumeMounts" -}}
 {{- range .Values.volumes }}
 - name: {{ .name }}
-  {{- if .emptyDir.enabled }}
-  mountPath: {{ .emptyDir.mountPath }}
+  mountPath: {{ .mountPath }}
+  {{- if .subPath }}
+  subPath: {{ .subPath}}
   {{- end }}
 {{- end }}
 {{- end -}}
 
-#
+# System Resources for K8S
 {{- define "service.resources" -}}
 resources:
   requests:

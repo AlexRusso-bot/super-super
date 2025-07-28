@@ -1,0 +1,1 @@
+export { mockAuth } from './mock'

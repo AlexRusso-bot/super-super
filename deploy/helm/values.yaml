@@ -1,6 +1,6 @@
 docker:
   host: doxus.bpm.lanit
-  project: portal
+  project: alba2
 
 fluentbit:
   repository: {}
@@ -19,23 +19,35 @@ ports:
     protocol: {}
 
 volumes:
+  # Log storage
   - name: nginx-log
-    emptyDir: 
-      enabled: true
-      mountPath: /var/log/nginx/
+    mountPath: /var/log/nginx/
+    subPath:
+  # Cache directories
   - name: nginx-empty
-    emptyDir: 
-      enabled: true
-      mountPath: /var/cache/nginx/client_temp/
+    mountPath: /var/cache/nginx/client_temp/
+    subPath:
+  # Process management
   - name: nginx-pid
-    emptyDir: 
-      enabled: true
-      mountPath: /tmp/
+    mountPath: /tmp/
+    subPath:
+  # Configuration file
+  - name: super-app-host-nginx-config
+    mountPath: /etc/nginx/nginx.conf
+    subPath: nginx.conf
+  # Variables for app
+  - name: super-app-host-variables
+    mountPath: /var/www/build/environment.js
+    subPath: environment.js
+  # Mock stub for auth
+  - name: super-app-host-authentication-mock
+    mountPath: /var/www/build/auth.js
+    subPath: auth.js
 
 resources:
   requests:
     cpu: 100m
     memory: 200M
   limits:
-    cpu: 300m
-    memory: 500M
+    cpu: 100m
+    memory: 250M
