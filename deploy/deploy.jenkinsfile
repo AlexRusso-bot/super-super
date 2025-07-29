@@ -1,6 +1,6 @@
 commonDeployPipeline(
     appName: 'super-app-host',
-    projectName: 'super-app-host',
+    projectName: 'portal',
     appGitURL: 'https://bitbucket.bpm.lanit/scm/portal/super-app-host.git',
     appGitBranch: 'master',
     chartGitPath: 'deploy/helm',
