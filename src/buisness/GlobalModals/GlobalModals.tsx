@@ -1,6 +1,12 @@
 import { useAppSelector, useAppDispatch, closeModal } from '@store'
 
-import { LogoutModal, PwaSuccessInstalledModal, SettingsModal, ConfirmDelete } from './modals'
+import {
+	LogoutModal,
+	PwaSuccessInstalledModal,
+	SettingsModal,
+	ConfirmDelete,
+	OpenRemoteApp,
+} from './modals'
 
 export const GlobalModals = () => {
 	const { modalType, modalProps } = useAppSelector(state => state.modal)
@@ -21,6 +27,10 @@ export const GlobalModals = () => {
 
 	if (modalType === 'confirmDelete') {
 		return <ConfirmDelete open onClose={handleClose} {...modalProps} />
+	}
+
+	if (modalType === 'remoteAppModal') {
+		return <OpenRemoteApp open onClose={handleClose} {...modalProps} />
 	}
 
 	return null

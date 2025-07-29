@@ -1,14 +1,16 @@
 import { useNavigate } from 'react-router-dom'
+import { useTheme } from '@emotion/react'
 import styled from '@emotion/styled'
 import { Box, Button } from '@mui/material'
 
-import logo from '@assets/logo.svg'
+import { LogoWithText } from '@common'
 
 import { LanguageToggle } from './LanguageToggle'
 import { SettingsToggleButton } from './SettingsToggleButton'
 
 export const NavBar = () => {
 	const navigate = useNavigate()
+	const theme = useTheme()
 
 	return (
 		<StyledAppBar color="transparent">
@@ -22,10 +24,10 @@ export const NavBar = () => {
 					}}
 				>
 					<Box
-						sx={{ cursor: 'pointer', width: '100px', display: 'flex', alignItems: 'center' }}
+						sx={{ cursor: 'pointer', width: '150px', display: 'flex', alignItems: 'center' }}
 						onClick={() => navigate('/')}
 					>
-						<img alt="Logo" src={logo} />
+						<LogoWithText fill={theme.palette.primary.main} />
 					</Box>
 				</Box>
 

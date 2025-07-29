@@ -15,6 +15,7 @@ interface ResponsiveModalProps {
 	children: ReactNode
 	actions?: ReactNode
 	height?: number | string
+	full?: boolean
 }
 
 export const ResponsiveModal = ({
@@ -26,6 +27,7 @@ export const ResponsiveModal = ({
 	children,
 	actions,
 	height = 'fit-content',
+	full = false,
 }: ResponsiveModalProps) => {
 	const isMobile = useResponsiveDisplay()
 
@@ -33,14 +35,7 @@ export const ResponsiveModal = ({
 		return (
 			<BottomSheet height={height} open={open} onClose={handleClose}>
 				<SheetContainer>
-					{title && (
-						<CustomDialogTitle
-							icon={icon}
-							subTitle={subTitle}
-							title={title}
-							onClose={handleClose}
-						/>
-					)}
+					<CustomDialogTitle icon={icon} subTitle={subTitle} title={title} onClose={handleClose} />
 					<SheetContent>{children}</SheetContent>
 					{actions && <SheetActions>{actions}</SheetActions>}
 				</SheetContainer>
@@ -49,13 +44,11 @@ export const ResponsiveModal = ({
 	}
 
 	return (
-		<Dialog open={open} fullWidth onClose={handleClose}>
-			{title && (
-				<CustomDialogTitle icon={icon} subTitle={subTitle} title={title} onClose={handleClose} />
-			)}
+		<StyledDialog full={full} open={open} onClose={handleClose}>
+			<CustomDialogTitle icon={icon} subTitle={subTitle} title={title} onClose={handleClose} />
 			{children}
 			{actions && <DialogActions>{actions}</DialogActions>}
-		</Dialog>
+		</StyledDialog>
 	)
 }
 
@@ -72,4 +65,18 @@ const SheetContent = styled(Box)`
 
 const SheetActions = styled(DialogActions)`
 	justify-content: 'space-between';
+`
+
+const StyledDialog = styled(Dialog)<{ full: boolean }>`
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+
+	& .MuiPaper-root {
+		width: ${({ full }) => (full ? '100vw' : 'auto')};
+		max-width: ${({ full }) => (full ? '100vw !important' : 'auto')};
+		max-height: ${({ full }) => (full ? '100vh' : 'auto')};
+		margin: 0;
+		border-radius: ${({ full }) => (full ? '0 !important' : 'initial')};
+	}
 `

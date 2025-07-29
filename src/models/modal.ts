@@ -4,6 +4,7 @@ export type ModalType =
 	| 'settingsModal'
 	| 'confirmDelete'
 	| 'sidebar'
+	| 'remoteAppModal'
 	| null
 
 export interface ModalState {

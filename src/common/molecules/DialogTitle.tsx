@@ -7,7 +7,7 @@ import type { ComponentProps, ReactNode } from 'react'
 type MuiDialogTitleProps = ComponentProps<typeof DialogTitle>
 
 interface CustomDialogTitleProps extends MuiDialogTitleProps {
-	title: string
+	title?: string
 	subTitle?: string
 	icon?: ReactNode
 	removeDivider?: boolean

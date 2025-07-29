@@ -1,3 +1,4 @@
+export { OpenRemoteApp } from './OpenRemoteApp'
 export { SettingsModal } from './SettingsModal'
 export { Sidebar } from '../../../harness/Sidebar'
 export { ConfirmDelete } from './ConfirmDelete'

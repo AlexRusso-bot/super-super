@@ -16,10 +16,32 @@ const isDevHost = process.env.npm_lifecycle_event === 'dev:host'
 const DEV_ENABLE_HTTPS = isDevHost // Enable HTTPS with npm run dev:host
 const DEV_ENABLE_PWA = false // Enable to test PWA functionality in dev, but it may slow down HMR.
 
+const mfConfig: any = {
+	name: 'host',
+	remotes: {
+		remote: {
+			entry: 'http://localhost:4001/custom-filename.js',
+			type: 'module',
+			name: 'remote', // Добавляем обязательное свойство name
+		},
+		alba: {
+			entry: 'http://localhost:3000/remoteEntry.js',
+			type: 'module',
+			name: 'alba', // Добавляем обязательное свойство name
+		},
+		hurma: {
+			entry: 'http://localhost:4173/remoteEntry.js',
+			type: 'module',
+			name: 'hurma', // Добавляем обязательное свойство name
+		},
+	},
+	shared: ['react', 'react-dom'],
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
 	server: {
-		port: 3000,
+		port: 3001,
 	},
 	test: {
 		globals: true,
@@ -49,19 +71,9 @@ export default defineConfig({
 			workbox, // workbox.config.ts
 			includeAssets: ['**/*', 'sw.js'],
 		}),
-		/*
 		federation({
-			name: 'alba',
-			filename: 'remoteEntry.js',
-			exposes: {
-				'./mount': './src/mount.tsx', // экспортируем функцию mount
-			},
-			shared: {
-				react: { singleton: true },
-				'react-dom': { singleton: true },
-			},
+			...mfConfig,
 		}),
-		*/
 		checker({
 			typescript: true,
 		}),

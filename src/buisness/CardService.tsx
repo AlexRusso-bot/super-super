@@ -4,19 +4,32 @@ import { useLingui } from '@lingui/react'
 import { alpha, Box, Typography } from '@mui/material'
 
 import { Card } from '@common'
+import { openModal, useAppDispatch } from '@store'
 
 import type { FC, ReactNode } from 'react'
 
 interface CardAboutProps {
 	icon: ReactNode
 	title: string
+	id: string
 	desc: string
 	href?: string
 	isCustom?: boolean
 	info?: boolean
+
+	isActive: boolean
 }
 
-export const CardService: FC<CardAboutProps> = ({ icon, title, desc, href, info = false }) => {
+export const CardService: FC<CardAboutProps> = ({
+	icon,
+	id,
+	title,
+	desc,
+	href,
+	info = false,
+	isActive,
+}) => {
+	const dispatch = useAppDispatch()
 	useLingui()
 	const content = (
 		<ItemContent>
@@ -37,7 +50,23 @@ export const CardService: FC<CardAboutProps> = ({ icon, title, desc, href, info 
 			</Link>
 		)
 	}
-	return <InfoCard info={info}>{content}</InfoCard>
+	return (
+		<InfoCard
+			info={isActive}
+			onClick={() => {
+				dispatch(
+					openModal({
+						modalType: 'remoteAppModal',
+						modalProps: {
+							appId: id,
+						},
+					}),
+				)
+			}}
+		>
+			{content}
+		</InfoCard>
+	)
 }
 
 const ItemContent = styled(Box)`
@@ -55,16 +84,18 @@ const IconWrapper = styled(Box)`
 const InfoCard = styled(Card, {
 	shouldForwardProp: prop => prop !== 'info',
 })<{ info?: boolean }>`
+	cursor: pointer;
 	text-decoration: none;
 	color: inherit;
 	transition: all 0.2s ease;
 	background-color: ${({ theme, info }) =>
-		info ? alpha(theme.palette.success.light, 0.2) : alpha(theme.palette.info.main, 0.05)};
+		info ? alpha(theme.palette.success.main, 0.05) : alpha(theme.palette.error.main, 0.05)};
 
 	&:hover {
 		transform: translateY(-2px);
 		background-color: ${({ theme, info }) =>
-			info ? alpha(theme.palette.success.light, 0.3) : alpha(theme.palette.info.main, 0.1)};
+			info ? alpha(theme.palette.success.main, 0.2) : alpha(theme.palette.error.main, 0.2)};
 	}
+
 	width: 300px;
 `

@@ -33,7 +33,7 @@ importers:
         specifier: ^5.3.3
         version: 5.3.3(@lingui/babel-plugin-lingui-macro@5.3.3(babel-plugin-macros@3.1.0)(typescript@5.8.3))(babel-plugin-macros@3.1.0)(react@19.1.0)
       '@module-federation/vite':
-        specifier: ^1.6.0
+        specifier: ^1.7.1
         version: 1.7.1(rollup@2.79.2)
       '@mui/icons-material':
         specifier: ^7.2.0

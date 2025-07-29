@@ -17,34 +17,53 @@ export const Home = memo(() => {
 
 	const services = [
 		{
+			id: 'clan',
 			title: t`Clan`,
-			desc: t`A centralized directory of all company employees, including organizational structure, team-based grouping, contact information, and profile photos.`,
+			desc: t`A centralized directory of all company employees with contact information.`,
 			icon: <Icon alt="Clan" src={clan} />,
+			isActive: false,
 		},
 		{
+			id: 'hurma',
 			title: t`Hurma`,
-			desc: t`An internal evaluation tool where employees provide feedback on colleagues they’ve worked with. Each completed form contributes to individual assessments that influence future planning and development.`,
+			desc: t`An internal evaluation tool where employees provide feedback on colleagues they’ve worked with.`,
 			icon: <Icon alt="Hurma" src={hurma} />,
+			isActive: false,
 		},
 		{
+			id: 'pampa',
 			title: t`Pampa`,
-			desc: t`A project management system that provides visibility into projects and team members. It includes weekly timesheet submissions for internal reporting and accountability.`,
+			desc: t`A project management system that provides visibility into projects and team members.`,
 			icon: <Icon alt="Pampa" src={pampa} />,
+			isActive: false,
 		},
 		{
+			id: 'rooms',
 			title: t`Rooms`,
-			desc: t`A meeting room booking system with real-time schedules for rooms 634 and 637. Employees can reserve time slots up to one week in advance. Don’t forget to accept the invitation via email!`,
+			desc: t`A meeting room booking system with real-time schedules for rooms 634 and 637.`,
 			icon: <Icon alt="Rooms" src={rooms} />,
+			isActive: false,
 		},
 		{
+			id: 'alba',
 			title: t`Alba`,
-			desc: t`A frontend template project that documents architecture, tech stack, CI/CD setup, and showcases examples of theme usage. Serves as a foundation for consistent and scalable development.`,
+			desc: t`A frontend template project that documents architecture, tech stack, CI/CD setup.`,
 			icon: <Icon alt="Alba" src={alba} />,
+			isActive: true,
 		},
 		{
+			id: 'timesheet',
 			title: t`Timesheet`,
 			desc: t`A mobile-friendly extension of the Pampa system, designed for quick and convenient timesheet submissions on the go.`,
 			icon: <Icon alt="Timesheet" src={timesheet} />,
+			isActive: false,
+		},
+		{
+			id: 'bpmshop',
+			title: t`BPMShop`,
+			desc: t`Merch Merch Merch Merch Merch Merch Merch Merch Merch Merch Merch`,
+			icon: <Icon alt="Timesheet" src={timesheet} />,
+			isActive: false,
 		},
 	]
 
@@ -55,6 +74,8 @@ export const Home = memo(() => {
 					key={service.title}
 					desc={service.desc}
 					icon={service.icon}
+					id={service.id}
+					isActive={service.isActive}
 					title={service.title}
 				/>
 			))}
@@ -69,7 +90,7 @@ const Container = styled(Box)`
 	flex-wrap: wrap;
 	width: 100%;
 	gap: ${({ theme }) => theme.spacing(2)};
-		padding-bottom: 40px;
+	padding-bottom: 40px;
 `
 
 const Icon = styled('img')`

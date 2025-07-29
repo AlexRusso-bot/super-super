@@ -36,7 +36,7 @@ volumes:
     mountPath: /etc/nginx/nginx.conf
     subPath: nginx.conf
   # Variables for app
-  - name: super-app-host-variables
+  - name: super-app-host-environment-variables
     mountPath: /var/www/build/environment.js
     subPath: environment.js
   # Mock stub for auth
