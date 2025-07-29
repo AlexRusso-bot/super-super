@@ -2,7 +2,7 @@ commonBuildPipeline(
     appType: 'frontend',
     appMinorVersion: '1',
     appName: 'super-app-host',
-    projectName: 'super-app-host',
+    projectName: 'portal',
     environment: 'qa',
     appGitURL: 'https://bitbucket.bpm.lanit/scm/portal/super-app-host.git',
     nodejsVersion: 'nodejs-22',
