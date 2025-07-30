@@ -1,6 +1,6 @@
 docker:
   host: doxus.bpm.lanit
-  project: alba2
+  project: portal
 
 fluentbit:
   repository: {}
