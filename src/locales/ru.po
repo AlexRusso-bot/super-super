@@ -1,890 +1,136 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2025-07-15 23:09+0300\n"
+"POT-Creation-Date: 2025-07-30 13:41+0300\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: ru\n"
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Plural-Forms: \n"
-
-#. placeholder {0}: param.required ? 'Yes' : 'No'
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:122
-msgid "{0}"
-msgstr "{0}"
 
 #: src/App.tsx:16
 msgid "{message}"
-msgstr ""
+msgstr "{message}"
 
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:22
-msgid "1. Checkout Code"
-msgstr "1. Клонировать репозиторий"
+#: src/pages/Home/Home.tsx:22
+msgid "A centralized directory of all company employees with contact information."
+msgstr "Централизованный справочник весх сотрудников компании с контактной информацией."
 
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:47
-msgid "1. Copy Deployment Configuration"
-msgstr "1. Скопировать конфигурацию деплоя"
+#: src/pages/Home/Home.tsx:50
+msgid "A frontend template project that documents architecture, tech stack, CI/CD setup."
+msgstr "Шаблон фронтенд-проекта с описанием архитектуры, технологий и CI/CD."
 
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:18
-msgid "1. Pull Docker Image from Nexus"
-msgstr "1. Скачать Docker-образ из Nexus"
+#: src/pages/Home/Home.tsx:43
+msgid "A meeting room booking system with real-time schedules for rooms 634 and 637."
+msgstr "Система бронирования переговорных с расписанием в реальном времени для комнат 634 и 637."
 
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:67
-msgid "10. Notify Completion"
-msgstr "10. Отправить уведомление о завершении"
+#: src/pages/Home/Home.tsx:57
+msgid "A mobile-friendly extension of the Pampa system, designed for quick and convenient timesheet submissions on the go."
+msgstr "Мобильное расширение системы Pampa для удобной и быстрой отправки табелей в пути."
 
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:23
-msgid "2. Authentication"
-msgstr "2. Аутентификация"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:53
-msgid "2. Create Jenkins Project Folder"
-msgstr "2. Создать папку проекта в Jenkins"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:27
-msgid "2. Install Dependencies"
-msgstr "2. Установить зависимости"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:59
-msgid "3. Set Up Build Pipeline"
-msgstr "3. Настроить сборочный pipeline"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:32
-msgid "3. Type Checking"
-msgstr "3. Проверка типов"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:28
-msgid "3. Update QA Environment"
-msgstr "3. Обновить QA-среду"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:37
-msgid "4. Code Linting"
-msgstr "4. Проверка кода (lint)"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:65
-msgid "4. Set Up Deploy Pipeline"
-msgstr "4. Настроить pipeline деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:33
-msgid "4. Update PROD Environment"
-msgstr "4. Обновить PROD-среду"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:71
-msgid "5. Configure Production Deployment"
-msgstr "5. Настроить продакшен-деплой"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:42
-msgid "5. Run Tests"
-msgstr "5. Запустить тесты"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:38
-msgid "5. Verify Deployment"
-msgstr "5. Проверить деплой"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:47
-msgid "6. Dependency Audit"
-msgstr "6. Аудит зависимостей"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:76
-msgid "6. Request Deployment Credentials"
-msgstr "6. Запросить доступы для деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:52
-msgid "7. Build Project"
-msgstr "7. Собрать проект"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:57
-msgid "8. Create Docker Image"
-msgstr "8. Создать Docker-образ"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:62
-msgid "9. Publish Image to Nexus"
-msgstr "9. Отправить образ в Nexus"
-
-#: src/pages/InfoPages/CiCd/sections/BuildExample.tsx:20
-msgid "A typical function call commonBuildPipeline in Jenkinsfile"
-msgstr "Типичный вызов функции commonBuildPipeline в Jenkinsfile"
-
-#: src/pages/InfoPages/CiCd/sections/DeployExample.tsx:20
-msgid "A typical function call commonDeployPipeline in Jenkinsfile"
-msgstr "Типичный вызов функции commonDeployPipeline в Jenkinsfile"
-
-#: src/harness/BottomNav.tsx:32
-#: src/harness/Sidebar/SidebarMenu.tsx:42
-#: src/harness/NavBar/NavBar.tsx:29
-msgid "Home"
-msgstr "Шаблон"
+#: src/pages/Home/Home.tsx:36
+msgid "A project management system that provides visibility into projects and team members."
+msgstr "Система управления проектами, обеспечивающая прозрачность проектов и команд."
 
 #: src/hooks/usePwaInstall.tsx:20
 msgid "Add to Home Screen"
 msgstr "Добавить на главный экран"
 
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:131
-msgid "Additional Maven arguments"
-msgstr "Дополнительные аргументы Maven"
+#: src/pages/Home/Home.tsx:49
+msgid "Alba"
+msgstr "Alba"
 
-#: src/pages/InfoPages/About/sections/Theming.tsx:32
-msgid "Alba Template includes a powerful theming system powered by <0>MUI</0> and<1> Emotion</1>. You can easily switch between predefined color palettes, enable light/dark mode, and fully customize the UI."
-msgstr "Alba Template включает мощную систему темизации на базе <0>MUI</0> и<1>Emotion</1>. Легко переключайтесь между цветовыми схемами, включайте светлый/тёмный режим и настраивайте интерфейс под себя."
-
-#: src/pages/InfoPages/About/sections/StateManagement.tsx:18
-msgid "Alba Template integrates <0>Redux Toolkit</0> for predictable state management and <1>RTK Query</1> for efficient data fetching, caching, and updates."
-msgstr "Alba Template использует <0>Redux Toolkit</0> для управления состоянием и <1>RTK Query</1> для загрузки, кэширования и обновления данных."
-
-#: src/pages/InfoPages/About/sections/Intro.tsx:14
-msgid "Alba Template is a ready-to-use frontend starter built by the BPM team. It helps launch React + Vite projects quickly with a solid structure and common solutions already in place."
-msgstr "Alba Template — готовый стартовый шаблон от команды BPM. Помогает быстро запускать проекты на React + Vite со встроенной структурой и типовыми решениями."
-
-#: src/pages/InfoPages/About/sections/Pwa.tsx:18
-msgid "Alba Template is fully ready for production as a Progressive Web App (PWA). It uses Workbox to provide offline access, caching, and installability across devices."
-msgstr "Alba Template готов к продакшену как прогрессивное веб-приложение (PWA). Использует Workbox для офлайн-доступа, кэширования и установки на устройства."
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:22
-msgid "All applications follow a standardized two-stage pipeline: build and deploy. Artifacts are containerized and published automatically."
-msgstr "Все приложения используют стандартизированный двухэтапный пайплайн: сборка и деплой. Артефакты контейнеризируются и публикуются автоматически."
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:33
-msgid "Analyze TypeScript code for type errors without emitting output (`tsc --noEmit`)."
-msgstr "Анализ кода TypeScript на ошибки типов без генерации файлов (`tsc --noEmit`)"
+#: src/pages/Home/Home.tsx:29
+msgid "An internal evaluation tool where employees provide feedback on colleagues they’ve worked with."
+msgstr "Внутренний инструмент оценки, где сотрудники оставляют отзывы о коллегах, с которыми работали."
 
 #: src/hooks/usePwaInstall.tsx:18
 msgid "and then"
-msgstr "затем"
-
-#: src/index.tsx:45
-#~ msgid "App is ready to work offline."
-#~ msgstr "Приложение готово к работе в офлайне."
+msgstr "а затем"
 
 #: src/buisness/GlobalModals/modals/SettingsModal/panels/Appearance.tsx:45
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:25
-msgid "Application or service name"
-msgstr "Имя приложения или сервиса"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:26
-msgid "Application type for the build"
-msgstr "Тип приложения для сборки"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:18
-msgid "Application version (Git tag; not recommended to pass from file)"
-msgstr "Версия приложения (Git-тег; не рекомендуется передавать из файла)"
-
 #: src/buisness/GlobalModals/modals/LogoutModal.tsx:39
 #: src/buisness/GlobalModals/modals/LogoutModal.tsx:44
 msgid "Are you sure you want to logout?"
-msgstr "Вы точно хотите выйти из аккаунта?"
+msgstr "Вы уверены, что хотите выйти из системы?"
 
-#: src/pages/InfoPages/About/sections/Theming.tsx:57
-msgid "Auto-mode based on system theme or background contrast"
-msgstr "Автоматический режим на основе темы системы или контраста фона"
+#: src/pages/Home/Home.tsx:63
+msgid "BPMShop"
+msgstr "BPMShop"
 
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:49
-msgid "Automated scaffolding for API layers, entities, and mocks"
-msgstr "Автогенерация API-слоёв, сущностей и моков"
+#: src/pages/Home/Home.tsx:21
+msgid "Clan"
+msgstr "Клан"
 
-#: src/pages/InfoPages/About/sections/Pwa.tsx:37
-msgid "Automatic updates via Workbox runtime and precache strategies"
-msgstr "Автообновления через Workbox (runtime и precache стратегии)"
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:31
-msgid "BPM Facade Unified architecture"
-msgstr "Единая архитектура фасада BPM"
-
-#: src/pages/InfoPages/CiCd/CiCd.tsx:24
-msgid "Build arguments"
-msgstr "Аргументы сборки"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:207
-msgid "Build Pipeline Arguments"
-msgstr "Аргументы пайплайна сборки"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:82
-msgid "Build Pipeline Steps"
-msgstr "Этапы пайплайна сборки"
-
-#: src/pages/InfoPages/CiCd/CiCd.tsx:23
-msgid "Build Steps"
-msgstr "Этапы сборки"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:53
-msgid "Build the final project artifact (e.g., using `npm run build`, `vite build`, etc.)."
-msgstr "Собрать финальный артефакт проекта (например, через `npm run build`, `vite build` и т.д.)"
-
-#: src/pages/InfoPages/CiCd/CiCd.tsx:25
-msgid "build.jenkinsfile"
-msgstr "build.jenkinsfile"
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:37
-msgid "Built-in PWA support with offline access and installability"
-msgstr "Встроенная поддержка PWA с офлайн-доступом и установкой"
-
-#: src/pages/InfoPages/About/sections/Pwa.tsx:42
-msgid "Caching for images, fonts, API responses, and navigation requests"
-msgstr "Кэширование изображений, шрифтов, ответов API и навигационных запросов"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:48
-msgid "Check dependencies for known vulnerabilities using `npm audit` or similar tools."
-msgstr "Проверка зависимостей на уязвимости с помощью `npm audit` или аналогов"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:39
-msgid "Check deployment status and notify the team via email."
-msgstr "Проверить статус деплоя и уведомить команду по email"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:84
-msgid "CI & Infrastructure"
-msgstr "CI и инфраструктура"
-
-#: src/harness/Sidebar/SidebarMenu.tsx:48
-#: src/harness/NavBar/NavBar.tsx:34
-msgid "CI/CD"
-msgstr "CI/CD"
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:61
-msgid "CI/CD integration and typical infrastructure setup"
-msgstr "Интеграция CI/CD и базовая настройка инфраструктуры"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:71
-msgid "Code Style & Tooling"
-msgstr "Стиль кода и инструменты"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:154
-msgid "Common Deploy Pipeline"
-msgstr "Общий пайплайн деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:144
-msgid "Common Deploy Pipeline helps you deploy Helm-based applications with minimal configuration. Below are the parameters supported by this pipeline."
-msgstr "Общий пайплайн деплоя позволяет разворачивать приложения на Helm с минимальной настройкой. Ниже указаны поддерживаемые параметры."
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:43
-msgid "Consistent code style, formatting rules, and pre-commit quality control"
-msgstr "Единый стиль кода, правила форматирования и проверка качества при коммите"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:36
-msgid "Consistent UI powered by custom MUI theme via internal design system."
-msgstr "Унифицированный интерфейс на базе кастомной темы MUI и внутренней дизайн-системы"
-
-#: src/pages/InfoPages/components/Toc.tsx:19
+#: src/pages/components/Toc.tsx:19
 msgid "Contents"
 msgstr "Содержание"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:44
-msgid "Copy the \"deploy\" folder from the Alba Template project into the root of your own project. It contains Helm charts and Jenkinsfiles for build and deploy."
-msgstr "Скопируйте папку \"deploy\" из проекта Alba Template в корень своего проекта. В ней находятся Helm-чарты и Jenkinsfile для сборки и деплоя."
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:68
-msgid "Create a \"prod\" subfolder. Inside it, add a \"deploy-prod\" pipeline linked to the same \"deploy.jenkinsfile\". Use production-specific credentials and namespaces."
-msgstr "Создайте подпапку \"prod\". Внутри — пайплайн \"deploy-prod\", связанный с тем же \"deploy.jenkinsfile\". Используйте продакшен-доступы и namespace."
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:62
-msgid "Create another \"Pipeline\" named \"deploy\". Link it to \"deploy/deploy.jenkinsfile\". This handles the actual deployment process."
-msgstr "Создайте пайплайн \"deploy\" и привяжите его к \"deploy/deploy.jenkinsfile\" — он отвечает за сам процесс деплоя."
-
-#: src/pages/InfoPages/CiCd/sections/Intro.tsx:29
-msgid "Currently, the unified pipeline for all projects is considered the target solution for all company projects."
-msgstr "На данный момент единый пайплайн считается целевым решением для всех проектов компании."
-
-#: src/pages/InfoPages/About/sections/StateManagement.tsx:48
-msgid "Custom typed hooks: <0>useAppSelector</0> and <1>useAppDispatch</1>"
-msgstr "Собственные типизированные хуки: <0>useAppSelector</0> и <1>useAppDispatch</1>"
 
 #: src/buisness/GlobalModals/modals/SettingsModal/panels/Appearance.tsx:48
 msgid "Dark Mode Options"
 msgstr "Настройки тёмной темы"
 
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:109
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:178
-msgid "Default"
-msgstr "По умолчанию"
+#: src/harness/BottomNav.tsx:32
+msgid "Home"
+msgstr "Главная"
 
-#: src/pages/InfoPages/CiCd/CiCd.tsx:27
-msgid "Deploy Arguments"
-msgstr "Аргументы деплоя"
+#: src/pages/Home/Home.tsx:28
+msgid "Hurma"
+msgstr "Hurma"
 
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:139
-msgid "Deploy Pipeline Arguments"
-msgstr "Аргументы пайплайна деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:53
-msgid "Deploy Pipeline Steps"
-msgstr "Этапы пайплайна деплоя"
-
-#: src/pages/InfoPages/CiCd/CiCd.tsx:26
-msgid "Deploy Steps"
-msgstr "Этапы деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:29
-msgid "Deploy the application to the QA environment using Helm, kubectl, or other tools."
-msgstr "Задеплойте приложение в QA-среду с помощью Helm, kubectl или других инструментов"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:34
-msgid "Deploy to production using a Git tag or manual approval, with support for rollback and high availability."
-msgstr "Деплой в продакшен по Git-тегу или через ручное подтверждение. Поддерживается откат и отказоустойчивость."
-
-#: src/pages/InfoPages/CiCd/CiCd.tsx:28
-msgid "deploy.jenkinsfile"
-msgstr "deploy.jenkinsfile"
-
-#: src/pages/InfoPages/About/About.tsx:30
-#: src/pages/InfoPages/About/sections/Deployment.tsx:19
-msgid "Deployment"
-msgstr "Деплой"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:38
-msgid "Deployment Steps"
-msgstr "Этапы деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:106
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:175
-msgid "Description"
-msgstr "Описание"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:39
-msgid "Design System"
-msgstr "Дизайн-система"
-
-#: src/pages/InfoPages/About/About.tsx:29
-msgid "Development & Tooling"
-msgstr "Разработка и инструменты"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:125
-msgid "Docker version"
-msgstr "Версия Docker"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:75
-msgid "Docker version to use"
-msgstr "Используемая версия Docker"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:43
-msgid "Efficient API caching, fetching, and state handling using Redux Toolkit."
-msgstr "Эффективное кэширование API, загрузка данных и управление состоянием с помощью Redux Toolkit"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:69
-msgid "Email recipients (comma or newline-separated)"
-msgstr "Получатели email (через запятую или с новой строки)"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:101
-msgid "Email recipients (comma-separated or one per line)"
-msgstr "Получатели email (через запятую или по одному на строку)"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:154
-msgid "Enable audit?"
-msgstr "Включить аудит?"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:145
-msgid "Enable auto-deploy?"
-msgstr "Включить авто-деплой?"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:139
-msgid "Enable Code Quality Check?"
-msgstr "Включить проверку качества кода?"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:135
-msgid "Enable tests?"
-msgstr "Запускать тесты?"
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:36
-msgid "Environment Flexibility"
-msgstr "Гибкость окружений"
-
-#: src/pages/InfoPages/CiCd/sections/BuildExample.tsx:15
-msgid "Example of a build.jenkinsfile"
-msgstr "Пример файла build.jenkinsfile"
-
-#: src/pages/InfoPages/CiCd/sections/DeployExample.tsx:15
-msgid "Example of a deploy.jenkinsfile"
-msgstr "Пример файла deploy.jenkinsfile"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:43
-msgid "Execute unit and integration tests to validate application functionality."
-msgstr "Выполнить unit- и интеграционные тесты для проверки работоспособности приложения"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:151
-msgid "Fail the build if vulnerabilities are found?"
-msgstr "Прерывать сборку при обнаружении уязвимостей?"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:30
-msgid "Fast, modern dev environment with TypeScript support."
-msgstr "Быстрая современная среда разработки с поддержкой TypeScript"
-
-#: src/harness/BottomNav.tsx:84
-#~ msgid "Form"
-#~ msgstr "Форма"
-
-#: src/harness/Sidebar/SidebarMenu.tsx:60
-#: src/harness/NavBar/NavBar.tsx:44
-msgid "Form Demo"
-msgstr "Демо формы"
-
-#: src/pages/FormDemo/FormDemo.tsx:27
-msgid "Form submitted successfully"
-msgstr "Форма успешно отправлена"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:158
-msgid "Frontend audit level"
-msgstr "Уровень аудита фронтенда"
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:42
-msgid "Full CI/CD Spec"
-msgstr "Полные спецификации CI/CD"
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:67
-msgid "Full internationalization support"
-msgstr "Полная поддержка интернационализации"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:49
-msgid "Full offline support and installable app experience with service workers."
-msgstr "Полноценная офлайн-поддержка и возможность установки приложения через сервис-воркеры"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:58
-msgid "Generate a Docker image based on the compiled artifact using a Dockerfile."
-msgstr "Собрать Docker-образ на основе собранного артефакта с помощью Dockerfile"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:61
-msgid "Generate API slices, mocks, and types instantly using plop automation."
-msgstr "Быстрая генерация API-слайсов, моков и типов через автоматизацию на plop"
-
-#: src/pages/InfoPages/CiCd/CiCd.tsx:22
-msgid "Getting Started"
-msgstr "Начало работы"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:23
-msgid "Getting Started Overview"
-msgstr "Обзор начальных шагов"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:54
-msgid "Git branch to build"
-msgstr "Ветка Git для сборки"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:46
-msgid "Git branch to deploy from"
-msgstr "Ветка Git для деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:39
-msgid "Git repository URL"
-msgstr "URL репозитория Git"
-
-#: src/pages/InfoPages/About/sections/StateManagement.tsx:41
-msgid "Global <0>store</0> setup with dynamic API reducer injection"
-msgstr "Глобальное хранилище <0>store</0> с динамической подгрузкой API-редьюсеров"
-
-#: src/pages/InfoPages/About/sections/Theming.tsx:62
-msgid "Global styles with <0>custom scrollbars, tooltips, and dialogs</0>"
-msgstr "Глобальные стили с <0>кастомными скроллбарами, тултипами и диалогами</0>"
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:30
-msgid "Helm-based Kubernetes Deployment"
-msgstr "Деплой в Kubernetes через Helm"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:81
-msgid "Helm-ready setup and reusable Jenkins pipeline for deployments."
-msgstr "Структура, готовая к Helm, и переиспользуемый Jenkins-пайплайн для деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/Intro.tsx:31
-msgid "Important"
-msgstr "Важно"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:50
-msgid "In Jenkins, create a new folder under the appropriate space. Name it after your project and optionally configure permissions."
-msgstr "Создайте новую папку в Jenkins в нужном пространстве. Назовите по имени проекта и при необходимости настройте доступы"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:56
-msgid "Inside the project folder, create a new \"Pipeline\" named \"build\". Link it to \"deploy/build.jenkinsfile\" in your repo. Run once to auto-load parameters."
-msgstr "Внутри папки проекта создайте новый \"Pipeline\" с именем \"build\". Привяжите его к \"deploy/build.jenkinsfile\" в вашем репозитории. Запустите один раз для автозагрузки параметров."
-
-#: src/harness/Sidebar/SidebarMenu.tsx:73
-#: src/harness/Sidebar/SidebarMenu.tsx:84
+#: src/harness/Sidebar/SidebarMenu.tsx:37
+#: src/harness/Sidebar/SidebarMenu.tsx:48
 msgid "Install App"
 msgstr "Установить приложение"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:28
-msgid "Install project dependencies using `npm ci` to ensure reproducible builds."
-msgstr "Установить зависимости проекта через `npm ci` для повторяемости сборки"
-
-#: src/pages/InfoPages/About/sections/Pwa.tsx:27
-msgid "Installable on mobile and desktop platforms"
-msgstr "Можно установить на мобильные и настольные устройства"
-
-#: src/pages/InfoPages/About/sections/StateManagement.tsx:34
-msgid "Integrated <0>RTK Query</0> for API requests, caching, and auto re-fetching"
-msgstr "Интеграция с <0>RTK Query</0> для API-запросов, кеширования и автоматического обновления"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:75
-msgid "Integrated LinguiJS for translation, pluralization, and language detection."
-msgstr "Интеграция с LinguiJS для перевода, множественного числа и определения языка"
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:73
-msgid "Integrated testing"
-msgstr "Интегрированное тестирование"
-
-#: src/pages/InfoPages/About/About.tsx:22
-msgid "Introduction"
-msgstr "Введение"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:107
-msgid "JDK version"
-msgstr "Версия JDK"
-
-#: src/pages/InfoPages/CiCd/sections/Intro.tsx:17
-msgid "Jenkins pipelines are an integral part of our CI/CD system. They automate the processes of build, testing, and deployment, ensuring the efficient and consistent delivery of applications."
-msgstr "Пайплайны Jenkins — ключевая часть нашей CI/CD-системы. Они автоматизируют сборку, тестирование и деплой, обеспечивая стабильную и быструю доставку приложений."
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:24
-msgid "Jenkins-powered CI/CD"
-msgstr "CI/CD на Jenkins"
-
-#: src/pages/InfoPages/About/About.tsx:23
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:19
-msgid "Key Features"
-msgstr "Ключевые возможности"
-
-#: src/pages/Login/Login.tsx:87
-msgid "Let’s get you in"
-msgstr "Войдите в систему"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:78
-msgid "Localization (i18n)"
-msgstr "Локализация (i18n)"
-
-#: src/harness/Sidebar/SidebarMenu.tsx:113
-msgid "Login"
-msgstr "Логин"
-
-#: src/pages/Login/Login.tsx:64
-msgid "Login failed"
-msgstr "Ошибка входа"
-
-#: src/harness/Sidebar/SidebarMenu.tsx:104
-msgid "Logout"
-msgstr "Выйти"
 
 #: src/buisness/GlobalModals/modals/LogoutModal.tsx:40
 msgid "Logout Confirmation"
 msgstr "Подтверждение выхода"
 
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:61
-msgid "Major version of the application"
-msgstr "Основная версия приложения"
-
 #: src/buisness/GlobalModals/modals/SettingsModal/SettingsModal.tsx:67
 msgid "Manage Your settings and preferences"
-msgstr "Управление настройками и предпочтениями"
+msgstr "Управляйте настройками и предпочтениями"
 
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:228
-msgid "Mandatory arguments"
-msgstr "Обязательные аргументы"
+#: src/pages/Home/Home.tsx:64
+msgid "Merch Merch Merch Merch Merch Merch Merch Merch Merch Merch Merch"
+msgstr "Мерч Мерч Мерч Мерч Мерч Мерч Мерч Мерч Мерч Мерч Мерч"
 
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:159
-msgid "Mandatory parameters"
-msgstr "Обязательные параметры"
+#: src/buisness/GlobalModals/modals/OpenRemoteApp/OpenRemoteApp.tsx:24
+msgid "Open App"
+msgstr "Открыть приложение"
 
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:220
-msgid "Mandatory parameters contain essential project information, while optional parameters are used to customize the build process."
-msgstr "Обязательные параметры содержат основную информацию о проекте, а необязательные — позволяют настраивать сборку."
+#: src/pages/Home/Home.tsx:35
+msgid "Pampa"
+msgstr "Pampa"
 
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:151
-msgid "Mandatory parameters define the core context of the application and its environment. Optional ones let you customize deployment."
-msgstr "Обязательные параметры задают контекст приложения и окружения. Необязательные — позволяют гибко настроить деплой."
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:134
-msgid "Maven goals"
-msgstr "Цели Maven"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:113
-msgid "Maven version"
-msgstr "Версия Maven"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:68
-msgid "Minor version of the application"
-msgstr "Минорная версия приложения"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:64
-msgid "Mock + API Generators"
-msgstr "Генераторы моков и API"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:55
-msgid "Mock API requests and fast unit tests with modern mocking/testing tools."
-msgstr "Мокирование API-запросов и быстрые юнит-тесты с современными инструментами"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:58
-msgid "MSW + Vitest"
-msgstr "MSW + Vitest"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:95
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:169
-msgid "Name"
-msgstr "Имя"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:40
-msgid "Name of the application/service"
-msgstr "Имя приложения или сервиса"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:119
-msgid "Node.js version"
-msgstr "Версия Node.js"
-
-#: src/pages/InfoPages/About/sections/Pwa.tsx:32
-msgid "Offline support for key routes, assets, and cached pages"
-msgstr "Офлайн-доступ к ключевым маршрутам, ресурсам и кэшированным страницам"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:234
-msgid "Optional arguments"
-msgstr "Необязательные аргументы"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:165
-msgid "Optional parameters"
-msgstr "Необязательные параметры"
-
-#: src/pages/Login/Login.tsx:103
-msgid "Password (admin)"
-msgstr "Пароль (admin)"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:53
-msgid "Path to Helm chart (within the repository)"
-msgstr "Путь к Helm-чарту (внутри репозитория)"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:89
-msgid "Path to the Dockerfile (if not in the root)"
-msgstr "Путь к Dockerfile (если не в корне)"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:95
-msgid "Path to the Helm chart (if not in the root)"
-msgstr "Путь к Helm-чарту (если не в корне)"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:83
-msgid "Path to the source code in the repository (if not in the root)"
-msgstr "Путь к исходному коду в репозитории (если не в корне)"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:67
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:95
-msgid "Pipeline Steps"
-msgstr "Этапы пайплайна"
-
-#: src/pages/FormDemo/FormDemo.tsx:31
-msgid "Please fill in all required fields"
-msgstr "Пожалуйста, заполните все обязательные поля"
-
-#: src/pages/Login/Login.tsx:71
-msgid "Please fill out the required fields"
-msgstr "Заполните обязательные поля"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:68
-msgid "Pre-configured ESLint, Prettier, Husky, and lint rules for consistency."
-msgstr "Преднастройка ESLint, Prettier, Husky и правил линтинга для единообразия"
-
-#: src/pages/InfoPages/About/sections/StateManagement.tsx:27
-msgid "Preconfigured <0>Redux Toolkit</0> slices with modular reducer structure"
-msgstr "Преднастроенные срезы <0>Redux Toolkit</0> с модульной структурой редьюсеров"
-
-#: src/pages/InfoPages/About/sections/Theming.tsx:49
-msgid "Predefined themes like <0>Dark Purple</0>, <1>Light Blue</1>, and <2>Aurora</2>"
-msgstr "Готовые темы, такие как <0>Dark Purple</0>, <1>Light Blue</1> и <2>Aurora</2>"
-
-#: src/index.tsx:25
-#~ msgid "Preparing app for offline use..."
-#~ msgstr "Подготовка приложения к офлайн-режиму…"
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:25
-msgid "Production-ready frontend foundation"
-msgstr "Фронтенд-основа, готовая к продакшену"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:32
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:33
-msgid "Project name"
-msgstr "Название проекта"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:63
-msgid "Push the Docker image to a private registry (e.g., Nexus) for deployment."
-msgstr "Загрузить Docker-образ в приватный реестр (например, Nexus) для деплоя"
-
-#: src/pages/InfoPages/About/About.tsx:27
-msgid "Pwa & Offline Support"
-msgstr "PWA и офлайн-доступ"
-
-#: src/pages/InfoPages/About/sections/Pwa.tsx:14
-msgid "PWA & Offline Support"
-msgstr "PWA и офлайн-доступ"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:52
-msgid "PWA + Workbox"
-msgstr "PWA + Workbox"
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:40
-msgid "Refer to the internal DevOps documentation for pipeline usage, custom overrides, Helm CLI support, and versioning strategy."
-msgstr "См. внутреннюю DevOps-документацию по пайплайнам, кастомизации, Helm CLI и стратегии версионирования"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:47
-msgid "Repository URL with source code"
-msgstr "URL репозитория с исходным кодом"
-
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:102
-msgid "Required"
-msgstr "Обязательно"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:19
-msgid "Retrieve a previously built and published Docker image from the private Nexus registry."
-msgstr "Получить ранее собранный и опубликованный Docker-образ из приватного реестра Nexus"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:23
-msgid "Retrieve the source code from the Git repository to prepare for subsequent pipeline steps."
-msgstr "Получить исходный код из репозитория Git для последующих этапов пайплайна"
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:28
-msgid "Reusable Helm charts are included in the repo under deploy/helm. Environment-specific values are passed through ConfigMaps."
-msgstr "Переиспользуемые Helm-чарты находятся в папке deploy/helm. Значения окружения задаются через ConfigMap"
-
-#: src/harness/BottomNav.tsx:83
-#~ msgid "RTK"
-#~ msgstr "RTK"
-
-#: src/harness/Sidebar/SidebarMenu.tsx:54
-#: src/harness/NavBar/NavBar.tsx:39
-msgid "RTK Demo"
-msgstr "Демо RTK"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:46
-msgid "RTK Query"
-msgstr "RTK Query"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:68
-msgid "Send notifications about CI/CD completion via email, Slack, or other channels."
-msgstr "Отправить уведомления о завершении CI/CD через email, Slack или другие каналы"
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:24
-msgid "Set up connection and authentication to the target environment for deployment execution."
-msgstr "Настройка подключения и аутентификации к целевому окружению для выполнения деплоя"
+#: src/pages/Home/Home.tsx:42
+msgid "Rooms"
+msgstr "Комнаты"
 
 #: src/harness/BottomNav.tsx:38
-#: src/harness/Sidebar/SidebarMenu.tsx:125
+#: src/harness/Sidebar/SidebarMenu.tsx:69
 #: src/buisness/GlobalModals/modals/SettingsModal/SettingsModal.tsx:68
 msgid "Settings"
 msgstr "Настройки"
-
-#: src/pages/Login/Login.tsx:109
-msgid "Sign In"
-msgstr "Войти"
-
-#: src/pages/InfoPages/About/About.tsx:28
-#: src/pages/InfoPages/About/sections/StateManagement.tsx:14
-msgid "State Management"
-msgstr "Управление состоянием"
-
-#: src/pages/InfoPages/About/sections/Theming.tsx:42
-msgid "Supports <0>Light</0> and <1>Dark</1> modes"
-msgstr "Поддержка <0>светлой</0> и <1>тёмной</1> темы"
 
 #: src/buisness/GlobalModals/modals/SettingsModal/panels/Appearance.tsx:68
 msgid "System"
 msgstr "Системная"
 
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:60
-msgid "Target deployment environment"
-msgstr "Целевое окружение для деплоя"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:77
-msgid "Target environment for deployment (if auto-deploy is enabled)"
-msgstr "Целевое окружение для деплоя (если включён авто-деплой)"
-
-#: src/pages/InfoPages/About/About.tsx:24
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:26
-msgid "Tech Stack"
-msgstr "Стек технологий"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:87
-msgid "The build pipeline is responsible for validating, testing, compiling, and packaging the application into a Docker image. Once completed, the image is pushed to a Nexus repository and optionally passed on to the deploy pipeline."
-msgstr "Сборочный пайплайн отвечает за проверку, тестирование, компиляцию и упаковку приложения в Docker-образ. После этого образ отправляется в Nexus и, при необходимости, передаётся в пайплайн деплоя."
-
-#: src/pages/InfoPages/CiCd/sections/DeploySteps.tsx:58
-msgid "The deploy pipeline is responsible for delivering the built Docker image to the desired environment."
-msgstr "Пайплайн деплоя доставляет собранный Docker-образ в нужное окружение"
-
-#: src/pages/InfoPages/About/sections/Deployment.tsx:34
-msgid "The pipelines support multiple environments such as qa, stage, and prod, with NGINX configs and runtime variables injected per environment."
-msgstr "Пайплайны поддерживают окружения qa, stage и prod с отдельными конфигурациями NGINX и переменными окружения"
-
-#: src/pages/InfoPages/About/sections/Intro.tsx:21
-msgid "The template reflects real practices used in commercial apps and internal tools. Alba saves time on setup and keeps teams focused on building features."
-msgstr "Шаблон отражает реальные практики из коммерческих приложений и внутренних инструментов. Alba экономит время на настройку и позволяет команде сосредоточиться на разработке"
-
 #: src/buisness/GlobalModals/modals/SettingsModal/panels/Appearance.tsx:58
 msgid "Theme Selection"
 msgstr "Выбор темы"
 
-#: src/pages/InfoPages/About/About.tsx:26
-#: src/pages/InfoPages/About/sections/Theming.tsx:28
-msgid "Theming & Customization"
-msgstr "Темизация и кастомизация"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:28
-msgid "This guide walks you through deploying your frontend project based on the Alba Template. It involves transferring deployment scripts, configuring Jenkins pipelines, and deploying to Kubernetes via Helm."
-msgstr "Этот гайд проведёт вас через процесс деплоя фронтенд-проекта на базе Alba Template. В него входит перенос скриптов деплоя, настройка пайплайнов Jenkins и деплой в Kubernetes через Helm"
-
-#: src/pages/InfoPages/CiCd/sections/GettingStarted.tsx:74
-msgid "To access Nexus and Kubernetes clusters, contact engineering support via task system or Telegram: @perloffka (Maksim) or @sssx_xsss (Evgeny)."
-msgstr "Для доступа к Nexus и Kubernetes-кластерам обратитесь в техподдержку через таск-систему или Telegram: @perloffka (Максим) или @sssx_xsss (Евгений)"
+#: src/pages/Home/Home.tsx:56
+msgid "Timesheet"
+msgstr "Табель учёта"
 
 #: src/hooks/usePwaInstall.tsx:17
 msgid "To install the app on iOS Safari, click on"
 msgstr "Чтобы установить приложение в Safari на iOS, нажмите"
 
-#: src/pages/InfoPages/CiCd/sections/DeployArguments.tsx:98
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:172
-msgid "Type"
-msgstr "Тип"
-
-#: src/pages/InfoPages/About/About.tsx:25
-#: src/pages/InfoPages/About/sections/TypographyShowcase.tsx:35
-msgid "Typography"
-msgstr "Шрифты"
-
-#: src/pages/Login/Login.tsx:42
-msgid "Unexpected error"
-msgstr "Неожиданная ошибка"
-
-#: src/pages/InfoPages/About/sections/KeyFeatures.tsx:55
-msgid "Unified design system with theming and UI extensions"
-msgstr "Унифицированная дизайн-система с поддержкой тем и UI-расширений"
-
-#: src/pages/InfoPages/CiCd/CiCd.tsx:21
-#: src/pages/InfoPages/CiCd/sections/Intro.tsx:13
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:222
-msgid "Unified Pipeline"
-msgstr "Единый пайплайн"
-
-#: src/pages/InfoPages/CiCd/sections/BuildArguments.tsx:212
-msgid "Unified Pipeline is integrated into the project by calling a single method, with all step logic encapsulated within that method. There is a minimal set of arguments required to call this method."
-msgstr "Единый пайплайн подключается через вызов одного метода. Вся логика шагов инкапсулирована внутри. Для вызова нужен минимальный набор аргументов."
-
-#: src/pages/Login/Login.tsx:95
-msgid "Username (admin)"
-msgstr "Имя пользователя (admin)"
-
-#: src/pages/InfoPages/CiCd/sections/BuildSteps.tsx:38
-msgid "Verify code style and catch potential issues using ESLint (`eslint .`)."
-msgstr "Проверить стиль кода и найти ошибки с помощью ESLint (`eslint .`)"
-
-#: src/pages/InfoPages/About/sections/TechStackOverview.tsx:33
-msgid "Vite + React"
-msgstr "Vite + React"
-
-#: src/pages/Login/Login.tsx:63
-msgid "Welcome"
-msgstr "Добро пожаловать"
-
-#: src/pages/Login/Login.tsx:39
-msgid "Welcome back!"
-msgstr "С возвращением!"
-
-#: src/pages/InfoPages/About/sections/Intro.tsx:10
-msgid "Welcome to Alba Template"
-msgstr "Добро пожаловать в Alba Template"
-
 #: src/buisness/GlobalModals/modals/LogoutModal.tsx:23
 msgid "You have been successfully logged out"
-msgstr "Вы вышли из аккаунта"
+msgstr "Вы успешно вышли из системы"

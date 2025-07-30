@@ -25,9 +25,9 @@ const mfConfig: any = {
 			name: 'remote', // Добавляем обязательное свойство name
 		},
 		alba: {
-			entry: 'http://localhost:3000/remoteEntry.js',
 			type: 'module',
-			name: 'alba', // Добавляем обязательное свойство name
+			entry: 'https://alba-template.apps.k8s.bpm.lanit/remoteEntry.js',
+			name: 'alba', // обязательно
 		},
 		hurma: {
 			entry: 'http://localhost:4173/remoteEntry.js',
@@ -80,28 +80,5 @@ export default defineConfig({
 	],
 	resolve: {
 		extensions: ['.tsx', '.ts', '.jsx', '.js', '.json', '.mjs', '.mts'],
-	},
-	build: {
-		rollupOptions: {
-			onwarn(warning, warn) {
-				if (
-					warning.code === 'SOURCEMAP_ERROR' ||
-					warning.message.includes('PURE') // ignore PURE comment warning
-				) {
-					return
-				}
-				warn(warning)
-			},
-			output: {
-				manualChunks(id) {
-					if (id.includes('node_modules')) {
-						if (id.includes('@mui') || id.includes('@emotion')) {
-							return 'ui-lib'
-						}
-						return 'vendor' // other node_modules
-					}
-				},
-			},
-		},
-	},
+	}
 })
