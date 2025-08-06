@@ -4,14 +4,15 @@ import { useLingui } from '@lingui/react'
 import { alpha, Box, Typography } from '@mui/material'
 
 import { Card } from '@common'
-import { openModal, useAppDispatch } from '@store'
+import { chengeModule, openModal, useAppDispatch } from '@store'
 
+import type { ModuleName } from '@models'
 import type { FC, ReactNode } from 'react'
 
 interface CardAboutProps {
 	icon: ReactNode
 	title: string
-	id: string
+	id: ModuleName
 	desc: string
 	href?: string
 	isCustom?: boolean
@@ -55,6 +56,11 @@ export const CardService: FC<CardAboutProps> = ({
 			info={isActive}
 			onClick={() => {
 				dispatch(
+					chengeModule({
+						moduleType: id,
+					}),
+				)
+				dispatch(
 					openModal({
 						modalType: 'remoteAppModal',
 						modalProps: {
@@ -97,5 +103,5 @@ const InfoCard = styled(Card, {
 			info ? alpha(theme.palette.success.main, 0.2) : alpha(theme.palette.error.main, 0.2)};
 	}
 
-	width: 300px;
+	max-width: 100%;
 `

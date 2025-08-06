@@ -37,6 +37,6 @@ const PageContext = styled(Box, {
 	shouldForwardProp: prop => prop !== 'isMobile',
 })<{ isMobile: boolean }>`
 	overflow: auto;
-	padding-left: ${({ theme }) => theme.spacing(4)};
+	padding: 0 ${({ theme }) => theme.spacing(4)};
 	padding-bottom: ${({ isMobile }) => (isMobile ? '64px' : '0')};
 `

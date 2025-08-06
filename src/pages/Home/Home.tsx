@@ -12,10 +12,12 @@ import rooms from '@assets/rooms.png'
 import timesheet from '@assets/timesheet.png'
 import { CardService } from '@buisness'
 
+import type { Service } from '@models'
+
 export const Home = memo(() => {
 	useLingui()
 
-	const services = [
+	const services: Service[] = [
 		{
 			id: 'clan',
 			title: t`Clan`,
@@ -86,11 +88,14 @@ export const Home = memo(() => {
 Home.displayName = 'Home'
 
 const Container = styled(Box)`
-	display: flex;
-	flex-wrap: wrap;
 	width: 100%;
-	gap: ${({ theme }) => theme.spacing(2)};
 	padding-bottom: 40px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: ${({ theme }) => theme.spacing(2)};
+	@media (max-width: 960px) {
+		grid-template-columns: 1fr;
+	}
 `
 
 const Icon = styled('img')`

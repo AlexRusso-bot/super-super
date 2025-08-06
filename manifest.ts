@@ -1,15 +1,15 @@
 import type { ManifestOptions } from 'vite-plugin-pwa'
 
 const manifest: Partial<ManifestOptions> = {
-	name: 'Alba Template',
-	short_name: 'Alba',
+	name: 'Super App Template',
+	short_name: 'Super App',
 	display: 'standalone',
 	scope: '/',
 	start_url: '/',
 	theme_color: '#7764E8',
 	background_color: '#171D34',
 	description:
-		'Alba is a modern web app template with built-in PWA support, modular architecture, and offline-first experience.',
+		'Super App is a modern web app template with built-in PWA support, modular architecture, and offline-first experience.',
 	categories: ['utilities'],
 	edge_side_panel: {
 		preferred_width: 500,

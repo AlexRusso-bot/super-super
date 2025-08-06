@@ -30,7 +30,7 @@ const mfConfig: any = {
 			name: 'alba', // обязательно
 		},
 		hurma: {
-			entry: 'http://localhost:4173/remoteEntry.js',
+			entry: 'https://hurma-demo.bpm.lanit/remoteEntry.js',
 			type: 'module',
 			name: 'hurma', // Добавляем обязательное свойство name
 		},
@@ -80,5 +80,5 @@ export default defineConfig({
 	],
 	resolve: {
 		extensions: ['.tsx', '.ts', '.jsx', '.js', '.json', '.mjs', '.mts'],
-	}
+	},
 })
