@@ -1,4 +1,4 @@
-import type { JSX } from 'react'
+import type { ReactNode } from 'react'
 
 export type ModuleName = 'alba' | 'hurma' | 'clan' | 'pampa' | 'rooms' | 'timesheet' | 'bpmshop'
 
@@ -6,6 +6,7 @@ export interface Service {
 	id: ModuleName
 	title: string
 	desc: string
-	icon: JSX.Element
-	isActive: boolean
+	icon: ReactNode
+	backgroundImage: ReactNode
+	isLarge?: boolean
 }

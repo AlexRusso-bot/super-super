@@ -4,17 +4,22 @@ import styled from '@emotion/styled'
 import { Box, Button } from '@mui/material'
 
 import { LogoWithText } from '@common'
+import { useResponsiveDisplay } from '@utils'
 
 import { LanguageToggle } from './LanguageToggle'
 import { SettingsToggleButton } from './SettingsToggleButton'
 
 export const NavBar = () => {
+	const isMobile = useResponsiveDisplay()
 	const navigate = useNavigate()
 	const theme = useTheme()
 
 	return (
 		<StyledAppBar color="transparent">
-			<Toolbar sx={{ justifyContent: 'space-between', alignItems: 'center', height: '100%' }}>
+			<Toolbar
+				isMobile={isMobile}
+				sx={{ justifyContent: 'space-between', alignItems: 'center', height: '100%' }}
+			>
 				<Box
 					sx={{
 						display: 'flex',
@@ -54,9 +59,10 @@ export const ActionButton = styled(Button)`
 	padding: 12px;
 `
 
-export const Toolbar = styled(Box)`
+export const Toolbar = styled(Box, {
+	shouldForwardProp: prop => prop !== 'isMobile',
+})<{ isMobile: boolean }>`
 	display: flex;
 	justify-content: space-between;
-	padding-left: ${({ theme }) => theme.spacing(4)};
-	padding-right: ${({ theme }) => theme.spacing(4)};
+	padding: 0 ${({ theme, isMobile }) => (isMobile ? theme.spacing(2) : theme.spacing(6))};
 `
