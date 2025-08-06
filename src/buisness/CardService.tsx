@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import styled from '@emotion/styled'
 import { useLingui } from '@lingui/react'
-import { alpha, Box, Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 
 import { Card } from '@common'
 import { chengeModule, openModal, useAppDispatch } from '@store'
@@ -14,46 +14,43 @@ interface CardAboutProps {
 	title: string
 	id: ModuleName
 	desc: string
+	backgroundImage: ReactNode
 	href?: string
 	isCustom?: boolean
-	info?: boolean
-
-	isActive: boolean
+	isLarge?: boolean
 }
 
 export const CardService: FC<CardAboutProps> = ({
 	icon,
+	isLarge,
 	id,
 	title,
 	desc,
+	backgroundImage,
 	href,
-	info = false,
-	isActive,
 }) => {
 	const dispatch = useAppDispatch()
 	useLingui()
 	const content = (
 		<ItemContent>
-			<IconWrapper>{icon}</IconWrapper>
-			<Box>
-				<Typography alignItems="center" display="flex" gap={1} variant="text_md_semibold">
-					{title}
-				</Typography>
-				<Typography variant="text_sm_regular">{desc}</Typography>
+			<Box display="flex" justifyContent="space-between" width="100%">
+				<Typography variant={isLarge ? 'header_2xl_bold' : 'text_xl_semibold'}>{title}</Typography>
+				<IconWrapper>{icon}</IconWrapper>
 			</Box>
+			<Typography variant={isLarge ? 'header_sm_regular' : 'text_sm_regular'}>{desc}</Typography>
 		</ItemContent>
 	)
 
 	if (href) {
 		return (
 			<Link rel="noopener noreferrer" target="_blank" to={href}>
-				<InfoCard info={info}>{content}</InfoCard>
+				<InfoCard>{content}</InfoCard>
+				{backgroundImage}
 			</Link>
 		)
 	}
 	return (
 		<InfoCard
-			info={isActive}
 			onClick={() => {
 				dispatch(
 					chengeModule({
@@ -71,13 +68,20 @@ export const CardService: FC<CardAboutProps> = ({
 			}}
 		>
 			{content}
+			{backgroundImage}
 		</InfoCard>
 	)
 }
 
 const ItemContent = styled(Box)`
+	position: relative;
+	z-index: 1;
 	display: flex;
+	flex-direction: column;
 	align-items: flex-start;
+	justify-content: space-between;
+
+	height: 100%;
 	gap: ${({ theme }) => theme.spacing(2)};
 `
 
@@ -87,21 +91,15 @@ const IconWrapper = styled(Box)`
 	justify-content: flex-start;
 `
 
-const InfoCard = styled(Card, {
-	shouldForwardProp: prop => prop !== 'info',
-})<{ info?: boolean }>`
+const InfoCard = styled(Card)`
+	position: relative;
 	cursor: pointer;
 	text-decoration: none;
 	color: inherit;
 	transition: all 0.2s ease;
-	background-color: ${({ theme, info }) =>
-		info ? alpha(theme.palette.success.main, 0.05) : alpha(theme.palette.error.main, 0.05)};
-
 	&:hover {
 		transform: translateY(-2px);
-		background-color: ${({ theme, info }) =>
-			info ? alpha(theme.palette.success.main, 0.2) : alpha(theme.palette.error.main, 0.2)};
+		opacity: 0.8;
 	}
-
 	max-width: 100%;
 `
