@@ -1,3 +1,5 @@
+import { useCallback } from 'react'
+
 import { useAppSelector, useAppDispatch, closeModal } from '@store'
 
 import {
@@ -11,7 +13,7 @@ import {
 export const GlobalModals = () => {
 	const { modalType, modalProps } = useAppSelector(state => state.modal)
 	const dispatch = useAppDispatch()
-	const handleClose = () => dispatch(closeModal())
+	const handleClose = useCallback(() => dispatch(closeModal()), [dispatch])
 
 	if (modalType === 'pwaSuccessModal') {
 		return <PwaSuccessInstalledModal isOpen />
@@ -29,8 +31,8 @@ export const GlobalModals = () => {
 		return <ConfirmDelete open onClose={handleClose} {...modalProps} />
 	}
 
-	if (modalType === 'remoteAppModal') {
-		return <OpenRemoteApp open onClose={handleClose} {...modalProps} />
+	if (modalType === 'remoteAppModal' && modalProps?.appId) {
+		return <OpenRemoteApp appId={modalProps.appId} open onClose={handleClose} />
 	}
 
 	return null

@@ -1,27 +1,23 @@
 import { useEffect, useRef } from 'react'
+import { loadRemote } from '@module-federation/enhanced/runtime'
 
-import { modules } from '@constants'
-import { useAppSelector } from '@store'
+interface Props {
+	appId: string
+}
 
-export const ModernModule1 = () => {
+export const ModernModule1 = ({ appId }: Props) => {
 	const ref = useRef<HTMLDivElement | null>(null)
-	const { moduleType } = useAppSelector(state => state.module)
 
 	useEffect(() => {
 		const mount = async () => {
-			if (!moduleType) return
-
-			const loadModule = modules[moduleType]
-			if (loadModule) {
-				const mod = await loadModule()
-				if (ref.current) {
-					mod.default(ref.current)
-				}
+			if (ref.current) {
+				const module = await loadRemote(`${appId}/mount`)
+				// @ts-expect-error TS18046: unknown
+				module.default(ref.current)
 			}
 		}
-
 		mount()
-	}, [moduleType])
+	}, [appId])
 
 	return <div ref={ref} style={{ height: '100%' }} />
 }

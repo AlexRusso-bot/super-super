@@ -4,7 +4,7 @@ import { useLingui } from '@lingui/react'
 import { Box, Typography } from '@mui/material'
 
 import { Card } from '@common'
-import { chengeModule, openModal, useAppDispatch } from '@store'
+import { openModal, useAppDispatch } from '@store'
 
 import type { ModuleName } from '@models'
 import type { FC, ReactNode } from 'react'
@@ -52,11 +52,6 @@ export const CardService: FC<CardAboutProps> = ({
 	return (
 		<InfoCard
 			onClick={() => {
-				dispatch(
-					chengeModule({
-						moduleType: id,
-					}),
-				)
 				dispatch(
 					openModal({
 						modalType: 'remoteAppModal',

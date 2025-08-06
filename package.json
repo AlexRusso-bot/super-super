@@ -36,6 +36,7 @@
 		"@lingui/core": "^5.3.3",
 		"@lingui/detect-locale": "^5.3.3",
 		"@lingui/react": "^5.3.3",
+		"@module-federation/enhanced": "^0.18.0",
 		"@module-federation/vite": "^1.7.1",
 		"@mui/icons-material": "^7.2.0",
 		"@mui/material": "^7.2.0",

@@ -16,28 +16,6 @@ const isDevHost = process.env.npm_lifecycle_event === 'dev:host'
 const DEV_ENABLE_HTTPS = isDevHost // Enable HTTPS with npm run dev:host
 const DEV_ENABLE_PWA = false // Enable to test PWA functionality in dev, but it may slow down HMR.
 
-const mfConfig: any = {
-	name: 'host',
-	remotes: {
-		remote: {
-			entry: 'http://localhost:4001/custom-filename.js',
-			type: 'module',
-			name: 'remote', // Добавляем обязательное свойство name
-		},
-		alba: {
-			type: 'module',
-			entry: 'https://alba-template.apps.k8s.bpm.lanit/remoteEntry.js',
-			name: 'alba', // обязательно
-		},
-		hurma: {
-			entry: 'https://hurma-demo.bpm.lanit/remoteEntry.js',
-			type: 'module',
-			name: 'hurma', // Добавляем обязательное свойство name
-		},
-	},
-	shared: ['react', 'react-dom'],
-}
-
 // https://vitejs.dev/config/
 export default defineConfig({
 	server: {
@@ -72,7 +50,8 @@ export default defineConfig({
 			includeAssets: ['**/*', 'sw.js'],
 		}),
 		federation({
-			...mfConfig,
+			name: 'host',
+			shared: ['react', 'react-dom'],
 		}),
 		checker({
 			typescript: true,
