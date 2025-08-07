@@ -2,7 +2,7 @@ import { memo } from 'react'
 import styled from '@emotion/styled'
 import { t } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react'
-import { Box } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 
 import alba from '@assets/alba.png'
 import backgroundAlba from '@assets/alba_line.svg'
@@ -17,6 +17,7 @@ import backgroundRooms from '@assets/rooms_line.svg'
 import timesheet from '@assets/timesheet.png'
 import backgroundTimesheet from '@assets/timesheet_line.svg'
 import { CardService } from '@buisness'
+import { Card } from '@common'
 import { useResponsiveDisplay } from '@utils'
 
 import type { Service } from '@models'
@@ -82,27 +83,65 @@ export const Workzone = memo(() => {
 	]
 
 	return (
-		<Container>
-			{services.map(service => (
-				<CardService
-					key={service.title}
-					backgroundImage={service.backgroundImage}
-					desc={service.desc}
-					icon={service.icon}
-					id={service.id}
-					isLarge={service.isLarge}
-					title={service.title}
-				/>
-			))}
-		</Container>
+		<Wrapper display="flex" flexDirection="column" gap={2}>
+			<Typography variant="header_md_bold">Наши сервисы</Typography>
+			<Container>
+				{services.map(service => (
+					<CardService
+						key={service.title}
+						backgroundImage={service.backgroundImage}
+						desc={service.desc}
+						icon={service.icon}
+						id={service.id}
+						isLarge={service.isLarge}
+						title={service.title}
+					/>
+				))}
+			</Container>
+			<Typography variant="header_md_bold">Твои задачи в Jira</Typography>
+			<TasksContainer>
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+			</TasksContainer>
+			<Typography variant="header_md_bold">Твои Pull Requests</Typography>
+			<TasksContainer>
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+			</TasksContainer>
+			<Typography variant="header_md_bold">Статьи в Confluence</Typography>
+			<TasksContainer>
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+				<Block />
+			</TasksContainer>
+		</Wrapper>
 	)
 })
 
 Workzone.displayName = 'Workzone'
 
+const Wrapper = styled(Box)`
+	display: flex;
+	flex-direction: column;
+	padding-bottom: 40px;
+	gap: ${({ theme }) => theme.spacing(2)};
+	@media (max-width: 670px) {
+		gap: ${({ theme }) => theme.spacing(1)};
+	}
+`
 const Container = styled(Box)`
 	width: 100%;
-	padding-bottom: 40px;
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr 1fr;
 	grid-template-rows: 150px 150px 150px;
@@ -130,7 +169,6 @@ const Container = styled(Box)`
 		gap: ${({ theme }) => theme.spacing(1)};
 	}
 `
-
 const Icon = styled('img', {
 	shouldForwardProp: prop => prop !== 'isLarge',
 })<{ isLarge?: boolean }>`
@@ -147,4 +185,17 @@ const Background = styled('img')`
 	object-fit: cover;
 	z-index: 0;
 	border-radius: 24px;
+`
+const Block = styled(Card)`
+	background-color: rgba(32, 57, 89, 0.1);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-width: 300px;
+	height: 100px;
+`
+const TasksContainer = styled(Box)`
+	display: flex;
+	gap: ${({ theme }) => theme.spacing(2)};
+	overflow: hidden;
 `
