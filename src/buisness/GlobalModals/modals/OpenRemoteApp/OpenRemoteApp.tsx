@@ -12,7 +12,7 @@ import { AppLoading } from './AppLoading'
 interface Props {
 	open: boolean
 	onClose: () => void
-	appId?: string
+	appId: string
 }
 
 export const OpenRemoteApp = ({ open, onClose: handleClose, appId }: Props) => {
@@ -24,7 +24,7 @@ export const OpenRemoteApp = ({ open, onClose: handleClose, appId }: Props) => {
 		<RemoteModal height="100%" open={open} title={t`Open App`} full onClose={handleClose}>
 			<Box sx={{ position: 'relative', height: '100%' }}>
 				<Suspense fallback={null}>
-					<ModernModule1 />
+					<ModernModule1 appId={appId}/>
 				</Suspense>
 
 				{loading && (

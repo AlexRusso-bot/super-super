@@ -3,6 +3,7 @@ import toast from 'react-hot-toast'
 import { BrowserRouter } from 'react-router-dom'
 import { i18n } from '@lingui/core'
 import { Trans } from '@lingui/react/macro'
+import { registerRemotes } from '@module-federation/enhanced/runtime'
 import { CircularProgress } from '@mui/material'
 import { registerSW } from 'virtual:pwa-register'
 import { ThemeProviderWrapper } from '@atomazing-org/design-system'
@@ -51,6 +52,24 @@ registerSW({
 		}
 	},
 })
+
+registerRemotes([
+	{
+		name: 'alba',
+		entry: 'https://alba-template.apps.k8s.bpm.lanit/remoteEntry.js',
+		type: 'module',
+	},
+	{
+		name: 'rooms',
+		entry: 'https://rooms-qa.apps.k8s.bpm.lanit/remoteEntry.js',
+		type: 'module',
+	},
+	{
+		name: 'hurma',
+		entry: 'https://hurma-demo.bpm.lanit/remoteEntry.js',
+		type: 'module',
+	},
+])
 
 export const App = memo(() => {
 	useResetUser()
