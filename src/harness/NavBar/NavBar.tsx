@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useTheme } from '@emotion/react'
 import styled from '@emotion/styled'
-import { Box, Button } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
 
 import { LogoWithText } from '@common'
 import { useResponsiveDisplay } from '@utils'
@@ -37,6 +37,18 @@ export const NavBar = () => {
 				</Box>
 
 				<Box sx={{ display: 'flex', alignItems: 'center', gap: 2, justifyContent: 'flex-end' }}>
+					<ActionButton onClick={() => navigate('/')}>
+						<Typography variant="text_sm_semibold">Новости</Typography>
+					</ActionButton>
+					<ActionButton onClick={() => navigate('/profile')}>
+						<Typography variant="text_sm_semibold">Профиль</Typography>
+					</ActionButton>
+					<ActionButton onClick={() => navigate('/workzone')}>
+						<Typography variant="text_sm_semibold">Инструменты и Сервисы</Typography>
+					</ActionButton>
+					<ActionButton onClick={() => navigate('/gratitude')}>
+						<Typography variant="text_sm_semibold">Благодарности</Typography>
+					</ActionButton>
 					<LanguageToggle />
 					<SettingsToggleButton />
 				</Box>

@@ -2,13 +2,14 @@ import { memo, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import styled from '@emotion/styled'
 import { t } from '@lingui/core/macro'
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
+import FingerprintIcon from '@mui/icons-material/Fingerprint'
 import InfoIcon from '@mui/icons-material/InfoRounded'
-import PersonRounded from '@mui/icons-material/PersonRounded'
+import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard'
 import { BottomNavigation, BottomNavigationAction, Box } from '@mui/material'
 import { getFontColor, slideInBottom } from '@atomazing-org/design-system'
 
 import { useResponsiveDisplay } from '@hooks'
-import { openModal, useAppDispatch } from '@store'
 
 import type { JSX } from 'react'
 
@@ -21,7 +22,6 @@ interface NavItem {
 }
 
 export const BottomNav = memo((): JSX.Element | null => {
-	const dispatch = useAppDispatch()
 	const navigate = useNavigate()
 	const location = useLocation()
 	const isMobile = useResponsiveDisplay()
@@ -29,19 +29,31 @@ export const BottomNav = memo((): JSX.Element | null => {
 	const items: NavItem[] = useMemo(
 		() => [
 			{
-				label: t`Home`,
+				label: t`Новости`,
 				icon: <InfoIcon />,
 				value: 'about',
 				path: '/',
 			},
 			{
-				label: t`Settings`,
-				icon: <PersonRounded />,
-				value: 'settings',
-				onClick: () => dispatch(openModal({ modalType: 'settingsModal' })),
+				label: t`Сервисы`,
+				icon: <SpaceDashboardIcon />,
+				value: 'workzone',
+				path: '/workzone',
+			},
+			{
+				label: t`Благодарности`,
+				icon: <EmojiEventsIcon />,
+				value: 'gratitude',
+				path: '/gratitude',
+			},
+			{
+				label: t`Профиль`,
+				icon: <FingerprintIcon />,
+				value: 'profile',
+				path: '/profile',
 			},
 		],
-		[dispatch],
+		[],
 	)
 
 	const currentValue = useMemo(() => {
