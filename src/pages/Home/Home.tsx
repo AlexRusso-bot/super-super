@@ -23,7 +23,7 @@ import type { Service } from '@models'
 
 export const Home = memo(() => {
 	useLingui()
-	const isMobile = useResponsiveDisplay()
+	const isMobile = useResponsiveDisplay(1051)
 
 	const services: Service[] = [
 		{
@@ -107,11 +107,11 @@ const Container = styled(Box)`
 	grid-template-columns: 1fr 1fr 1fr 1fr;
 	grid-template-rows: 150px 150px 150px;
 	gap: ${({ theme }) => theme.spacing(2)};
-	@media (max-width: 768px) {
-		grid-template-columns: 1fr;
-		grid-template-rows: 1fr;
+	@media (max-width: 1050px) {
+		grid-template-columns: 1fr 1fr 1fr;
+		grid-template-rows: auto;
 	}
-	@media (min-width: 768px) {
+	@media (min-width: 1051px) {
 		& > :nth-child(3) {
 			grid-column: 3 / span 2;
 			grid-row: 1 / span 2;
@@ -123,6 +123,11 @@ const Container = styled(Box)`
 			grid-row: 2 / span 2;
 			font: 600 48px / 60px inherit inherit;
 		}
+	}
+	@media (max-width: 670px) {
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr;
+		gap: ${({ theme }) => theme.spacing(1)};
 	}
 `
 
