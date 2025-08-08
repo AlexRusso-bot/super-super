@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { ListItem as ListItemMui, ListItemIcon, ListItemText, styled } from '@mui/material'
+import { alpha, ListItem as ListItemMui, ListItemIcon, ListItemText, styled } from '@mui/material'
 
 import type { ReactNode } from 'react'
 
@@ -22,7 +22,7 @@ const ListItemCustom = styled(ListItemMui, {
 	shouldForwardProp: prop => prop !== 'isCustom',
 })<{ isCustom?: boolean }>`
 	border-radius: ${({ isCustom }) => isCustom && `12px;`};
-	background-color: ${({ isCustom }) => isCustom && `rgba(32, 57, 89, 0.1)`};
+	background-color: ${({ theme }) => alpha(theme.palette.primary.main, 0.05)};
 	@media (max-width: 1050px) {
 		padding: 0 8px;
 	}

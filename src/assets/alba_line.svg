@@ -1,1 +1,6 @@
-<svg id="visual" viewBox="0 0 900 450" width="900" height="450" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"><rect x="0" y="0" width="900" height="450" fill="#d5e5d6"></rect><path d="M696 450L674.5 439.3C653 428.7 610 407.3 600.8 385.8C591.7 364.3 616.3 342.7 651.8 321.2C687.3 299.7 733.7 278.3 745.2 257C756.7 235.7 733.3 214.3 726.5 193C719.7 171.7 729.3 150.3 723.8 128.8C718.3 107.3 697.7 85.7 681.5 64.2C665.3 42.7 653.7 21.3 647.8 10.7L642 0" fill="none" stroke="#dce9dd" stroke-width="40" stroke-linecap="round" stroke-linejoin="miter"></path></svg>
+<svg id="visual" viewBox="0 0 900 450" width="900" height="450" xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+    <rect x="0" y="0" width="900" height="450" fill="rgba(213, 229, 214, 0.5)"></rect>
+    <path d="M696 450L674.5 439.3C653 428.7 610 407.3 600.8 385.8C591.7 364.3 616.3 342.7 651.8 321.2C687.3 299.7 733.7 278.3 745.2 257C756.7 235.7 733.3 214.3 726.5 193C719.7 171.7 729.3 150.3 723.8 128.8C718.3 107.3 697.7 85.7 681.5 64.2C665.3 42.7 653.7 21.3 647.8 10.7L642 0"
+          fill="none" stroke="#dce9dd" stroke-width="40" stroke-linecap="round" stroke-linejoin="miter"></path>
+</svg>

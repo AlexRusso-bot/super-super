@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import styled from '@emotion/styled'
-import { useLingui } from '@lingui/react'
-import { Box, Typography } from '@mui/material'
+import { Box, Chip, Typography } from '@mui/material'
 
 import { Card } from '@common'
 import { openModal, useAppDispatch } from '@store'
@@ -18,6 +17,7 @@ interface CardAboutProps {
 	href?: string
 	isCustom?: boolean
 	isLarge?: boolean
+	status: string
 }
 
 export const CardService: FC<CardAboutProps> = ({
@@ -28,16 +28,30 @@ export const CardService: FC<CardAboutProps> = ({
 	desc,
 	backgroundImage,
 	href,
+	status,
 }) => {
 	const dispatch = useAppDispatch()
-	useLingui()
+
+	const getColor = () => {
+		if (status === 'Подключен') {
+			return 'success'
+		}
+		if (status === 'Тестируется') {
+			return 'warning'
+		}
+		if (status === 'В работе') {
+			return 'info'
+		}
+		return 'error'
+	}
 	const content = (
 		<ItemContent>
 			<Box display="flex" justifyContent="space-between" width="100%">
-				<Typography variant={isLarge ? 'header_2xl_bold' : 'text_xl_semibold'}>{title}</Typography>
+				<Typography variant={isLarge ? 'header_xl_bold' : 'text_lg_semibold'}>{title}</Typography>
 				<IconWrapper>{icon}</IconWrapper>
 			</Box>
-			<Typography variant={isLarge ? 'header_sm_regular' : 'text_sm_regular'}>{desc}</Typography>
+			<Typography variant={isLarge ? 'text_lg_regular' : 'text_sm_regular'}>{desc}</Typography>
+			<Chip color={getColor()} label={status} variant="filled" />
 		</ItemContent>
 	)
 
@@ -77,7 +91,7 @@ const ItemContent = styled(Box)`
 	justify-content: space-between;
 
 	height: 100%;
-	gap: ${({ theme }) => theme.spacing(2)};
+	gap: ${({ theme }) => theme.spacing(1)};
 `
 
 const IconWrapper = styled(Box)`
@@ -92,9 +106,11 @@ const InfoCard = styled(Card)`
 	text-decoration: none;
 	color: inherit;
 	transition: all 0.2s ease;
+
 	&:hover {
 		transform: translateY(-2px);
 		opacity: 0.8;
 	}
+
 	max-width: 100%;
 `
