@@ -39,4 +39,5 @@ const PageContext = styled(Box, {
 	overflow: auto;
 	padding: 0 ${({ theme, isMobile }) => (isMobile ? theme.spacing(2) : theme.spacing(6))};
 	padding-bottom: ${({ isMobile }) => (isMobile ? '64px' : '0')};
+	padding-top: ${({ theme }) => theme.spacing(3)};
 `

@@ -1,1 +1,1 @@
-export {Workzone} from './Workzone'
+export { WorkZone } from './WorkZone'

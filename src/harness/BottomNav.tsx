@@ -1,7 +1,6 @@
 import { memo, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import styled from '@emotion/styled'
-import { t } from '@lingui/core/macro'
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
 import FingerprintIcon from '@mui/icons-material/Fingerprint'
 import InfoIcon from '@mui/icons-material/InfoRounded'
@@ -29,25 +28,25 @@ export const BottomNav = memo((): JSX.Element | null => {
 	const items: NavItem[] = useMemo(
 		() => [
 			{
-				label: t`Новости`,
+				label: `Новости`,
 				icon: <InfoIcon />,
 				value: 'about',
 				path: '/',
 			},
 			{
-				label: t`Сервисы`,
+				label: `Сервисы`,
 				icon: <SpaceDashboardIcon />,
 				value: 'workzone',
 				path: '/workzone',
 			},
 			{
-				label: t`Благодарности`,
+				label: `Благодарности`,
 				icon: <EmojiEventsIcon />,
 				value: 'gratitude',
 				path: '/gratitude',
 			},
 			{
-				label: t`Профиль`,
+				label: `Профиль`,
 				icon: <FingerprintIcon />,
 				value: 'profile',
 				path: '/profile',

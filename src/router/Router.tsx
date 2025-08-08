@@ -14,7 +14,7 @@ const ProfilePage = lazy(() =>
 	import('../pages/Profile').then(({ Profile }) => ({ default: Profile })),
 )
 const WorkzonePage = lazy(() =>
-	import('../pages/Workzone').then(({ Workzone }) => ({ default: Workzone })),
+	import('../pages/Workzone').then(({ WorkZone }) => ({ default: WorkZone })),
 )
 
 export const Router = () => {

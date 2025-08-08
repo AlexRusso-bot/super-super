@@ -6,7 +6,6 @@ import { Box, Button, Typography } from '@mui/material'
 import { LogoWithText } from '@common'
 import { useResponsiveDisplay } from '@utils'
 
-import { LanguageToggle } from './LanguageToggle'
 import { SettingsToggleButton } from './SettingsToggleButton'
 
 export const NavBar = () => {
@@ -49,7 +48,6 @@ export const NavBar = () => {
 					<ActionButton onClick={() => navigate('/gratitude')}>
 						<Typography variant="text_sm_semibold">Благодарности</Typography>
 					</ActionButton>
-					<LanguageToggle />
 					<SettingsToggleButton />
 				</Box>
 			</Toolbar>
@@ -59,8 +57,8 @@ export const NavBar = () => {
 
 export const StyledAppBar = styled(Box)`
 	position: relative;
+	padding: ${({ theme }) => theme.spacing(1)};
 	min-height: unset;
-	padding: unset;
 	box-shadow: unset;
 	background-color: ${({ theme }) => theme.palette.secondary.main};
 `
