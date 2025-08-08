@@ -62,7 +62,7 @@ registerRemotes([
 	},
 	{
 		name: 'rooms',
-		entry: 'http://localhost:5173/remoteEntry.js',
+		entry: 'https://rooms-qa.apps.k8s.bpm.lanit/remoteEntry.js',
 		type: 'module',
 	},
 	{
