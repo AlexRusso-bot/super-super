@@ -31,13 +31,13 @@ export const BottomNav = memo((): JSX.Element | null => {
 				label: `Новости`,
 				icon: <InfoIcon />,
 				value: 'about',
-				path: '/',
+				path: '/news',
 			},
 			{
 				label: `Сервисы`,
 				icon: <SpaceDashboardIcon />,
 				value: 'workzone',
-				path: '/workzone',
+				path: '/',
 			},
 			{
 				label: `Благодарности`,

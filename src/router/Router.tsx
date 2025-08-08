@@ -22,10 +22,10 @@ export const Router = () => {
 
 	return (
 		<Routes>
-			<Route element={withHarness(<HomePage />)} path="/" />
+			<Route element={withHarness(<HomePage />)} path="/news" />
 			<Route element={withHarness(<GratitudePage />)} path="/gratitude" />
 			<Route element={withHarness(<ProfilePage />)} path="/profile" />
-			<Route element={withHarness(<WorkzonePage />)} path="/workzone" />
+			<Route element={withHarness(<WorkzonePage />)} path="/" />
 			<Route element={<AccessDenied />} path="*" />
 		</Routes>
 	)
