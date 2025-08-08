@@ -7,6 +7,7 @@ import { registerRemotes } from '@module-federation/enhanced/runtime'
 import { CircularProgress } from '@mui/material'
 import { registerSW } from 'virtual:pwa-register'
 import { ThemeProviderWrapper } from '@atomazing-org/design-system'
+import './assets/rooms_background.png'
 
 import { CustomToaster, PwaInitializer, GlobalModals } from '@buisness'
 import { YupProvider, ErrorBoundary } from '@harness'
@@ -61,7 +62,7 @@ registerRemotes([
 	},
 	{
 		name: 'rooms',
-		entry: 'https://rooms-qa.apps.k8s.bpm.lanit/remoteEntry.js',
+		entry: 'http://localhost:5173/remoteEntry.js',
 		type: 'module',
 	},
 	{
