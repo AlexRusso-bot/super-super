@@ -61,7 +61,7 @@ msgid "BPMShop"
 msgstr ""
 
 #: src/pages/Home/Home.tsx:21
-msgid "Clan"
+msgid "TeamWidget"
 msgstr ""
 
 #: src/pages/components/Toc.tsx:19

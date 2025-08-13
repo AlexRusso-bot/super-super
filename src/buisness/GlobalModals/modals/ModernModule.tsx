@@ -5,7 +5,7 @@ interface Props {
 	appId: string
 }
 
-export const ModernModule1 = ({ appId }: Props) => {
+export const ModernModule = ({ appId }: Props) => {
 	const ref = useRef<HTMLDivElement | null>(null)
 
 	useEffect(() => {

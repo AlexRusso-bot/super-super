@@ -57,6 +57,7 @@ export const RemoteModal = ({
 						maxHeight: '100vh',
 						width: '100vw',
 						maxWidth: '100vw',
+						padding: '0 !important',
 					},
 				},
 			}}
@@ -84,4 +85,5 @@ const StyledDialog = styled(Dialog)<{ full: boolean }>`
 	border-radius: 0 !important;
 	display: flex;
 	flex-direction: column;
+
 `

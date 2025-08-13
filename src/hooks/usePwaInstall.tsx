@@ -1,4 +1,3 @@
-import { Trans } from '@lingui/react/macro'
 import IosShareIcon from '@mui/icons-material/IosShareRounded'
 
 import { setInstalled, useAppDispatch, clearDeferredPrompt, useAppSelector } from '@store'
@@ -14,12 +13,9 @@ export const usePwaInstall = () => {
 		if (showIosInstallPrompt) {
 			showToast(
 				<div style={{ display: 'inline-block' }}>
-					<Trans>To install the app on iOS Safari, click on</Trans>{' '}
-					<IosShareIcon sx={{ verticalAlign: 'middle', mb: '4px' }} /> <Trans>and then</Trans>{' '}
-					<span style={{ fontWeight: 'bold' }}>
-						<Trans>Add to Home Screen</Trans>
-					</span>
-					.
+					To install the app on iOS Safari, click on{' '}
+					<IosShareIcon sx={{ verticalAlign: 'middle', mb: '4px' }} /> and then{' '}
+					<span style={{ fontWeight: 'bold' }}>Add to Home Screen</span>.
 				</div>,
 				{ type: 'blank', duration: 8000 },
 			)

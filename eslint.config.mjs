@@ -10,7 +10,6 @@ export default [
 		'node_modules',
 		'plopfile.js',
 		'workbox.config.ts',
-		'lingui.config.ts',
 		'manifest.ts',
 		'vite.config.ts',
 		'src/locales/**',

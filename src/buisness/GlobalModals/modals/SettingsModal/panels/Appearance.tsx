@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useTheme } from '@emotion/react'
 import styled from '@emotion/styled'
-import { Trans } from '@lingui/react/macro'
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded'
 import PersonalVideoRoundedIcon from '@mui/icons-material/PersonalVideoRounded'
 import { MenuItem, Typography } from '@mui/material'
@@ -41,12 +40,8 @@ export const Appearance = ({ open }: Props) => {
 
 	return (
 		<TabPanel index={0}>
-			<TabHeading>
-				<Trans>Appearance</Trans>
-			</TabHeading>
-			<SectionHeading>
-				<Trans>Dark Mode Options</Trans>
-			</SectionHeading>
+			<TabHeading>Appearance</TabHeading>
+			<SectionHeading>Dark Mode Options</SectionHeading>
 			<CustomRadioGroup
 				options={darkModeOptions}
 				value={darkMode}
@@ -54,9 +49,7 @@ export const Appearance = ({ open }: Props) => {
 					setDarkMode(val)
 				}}
 			/>
-			<SectionHeading>
-				<Trans>Theme Selection</Trans>
-			</SectionHeading>
+			<SectionHeading>Theme Selection</SectionHeading>
 			<StyledSelect
 				IconComponent={ExpandMoreRoundedIcon}
 				value={theme}
@@ -64,8 +57,7 @@ export const Appearance = ({ open }: Props) => {
 			>
 				<StyledMenuItem value="system">
 					<PersonalVideoRoundedIcon />
-					&nbsp;
-					<Trans>System</Trans> ({systemTheme === 'dark' ? themes[0].name : themes[1].name})
+					&nbsp; System ({systemTheme === 'dark' ? themes[0].name : themes[1].name})
 				</StyledMenuItem>
 				{themes.map(themeItem => (
 					<StyledMenuItem key={themeItem.name} value={themeItem.name}>

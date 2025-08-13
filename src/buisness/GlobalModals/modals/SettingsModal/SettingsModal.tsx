@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import styled from '@emotion/styled'
-import { t } from '@lingui/core/macro'
 import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded'
 import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded'
 import { Box, DialogContent, Divider, Tabs, Tab, alpha } from '@mui/material'
@@ -64,8 +63,8 @@ export const SettingsModal = ({ open, onClose: handleClose }: SettingsProps) => 
 		<ResponsiveModal height="fit-content" open={open} onClose={handleClose}>
 			<CustomDialogTitle
 				icon={<SettingsRoundedIcon color="inherit" />}
-				subTitle={t`Manage Your settings and preferences`}
-				title={t`Settings`}
+				subTitle="Управляйте настройками и предпочтениями"
+				title="Settings"
 				removeDivider
 				onClose={handleClose}
 			/>

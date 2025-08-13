@@ -8,7 +8,6 @@ import manifest from './manifest'
 import workbox from './workbox.config'
 import basicSsl from '@vitejs/plugin-basic-ssl'
 import tsconfigPaths from 'vite-tsconfig-paths'
-import { lingui } from '@lingui/vite-plugin'
 import checker from 'vite-plugin-checker'
 
 const isDevHost = process.env.npm_lifecycle_event === 'dev:host'
@@ -28,10 +27,9 @@ export default defineConfig({
 		react({
 			jsxImportSource: '@emotion/react',
 			babel: {
-				plugins: ['@emotion/babel-plugin', '@lingui/babel-plugin-lingui-macro'],
+				plugins: ['@emotion/babel-plugin'],
 			},
 		}),
-		lingui(),
 		tsconfigPaths(),
 		DEV_ENABLE_HTTPS && basicSsl(),
 		// Generate QR code for npm run dev:host

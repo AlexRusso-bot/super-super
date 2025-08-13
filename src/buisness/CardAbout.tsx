@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import styled from '@emotion/styled'
-import { useLingui } from '@lingui/react'
 import { alpha, Box, Typography } from '@mui/material'
 
 import { Card } from '@common'
@@ -24,7 +23,6 @@ export const CardAbout: FC<CardAboutProps> = ({
 	isCustom,
 	info = false,
 }) => {
-	useLingui()
 	const content = (
 		<ItemContent>
 			<IconWrapper>{icon}</IconWrapper>

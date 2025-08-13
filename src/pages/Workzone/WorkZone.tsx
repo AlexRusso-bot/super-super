@@ -1,6 +1,5 @@
 import { memo } from 'react'
 import styled from '@emotion/styled'
-import { useLingui } from '@lingui/react'
 import { alpha, Box, Typography } from '@mui/material'
 
 import { CardService } from '@buisness'
@@ -10,7 +9,6 @@ import { useResponsiveDisplay } from '@utils'
 import { getServices } from './data'
 
 export const WorkZone = memo(() => {
-	useLingui()
 	const isMobile = useResponsiveDisplay(1051)
 
 	return (

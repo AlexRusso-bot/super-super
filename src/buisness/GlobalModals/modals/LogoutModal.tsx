@@ -1,6 +1,4 @@
 import { useNavigate } from 'react-router'
-import { t } from '@lingui/core/macro'
-import { Trans } from '@lingui/react/macro'
 import LogoutRounded from '@mui/icons-material/LogoutRounded'
 import { DialogActions, DialogContent } from '@mui/material'
 
@@ -20,7 +18,7 @@ export const LogoutModal = ({ open, onClose: handleClose }: LogoutDialogProps) =
 	const handleLogout = () => {
 		dispatch(resetUser())
 		handleClose()
-		showToast(t`You have been successfully logged out`)
+		showToast(`You have been successfully logged out`)
 		navigate('/')
 	}
 
@@ -36,13 +34,11 @@ export const LogoutModal = ({ open, onClose: handleClose }: LogoutDialogProps) =
 			}
 			icon={<LogoutRounded />}
 			open={open}
-			subTitle={t`Are you sure you want to logout?`}
-			title={t`Logout Confirmation`}
+			subTitle="Are you sure you want to logout?"
+			title="Logout Confirmation"
 			onClose={handleClose}
 		>
-			<DialogContent>
-				<Trans>Are you sure you want to logout?</Trans>
-			</DialogContent>
+			<DialogContent>Are you sure you want to logout?</DialogContent>
 		</ResponsiveModal>
 	)
 }

@@ -1,5 +1,5 @@
 {
-	"name": "facade",
+	"name": "super-app-host",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
@@ -33,17 +33,14 @@
 		"@emotion/react": "^11.14.0",
 		"@emotion/styled": "^11.14.1",
 		"@hookform/resolvers": "^5.1.1",
-		"@lingui/core": "^5.3.3",
-		"@lingui/detect-locale": "^5.3.3",
-		"@lingui/react": "^5.3.3",
 		"@module-federation/enhanced": "^0.18.0",
 		"@module-federation/vite": "^1.7.1",
 		"@mui/icons-material": "^7.2.0",
 		"@mui/material": "^7.2.0",
 		"@reduxjs/toolkit": "^2.8.2",
 		"cross-env": "^7.0.3",
-		"react": "^19.1.0",
-		"react-dom": "^19.1.0",
+		"react": "19.1.0",
+		"react-dom": "19.1.0",
 		"react-hook-form": "^7.60.0",
 		"react-hot-toast": "^2.5.2",
 		"react-redux": "^9.2.0",
@@ -57,10 +54,6 @@
 	"devDependencies": {
 		"@atomazing-org/eslint-config": "2.4.0",
 		"@atomazing-org/mock-plop": "^1.0.9",
-		"@lingui/babel-plugin-lingui-macro": "^5.3.2",
-		"@lingui/cli": "^5.3.2",
-		"@lingui/conf": "^5.3.2",
-		"@lingui/vite-plugin": "^5.3.2",
 		"@types/node": "^24.0.13",
 		"@types/react": "^19.1.8",
 		"@types/react-dom": "^19.1.6",
@@ -101,5 +94,8 @@
 		"semi": false,
 		"singleQuote": true,
 		"printWidth": 100
+	},
+	"publishConfig": {
+		"registry": "https://registry.npmjs.org/"
 	}
 }
