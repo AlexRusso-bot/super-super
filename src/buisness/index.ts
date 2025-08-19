@@ -1,6 +1,7 @@
 export * from './GlobalModals'
 export * from './CardAbout'
 export * from './CardService'
+export * from './CardTask'
 export * from './FormTextField'
 export * from './PostItem'
 export * from './PwaInitializer'

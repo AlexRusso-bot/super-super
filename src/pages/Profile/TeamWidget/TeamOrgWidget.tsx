@@ -1,10 +1,10 @@
 import styled from '@emotion/styled'
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline'
 import PersonIcon from '@mui/icons-material/Person'
-import { Avatar, Box, Chip, IconButton, Tooltip, Typography } from '@mui/material'
+import { Avatar, Box, IconButton, Tooltip, Typography } from '@mui/material'
 import { alpha } from '@mui/material/styles'
 
-import { Card } from '@common'
+import { Card, Chip } from '@common'
 
 import { formatDate } from './utils'
 
@@ -36,7 +36,7 @@ export const TeamOrgWidget = ({ members, onOpenProfile, onOpenChat }: Props) => 
 						</Typography>
 					</NameRow>
 					<Actions>
-						<RoleChip color="primary" label={m.role} size="small" />
+						<Chip color="primary" label={m.role} size="small" />
 						<Tooltip title="Профиль">
 							<IconButton size="small" onClick={() => onOpenProfile?.(m.id)}>
 								<PersonIcon fontSize="small" />
@@ -131,15 +131,6 @@ const NameRow = styled(Box)`
 	align-items: center;
 	min-width: 0; /* позволяет обрезать имя, если оно длинное */
 	gap: ${({ theme }) => theme.spacing(2)};
-`
-
-const RoleChip = styled(Chip)`
-	height: 22px;
-	border-radius: 999px;
-
-	.MuiChip-label {
-		padding-inline: 8px;
-	}
 `
 
 const Actions = styled(Box)`
