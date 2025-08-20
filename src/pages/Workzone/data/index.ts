@@ -1,1 +1,1 @@
-export { getServices } from './services'
+export { getServices, getLinks } from './services'

@@ -11,13 +11,13 @@ import type { FC, ReactNode } from 'react'
 interface CardAboutProps {
 	icon: ReactNode
 	title: string
-	id: ModuleName
+	id?: ModuleName
 	desc: string
 	backgroundImage: ReactNode
 	href?: string
 	isCustom?: boolean
 	isLarge?: boolean
-	status: string
+	status?: string
 }
 
 export const CardService: FC<CardAboutProps> = ({
@@ -44,6 +44,7 @@ export const CardService: FC<CardAboutProps> = ({
 		}
 		return 'error'
 	}
+
 	const content = (
 		<ItemContent>
 			<Box display="flex" justifyContent="space-between" width="100%">
@@ -51,7 +52,7 @@ export const CardService: FC<CardAboutProps> = ({
 				<IconWrapper>{icon}</IconWrapper>
 			</Box>
 			<Typography variant={isLarge ? 'text_lg_regular' : 'text_sm_regular'}>{desc}</Typography>
-			<Chip color={getColor()} label={status} variant="filled" />
+			{status && <Chip color={getColor()} label={status} variant="filled" />}
 		</ItemContent>
 	)
 

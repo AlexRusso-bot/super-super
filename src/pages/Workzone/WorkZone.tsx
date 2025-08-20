@@ -6,7 +6,7 @@ import { CardService } from '@buisness'
 import { Card } from '@common'
 import { useResponsiveDisplay } from '@utils'
 
-import { getServices } from './data'
+import { getLinks, getServices } from './data'
 
 export const WorkZone = memo(() => {
 	const isMobile = useResponsiveDisplay(1051)
@@ -14,7 +14,9 @@ export const WorkZone = memo(() => {
 	return (
 		<Wrapper display="flex" flexDirection="column" gap={2}>
 			<ServicesContainer>
-				<Typography variant="text_lg_bold">Jira</Typography>
+				<Typography color="text.secondary" variant="text_md_regular">
+					Jira
+				</Typography>
 				<TasksContainer>
 					<Block />
 					<Block />
@@ -25,28 +27,9 @@ export const WorkZone = memo(() => {
 				</TasksContainer>
 			</ServicesContainer>
 			<ServicesContainer>
-				<Typography variant="text_lg_bold">Confluence</Typography>
-				<TasksContainer>
-					<Block />
-					<Block />
-					<Block />
-					<Block />
-					<Block />
-					<Block />
-				</TasksContainer>
-			</ServicesContainer>
-			<ServicesContainer>
-				<Typography variant="text_lg_bold">Bitbucket</Typography>
-				<TasksContainer>
-					<Block />
-					<Block />
-					<Block />
-					<Block />
-					<Block />
-					<Block />
-				</TasksContainer>
-			</ServicesContainer>
-			<ServicesContainer>
+				<Typography color="text.secondary" variant="text_md_regular">
+					Сервисы компании
+				</Typography>
 				<Container>
 					{getServices(isMobile).map(service => (
 						<CardService
@@ -61,6 +44,22 @@ export const WorkZone = memo(() => {
 						/>
 					))}
 				</Container>
+			</ServicesContainer>
+			<ServicesContainer>
+				<Typography color="text.secondary" variant="text_md_regular">
+					Полезные ссылки
+				</Typography>
+				<LinkContainer>
+					{getLinks().map(link => (
+						<CardService
+							key={link.title}
+							backgroundImage={link.backgroundImage}
+							desc={link.desc}
+							icon={link.icon}
+							title={link.title}
+						/>
+					))}
+				</LinkContainer>
 			</ServicesContainer>
 		</Wrapper>
 	)
@@ -127,4 +126,21 @@ const ServicesContainer = styled(Card)`
 	flex-direction: column;
 	justify-content: flex-start;
 	gap: ${({ theme }) => theme.spacing(1)};
+`
+
+const LinkContainer = styled(Box)`
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+	grid-template-rows: auto;
+	gap: ${({ theme }) => theme.spacing(1)};
+	@media (max-width: 1050px) {
+		grid-template-columns: 1fr 1fr 1fr;
+		grid-template-rows: auto;
+	}
+	@media (max-width: 670px) {
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr;
+		gap: ${({ theme }) => theme.spacing(1)};
+	}
 `

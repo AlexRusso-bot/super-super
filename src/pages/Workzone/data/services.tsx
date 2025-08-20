@@ -4,6 +4,7 @@ import alba from '@assets/alba.png'
 import backgroundAlba from '@assets/alba_line.svg'
 import clan from '@assets/clan.png'
 import backgroundClan from '@assets/clan_line.svg'
+import confluence from '@assets/confluence.svg'
 import hurma from '@assets/hurma.png'
 import backgroundHurma from '@assets/hurma_line.svg'
 import pampa from '@assets/pampa.png'
@@ -65,6 +66,100 @@ export const getServices = (isMobile: boolean): Service[] => [
 		icon: <Icon alt="Timesheet" src={timesheet} />,
 		backgroundImage: <Background alt="Timesheet" src={backgroundTimesheet} />,
 		status: 'В работе',
+	},
+]
+
+export const getLinks = () => [
+	{
+		id: 'password-change',
+		title: 'Смена доменного пароля',
+		desc: 'Инструкция по смене корпоративного пароля для входа в домен и рабочие сервисы.',
+		icon: <Icon alt="Password" src={confluence} />,
+		backgroundImage: <Background alt="Password" src={backgroundClan} />,
+	},
+	{
+		id: 'business-trips',
+		title: 'Процесс командировок',
+		desc: 'Правила оформления, согласования и отчетности по командировкам.',
+		icon: <Icon alt="Trips" src={confluence} />,
+		backgroundImage: <Background alt="Trips" src={backgroundClan} />,
+	},
+	{
+		id: 'vacations',
+		title: 'Процесс отпусков',
+		desc: 'Процедура планирования и оформления отпусков для сотрудников.',
+		icon: <Icon alt="Vacation" src={confluence} />,
+		backgroundImage: <Background alt="Vacation" src={backgroundClan} />,
+	},
+	{
+		id: 'internship',
+		title: 'Процесс учебной практики',
+		desc: 'Порядок прохождения студентами учебной практики в компании.',
+		icon: <Icon alt="Internship" src={confluence} />,
+		backgroundImage: <Background alt="Internship" src={backgroundClan} />,
+	},
+	{
+		id: 'mentoring',
+		title: 'Наставничество',
+		desc: 'Основные задачи и правила участия в программе наставничества.',
+		icon: <Icon alt="Mentoring" src={confluence} />,
+		backgroundImage: <Background alt="Mentoring" src={backgroundClan} />,
+	},
+	{
+		id: 'salary',
+		title: 'Расчет заработной платы',
+		desc: 'Порядок расчета и начисления заработной платы сотрудникам.',
+		icon: <Icon alt="Salary" src={confluence} />,
+		backgroundImage: <Background alt="Salary" src={backgroundClan} />,
+	},
+	{
+		id: 'brand-book',
+		title: 'Brand-book BPM',
+		desc: 'Фирменный стиль, правила использования логотипа и брендовые материалы.',
+		icon: <Icon alt="Brandbook" src={confluence} />,
+		backgroundImage: <Background alt="Brandbook" src={backgroundClan} />,
+	},
+	{
+		id: 'resume-template',
+		title: 'Шаблон резюме',
+		desc: 'Готовый шаблон для составления профессионального резюме.',
+		icon: <Icon alt="Resume" src={confluence} />,
+		backgroundImage: <Background alt="Resume" src={backgroundClan} />,
+	},
+	{
+		id: 'laptop-standards',
+		title: 'Стандарты ноутбуков компании',
+		desc: 'Список моделей и требований к корпоративным ноутбукам.',
+		icon: <Icon alt="Laptop" src={confluence} />,
+		backgroundImage: <Background alt="Laptop" src={backgroundClan} />,
+	},
+	{
+		id: 'automation-request',
+		title: 'Заявка на автоматизацию',
+		desc: 'Руководство по созданию заявок на автоматизацию процессов.',
+		icon: <Icon alt="Automation" src={confluence} />,
+		backgroundImage: <Background alt="Automation" src={backgroundClan} />,
+	},
+	{
+		id: 'workspace-setup',
+		title: 'Настройка рабочего места',
+		desc: 'Пошаговая инструкция по настройке рабочего компьютера и ПО.',
+		icon: <Icon alt="Workspace" src={confluence} />,
+		backgroundImage: <Background alt="Workspace" src={backgroundClan} />,
+	},
+	{
+		id: 'kedo',
+		title: 'КЭДО',
+		desc: 'Кадровый электронный документооборот: порядок работы и основные инструкции.',
+		icon: <Icon alt="KEDO" src={confluence} />,
+		backgroundImage: <Background alt="KEDO" src={backgroundClan} />,
+	},
+	{
+		id: 'root-certificate',
+		title: 'Корневой сертификат Lanit BPM',
+		desc: 'Инструкция по установке и использованию корневого сертификата.',
+		icon: <Icon alt="Certificate" src={confluence} />,
+		backgroundImage: <Background alt="Certificate" src={backgroundClan} />,
 	},
 ]
 
