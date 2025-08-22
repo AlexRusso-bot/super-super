@@ -47,7 +47,7 @@ export const CardService: FC<CardAboutProps> = ({
 
 	const content = (
 		<ItemContent>
-			<Box display="flex" justifyContent="space-between" width="100%">
+			<Box display="flex" gap={2} justifyContent="space-between" width="100%">
 				<Typography variant={isLarge ? 'header_xl_bold' : 'text_lg_semibold'}>{title}</Typography>
 				<IconWrapper>{icon}</IconWrapper>
 			</Box>

@@ -6,7 +6,9 @@ import { CardService } from '@buisness'
 import { Card } from '@common'
 import { useResponsiveDisplay } from '@utils'
 
-import { getLinks, getServices } from './data'
+import { getLinksGrouped, getServices } from './data'
+
+import type { LinkItem } from './model'
 
 export const WorkZone = memo(() => {
 	const isMobile = useResponsiveDisplay(1051)
@@ -45,22 +47,24 @@ export const WorkZone = memo(() => {
 					))}
 				</Container>
 			</ServicesContainer>
-			<ServicesContainer>
-				<Typography color="text.secondary" variant="text_md_regular">
-					Полезные ссылки
-				</Typography>
-				<LinkContainer>
-					{getLinks().map(link => (
-						<CardService
-							key={link.title}
-							backgroundImage={link.backgroundImage}
-							desc={link.desc}
-							icon={link.icon}
-							title={link.title}
-						/>
-					))}
-				</LinkContainer>
-			</ServicesContainer>
+			{Object.entries(getLinksGrouped()).map(([categoryKey, groupLinks]) => (
+				<ServicesContainer key={categoryKey}>
+					<Typography color="text.secondary" variant="text_md_regular">
+						{groupLinks.categoryTitle}
+					</Typography>
+					<LinkContainer>
+						{groupLinks.links.map((link: LinkItem) => (
+							<CardService
+								key={link.id}
+								backgroundImage={link.backgroundImage}
+								desc={link.desc}
+								icon={link.icon}
+								title={link.title}
+							/>
+						))}
+					</LinkContainer>
+				</ServicesContainer>
+			))}
 		</Wrapper>
 	)
 })

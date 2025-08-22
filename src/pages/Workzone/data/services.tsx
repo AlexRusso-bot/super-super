@@ -14,6 +14,7 @@ import backgroundRooms from '@assets/rooms_line.svg'
 import timesheet from '@assets/timesheet.png'
 import backgroundTimesheet from '@assets/timesheet_line.svg'
 
+import type { LinksGrouped } from '../model'
 import type { Service } from '@models'
 
 export const getServices = (isMobile: boolean): Service[] => [
@@ -37,7 +38,7 @@ export const getServices = (isMobile: boolean): Service[] => [
 		id: 'pampa',
 		title: `Pampa`,
 		desc: `Система управления проектами, обеспечивающая прозрачность проектов и команд.`,
-		icon: <Icon alt="Pampa" isLarge={!isMobile} src={pampa} />,
+		icon: <Icon alt="Pampa" size={isMobile ? 'medium' : 'large'} src={pampa} />,
 		backgroundImage: <Background alt="Pampa" src={backgroundPampa} />,
 		isLarge: !isMobile,
 		status: 'В работе',
@@ -46,7 +47,7 @@ export const getServices = (isMobile: boolean): Service[] => [
 		id: 'clan',
 		title: `Clan`,
 		desc: `Централизованный справочник весх сотрудников компании с контактной информацией.`,
-		icon: <Icon alt="Clan" isLarge={!isMobile} src={clan} />,
+		icon: <Icon alt="Clan" size={isMobile ? 'medium' : 'large'} src={clan} />,
 		backgroundImage: <Background alt="Clan" src={backgroundClan} />,
 		isLarge: !isMobile,
 		status: 'Тестируется',
@@ -69,99 +70,122 @@ export const getServices = (isMobile: boolean): Service[] => [
 	},
 ]
 
-export const getLinks = () => [
-	{
-		id: 'password-change',
-		title: 'Смена доменного пароля',
-		desc: 'Инструкция по смене корпоративного пароля для входа в домен и рабочие сервисы.',
-		icon: <Icon alt="Password" src={confluence} />,
-		backgroundImage: <Background alt="Password" src={backgroundClan} />,
+export const getLinksGrouped = (): LinksGrouped => ({
+	security: {
+		categoryTitle: 'Пароли и безопасность',
+		links: [
+			{
+				id: 'password-change',
+				title: 'Смена доменного пароля',
+				desc: 'Инструкция по смене корпоративного пароля для входа в домен и рабочие сервисы.',
+				icon: <Icon alt="Password" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Password" src={backgroundClan} />,
+			},
+			{
+				id: 'root-certificate',
+				title: 'Корневой сертификат Lanit BPM',
+				desc: 'Инструкция по установке и использованию корневого сертификата.',
+				icon: <Icon alt="Certificate" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Certificate" src={backgroundClan} />,
+			},
+		],
 	},
-	{
-		id: 'business-trips',
-		title: 'Процесс командировок',
-		desc: 'Правила оформления, согласования и отчетности по командировкам.',
-		icon: <Icon alt="Trips" src={confluence} />,
-		backgroundImage: <Background alt="Trips" src={backgroundClan} />,
+
+	processes: {
+		categoryTitle: 'Процессы и процедуры',
+		links: [
+			{
+				id: 'business-trips',
+				title: 'Процесс командировок',
+				desc: 'Правила оформления, согласования и отчетности по командировкам.',
+				icon: <Icon alt="Trips" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Trips" src={backgroundClan} />,
+			},
+			{
+				id: 'vacations',
+				title: 'Процесс отпусков',
+				desc: 'Процедура планирования и оформления отпусков для сотрудников.',
+				icon: <Icon alt="Vacation" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Vacation" src={backgroundClan} />,
+			},
+			{
+				id: 'internship',
+				title: 'Процесс учебной практики',
+				desc: 'Порядок прохождения студентами учебной практики в компании.',
+				icon: <Icon alt="Internship" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Internship" src={backgroundClan} />,
+			},
+			{
+				id: 'mentoring',
+				title: 'Наставничество',
+				desc: 'Основные задачи и правила участия в программе наставничества.',
+				icon: <Icon alt="Mentoring" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Mentoring" src={backgroundClan} />,
+			},
+			{
+				id: 'salary',
+				title: 'Расчет заработной платы',
+				desc: 'Порядок расчета и начисления заработной платы сотрудникам.',
+				icon: <Icon alt="Salary" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Salary" src={backgroundClan} />,
+			},
+		],
 	},
-	{
-		id: 'vacations',
-		title: 'Процесс отпусков',
-		desc: 'Процедура планирования и оформления отпусков для сотрудников.',
-		icon: <Icon alt="Vacation" src={confluence} />,
-		backgroundImage: <Background alt="Vacation" src={backgroundClan} />,
+
+	workTools: {
+		categoryTitle: 'Рабочее пространство',
+		links: [
+			{
+				id: 'laptop-standards',
+				title: 'Стандарты ноутбуков компании',
+				desc: 'Список моделей и требований к корпоративным ноутбукам.',
+				icon: <Icon alt="Laptop" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Laptop" src={backgroundClan} />,
+			},
+			{
+				id: 'workspace-setup',
+				title: 'Настройка рабочего места',
+				desc: 'Пошаговая инструкция по настройке рабочего компьютера и ПО.',
+				icon: <Icon alt="Workspace" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Workspace" src={backgroundClan} />,
+			},
+			{
+				id: 'automation-request',
+				title: 'Заявка на автоматизацию',
+				desc: 'Руководство по созданию заявок на автоматизацию процессов.',
+				icon: <Icon alt="Automation" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Automation" src={backgroundClan} />,
+			},
+		],
 	},
-	{
-		id: 'internship',
-		title: 'Процесс учебной практики',
-		desc: 'Порядок прохождения студентами учебной практики в компании.',
-		icon: <Icon alt="Internship" src={confluence} />,
-		backgroundImage: <Background alt="Internship" src={backgroundClan} />,
+
+	documentsAndTemplates: {
+		categoryTitle: 'Документы и шаблоны',
+		links: [
+			{
+				id: 'brand-book',
+				title: 'Brand-book BPM',
+				desc: 'Фирменный стиль, правила использования логотипа и брендовые материалы.',
+				icon: <Icon alt="Brandbook" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Brandbook" src={backgroundClan} />,
+			},
+			{
+				id: 'resume-template',
+				title: 'Шаблон резюме',
+				desc: 'Готовый шаблон для составления профессионального резюме.',
+				icon: <Icon alt="Resume" src={confluence} size="small" />,
+				backgroundImage: <Background alt="Resume" src={backgroundClan} />,
+			},
+			{
+				id: 'kedo',
+				title: 'КЭДО',
+				desc: 'Кадровый электронный документооборот: порядок работы и основные инструкции.',
+				icon: <Icon alt="KEDO" src={confluence} size="small" />,
+				backgroundImage: <Background alt="KEDO" src={backgroundClan} />,
+			},
+		],
 	},
-	{
-		id: 'mentoring',
-		title: 'Наставничество',
-		desc: 'Основные задачи и правила участия в программе наставничества.',
-		icon: <Icon alt="Mentoring" src={confluence} />,
-		backgroundImage: <Background alt="Mentoring" src={backgroundClan} />,
-	},
-	{
-		id: 'salary',
-		title: 'Расчет заработной платы',
-		desc: 'Порядок расчета и начисления заработной платы сотрудникам.',
-		icon: <Icon alt="Salary" src={confluence} />,
-		backgroundImage: <Background alt="Salary" src={backgroundClan} />,
-	},
-	{
-		id: 'brand-book',
-		title: 'Brand-book BPM',
-		desc: 'Фирменный стиль, правила использования логотипа и брендовые материалы.',
-		icon: <Icon alt="Brandbook" src={confluence} />,
-		backgroundImage: <Background alt="Brandbook" src={backgroundClan} />,
-	},
-	{
-		id: 'resume-template',
-		title: 'Шаблон резюме',
-		desc: 'Готовый шаблон для составления профессионального резюме.',
-		icon: <Icon alt="Resume" src={confluence} />,
-		backgroundImage: <Background alt="Resume" src={backgroundClan} />,
-	},
-	{
-		id: 'laptop-standards',
-		title: 'Стандарты ноутбуков компании',
-		desc: 'Список моделей и требований к корпоративным ноутбукам.',
-		icon: <Icon alt="Laptop" src={confluence} />,
-		backgroundImage: <Background alt="Laptop" src={backgroundClan} />,
-	},
-	{
-		id: 'automation-request',
-		title: 'Заявка на автоматизацию',
-		desc: 'Руководство по созданию заявок на автоматизацию процессов.',
-		icon: <Icon alt="Automation" src={confluence} />,
-		backgroundImage: <Background alt="Automation" src={backgroundClan} />,
-	},
-	{
-		id: 'workspace-setup',
-		title: 'Настройка рабочего места',
-		desc: 'Пошаговая инструкция по настройке рабочего компьютера и ПО.',
-		icon: <Icon alt="Workspace" src={confluence} />,
-		backgroundImage: <Background alt="Workspace" src={backgroundClan} />,
-	},
-	{
-		id: 'kedo',
-		title: 'КЭДО',
-		desc: 'Кадровый электронный документооборот: порядок работы и основные инструкции.',
-		icon: <Icon alt="KEDO" src={confluence} />,
-		backgroundImage: <Background alt="KEDO" src={backgroundClan} />,
-	},
-	{
-		id: 'root-certificate',
-		title: 'Корневой сертификат Lanit BPM',
-		desc: 'Инструкция по установке и использованию корневого сертификата.',
-		icon: <Icon alt="Certificate" src={confluence} />,
-		backgroundImage: <Background alt="Certificate" src={backgroundClan} />,
-	},
-]
+})
 
 const Background = styled('img')`
 	position: absolute;
@@ -175,9 +199,9 @@ const Background = styled('img')`
 `
 
 const Icon = styled('img', {
-	shouldForwardProp: prop => prop !== 'isLarge',
-})<{ isLarge?: boolean }>`
+	shouldForwardProp: prop => prop !== 'size',
+})<{ size?: 'small' | 'medium' | 'large' }>`
 	object-fit: contain;
-	width: ${({ isLarge }) => (isLarge ? `80px` : '40px')};
-	height: ${({ isLarge }) => (isLarge ? `80px` : '40px')};
+	width: ${({ size }) => (size === 'large' ? `80px` : size === 'small' ? '30px' : '40px')};
+	height: ${({ size }) => (size === 'large' ? `80px` : size === 'medium' ? '30px' : '40px')};
 `
