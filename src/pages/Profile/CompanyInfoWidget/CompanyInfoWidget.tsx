@@ -16,7 +16,7 @@ interface Props {
 
 export const CompanyInfoWidget = ({ averageAge, averageTenure, employeeCount }: Props) => (
 	<WidgetContainer>
-		<Typography color="text.secondary" variant="text_md_regular">
+		<Typography variant="text_lg_bold">
 			Информация о сотрудниках компании
 		</Typography>
 		<Box display="flex" gap={2}>

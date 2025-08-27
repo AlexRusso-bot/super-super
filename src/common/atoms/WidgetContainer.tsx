@@ -14,4 +14,5 @@ export const WidgetContainer = styled(Card, {
 	flex-direction: column;
 	justify-content: flex-start;
 	gap: ${({ theme }) => theme.spacing(1)};
+	
 `

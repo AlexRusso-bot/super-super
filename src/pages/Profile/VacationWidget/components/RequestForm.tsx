@@ -93,7 +93,7 @@ export const RequestForm: React.FC<RequestFormProps> = ({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 		[]
 	)
-	const [month, setMonth] = React.useState<ISODate>(startMonth)
+	const [month] = React.useState<ISODate>(startMonth)
 	const [errors, setErrors] = React.useState<Errors>({})
 
 	const isPast = (d: ISODate) => compareISO(d, todayISO()) < 0
@@ -192,7 +192,6 @@ export const RequestForm: React.FC<RequestFormProps> = ({
 					selected={range ?? undefined}
 					weekStartsOn={weekStartsOn}
 					onChange={r => setRange(r)}
-					onMonthChange={m => setMonth(m)}
 				/>
 
 				{(errors.range || errors.dates) && (

@@ -1,10 +1,11 @@
 import { StrictMode } from 'react'
+import { AuthProvider } from 'react-oidc-context'
 import { Provider } from 'react-redux'
-import { registerRemotes } from '@module-federation/enhanced/runtime';
+import { registerRemotes } from '@module-federation/enhanced/runtime'
 import ReactDOM from 'react-dom/client'
 
-
 import { enableMocking } from '@mocks'
+import { createOidcConfig } from '@services'
 import { store } from '@store'
 
 import { App } from './App'
@@ -19,9 +20,11 @@ export async function mount(container: Element) {
 
 	ReactDOM.createRoot(container).render(
 		<StrictMode>
-			<Provider store={store}>
-				<App />
-			</Provider>
+			<AuthProvider {...createOidcConfig()}>
+				<Provider store={store}>
+					<App />
+				</Provider>
+			</AuthProvider>
 		</StrictMode>,
 	)
 }

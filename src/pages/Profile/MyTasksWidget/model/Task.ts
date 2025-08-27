@@ -4,8 +4,8 @@ export interface MyTask {
 	id: string
 	title: string
 	status: string
-	dedline: string
-	priority: string
+	created: string
+	deadline: boolean
 	links: Link[]
 	progress?: number
 }

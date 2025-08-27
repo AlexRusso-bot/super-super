@@ -1,2 +1,2 @@
 export { MyActivitiesWidget } from './MyActivitiesWidget'
-export { myActivities } from './mockData'
+export { myActivities } from './mockData.tsx'

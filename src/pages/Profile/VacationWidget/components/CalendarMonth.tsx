@@ -149,7 +149,7 @@ export const CalendarMonth: React.FC<CalendarMonthProps> = ({
 	const [focusDay, setFocusDay] = React.useState<ISODate | null>(days[0] ?? null)
 	const moveFocus = (deltaDays: number) => {
 		if (!focusDay) return
-		const next = toISODate(addDays(focusDay, deltaDays))
+		const next = toISODate(addDays(focusDay, deltaDays) as any)
 		setFocusDay(next)
 		if (anchor) setHover(next)
 	}
@@ -181,6 +181,7 @@ export const CalendarMonth: React.FC<CalendarMonthProps> = ({
 				if (focusDay) handleDayClick(focusDay)
 				break
 			}
+			default: { /* empty */ }
 		}
 	}
 
@@ -223,7 +224,7 @@ export const CalendarMonth: React.FC<CalendarMonthProps> = ({
 					const holiday = hasHoliday(day, holidays)
 					const hi = dayHighlight(day, highlights)
 
-					const focused = isSame(day, focusDay)
+					const focused = isSame(day, focusDay as any)
 
 					return (
 						<DayButton

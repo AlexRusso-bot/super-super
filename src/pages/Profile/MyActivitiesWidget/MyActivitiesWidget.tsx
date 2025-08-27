@@ -5,22 +5,24 @@ import { WidgetContainer } from '@common'
 
 import { getTypeColor } from './utils'
 
-import type { MyActivitie } from './model'
+import type { MyActivity } from './model'
 
-export const MyActivitiesWidget = ({ myActivities }: { myActivities: MyActivitie[] }) => (
+export const MyActivitiesWidget = ({ myActivities }: { myActivities: MyActivity[] }) => (
 	<WidgetContainer>
-		<Typography color="text.secondary" variant="text_md_regular">
+		<Typography variant="text_lg_bold">
 			Активности
 		</Typography>
 		<ActivitiesContainer>
-			{myActivities.map(activitie => (
+			{myActivities.map(activity => (
 				<CardTask
-					key={activitie.id}
-					dedline={activitie.dedline}
-					links={[activitie.service]}
-					status={activitie.type}
-					statusColor={getTypeColor(activitie.type)}
-					title={activitie.title}
+					key={activity.id}
+					created={activity.created}
+					deadline={activity.deadline}
+					links={[activity.service]}
+					status={activity.type}
+					backgroundImage={activity.backgroundImage}
+					statusColor={getTypeColor(activity.type)}
+					title={activity.title}
 				/>
 			))}
 		</ActivitiesContainer>
@@ -31,7 +33,8 @@ MyActivitiesWidget.displayName = 'MyActivitiesWidget'
 
 const ActivitiesContainer = styled(Box)`
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	justify-content: flex-start;
 	gap: ${({ theme }) => theme.spacing(1)};
+	overflow: hidden;
 `

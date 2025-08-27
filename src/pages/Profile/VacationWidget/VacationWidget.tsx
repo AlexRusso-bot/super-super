@@ -187,10 +187,10 @@ export const VacationWidget: React.FC<VacationWidgetProps> = ({
 						<CardBody>
 							<CalendarMonth
 								disabled={isDisabledDay}
-								highlights={highlights}
+								handleMonthChange={setMonth}
+								highlights={highlights as any}
 								holidays={holidays}
 								month={month}
-								handleMonthChange={setMonth}
 							/>
 							<Legend>
 								<LegendDot data-variant="requested" /> запрошено

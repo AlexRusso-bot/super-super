@@ -6,7 +6,6 @@ import FilePresentIcon from '@mui/icons-material/FilePresent'
 import StarIcon from '@mui/icons-material/Star'
 import StarBorderIcon from '@mui/icons-material/StarBorder'
 import {
-	Chip,
 	IconButton,
 	LinearProgress,
 	ListItem,
@@ -15,8 +14,8 @@ import {
 	Typography,
 	Box,
 } from '@mui/material'
-import { alpha } from '@mui/material/styles'
 
+import { Chip, ClickableCard } from '@common'
 import { formatDate } from '@utils'
 
 import { DropZone } from './DropZone'
@@ -65,17 +64,16 @@ export const Resume = ({
 					)}
 				</Box>
 			)}
-
 			{resumes && resumes.length > 0 ? (
 				<Section>
-					<Typography color="text.secondary" variant="text_md_regular">
+					<Typography variant="text_md_regular">
 						Резюме
 					</Typography>
 
 					<ResumeList>
 						{resumes.map(resume => (
 							<ResumeListItem key={resume.id} disableGutters>
-								<ResumeCard tabIndex={0}>
+								<ClickableCard tabIndex={0}>
 									<ItemLeft>
 										<FilePresentIcon fontSize="small" />
 										<NameBlock>
@@ -92,10 +90,9 @@ export const Resume = ({
 											)}
 										</NameBlock>
 									</ItemLeft>
-
 									<ItemActions>
 										{resume.isPrimary && (
-											<Chip color="primary" label={<Typography variant="text_xs_regular">основное</Typography>} size="small" variant="filled" />
+											<Chip color="primary" label="основное" />
 										)}
 										<Tooltip title="Скачать">
 											<IconButton
@@ -131,7 +128,7 @@ export const Resume = ({
 											</IconButton>
 										</Tooltip>
 									</ItemActions>
-								</ResumeCard>
+								</ClickableCard>
 							</ResumeListItem>
 						))}
 					</ResumeList>
@@ -180,32 +177,6 @@ const ResumeList = styled(Box)`
 const ResumeListItem = styled(ListItem)`
 	padding: 0;
 	list-style: none;
-`
-
-const ResumeCard = styled(Box)`
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: ${({ theme }) => theme.spacing(1)};
-	width: 100%;
-	border: 1px solid ${({ theme }) => theme.palette.divider};
-	border-radius: ${({ theme }) => `${theme.shape.borderRadius}px`};
-	padding: ${({ theme }) => theme.spacing(1, 1.25)};
-	background-color: ${({ theme }) => theme.palette.background.paper};
-	transition:
-		border-color 0.15s ease,
-		background-color 0.15s ease,
-		box-shadow 0.15s ease;
-
-	&:hover {
-		background-color: ${({ theme }) => theme.palette.action.hover};
-		border-color: ${({ theme }) => theme.palette.primary.light};
-	}
-
-	&:focus-visible {
-		outline: none;
-		box-shadow: 0 0 0 2px ${({ theme }) => alpha(theme.palette.primary.main, 0.2)};
-	}
 `
 
 const ItemLeft = styled('div')`

@@ -10,20 +10,21 @@ import type { MyTask } from './model'
 
 export const MyTasksWidget = ({ myTasks }: { myTasks: MyTask[] }) => (
 	<WidgetContainer maxHeight="600">
-		<Typography color="text.secondary" variant="text_md_regular">
+		<Typography variant="text_lg_bold">
 			Личные задачи
 		</Typography>
 		<TasksContainer>
 			{myTasks.map(task => (
 				<CardTask
 					key={task.id}
-					dedline={task.dedline}
+					created={task.created}
+					deadline={task.deadline}
 					links={task.links}
-					priority={task.priority}
 					progress={task?.progress}
 					status={task.status}
-					statusColor={getStatusColor(task.status)}
+					statusColor={getStatusColor()}
 					title={task.title}
+					backgroundImage
 				/>
 			))}
 		</TasksContainer>

@@ -8,7 +8,7 @@ export const exampleProfile: ProfileData = {
 	department: 'Frontend',
 	company: 'Sber',
 	project: { name: 'DES', role: 'UI/UX Lead' },
-	startDate: new Date(),
+	startDate: new Date(2020, 1, 1),
 	status: 'online',
 	resumes: [
 		{ id: 'r1', name: 'ВТБ_Козлова_Анна.pdf', url: '#', updatedAt: new Date(), isPrimary: true },

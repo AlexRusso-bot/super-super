@@ -9,8 +9,8 @@ export const myTasks: MyTask[] = [
 			{ type: 'jira', href: '' },
 			{ type: 'confluence', href: '' },
 		],
-		dedline: '05.05.2025',
-		priority: 'Важная',
+		created: '05.05.2025',
+		deadline: false,
 	},
 	{
 		id: '2',
@@ -20,9 +20,9 @@ export const myTasks: MyTask[] = [
 			{ type: 'jira', href: '' },
 			{ type: 'confluence', href: '' },
 		],
-		dedline: '05.05.2025',
-		priority: 'Важная',
+		created: '05.05.2025',
 		progress: 10,
+		deadline: false,
 	},
 	{
 		id: '3',
@@ -32,7 +32,7 @@ export const myTasks: MyTask[] = [
 			{ type: 'jira', href: '' },
 			{ type: 'confluence', href: '' },
 		],
-		dedline: '05.05.2025',
-		priority: 'Важная',
+		created: '05.05.2025',
+		deadline: false,
 	},
 ]

@@ -3,7 +3,7 @@ import { alpha, Avatar, Box, LinearProgress, Stack } from '@mui/material'
 
 import { Card } from '@common'
 
-import { EmptyState, Header, Interests, Languages, Resume, Skills } from './components'
+import { EmptyState, Header, Resume } from './components'
 
 import type { ProfileData, ResumeFile } from './model'
 
@@ -57,16 +57,12 @@ export const ClanWidget = ({
 	return (
 		<WidgetContainer>
 			<Header
-				company={d.company}
 				department={d.department}
 				fullName={d.fullName}
 				photoUrl={d.photoUrl}
 				position={d.position}
-				project={d.project}
 				startDate={d.startDate}
-				status={d.status}
 			/>
-
 			<Resume
 				canEdit={canEdit}
 				handleDeleteResume={onDeleteResume}
@@ -75,9 +71,6 @@ export const ClanWidget = ({
 				handleUploadResumes={onUploadResumes}
 				resumes={d.resumes}
 			/>
-			<Skills skills={d.skills} />
-			<Interests interests={d.interests} />
-			<Languages languages={d.languages} />
 		</WidgetContainer>
 	)
 }
@@ -89,4 +82,5 @@ const WidgetContainer = styled(Card)`
 	justify-content: flex-start;
 	gap: ${({ theme }) => theme.spacing(1)};
 	max-width: 500px;
+	height: fit-content;
 `

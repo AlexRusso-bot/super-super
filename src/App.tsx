@@ -11,6 +11,7 @@ import { YupProvider, ErrorBoundary } from '@harness'
 import { useResetUser } from '@hooks'
 import { Router } from '@router'
 import { showToast, updatePrompt } from '@utils'
+import { useSilentSignin } from '@services/oidc.ts'
 
 const offlinePreparationCount = Number.parseInt(
 	// prevent toast from showing infinitely on older versions of the app
@@ -51,6 +52,7 @@ registerSW({
 
 export const App = memo(() => {
 	useResetUser()
+	useSilentSignin()
 
 	return (
 		<YupProvider>

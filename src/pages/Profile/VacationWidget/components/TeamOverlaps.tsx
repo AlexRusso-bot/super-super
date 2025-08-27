@@ -4,8 +4,8 @@ import styled from '@emotion/styled'
 import { Avatar, Tooltip, Typography } from '@mui/material'
 import { alpha } from '@mui/material/styles'
 
+import { formatRuShort } from '../utils'
 import {
-	addDays,
 	compareISO,
 	isWeekend,
 	iterateRange,
@@ -14,7 +14,6 @@ import {
 	parseISODate,
 	toISODate,
 } from '../utils/date'
-import { formatRuShort } from '../utils'
 
 import type { ISODate, DateRange, PtoStatus, MemberCompact } from '../model/types'
 
@@ -310,7 +309,7 @@ const Bar = styled('div')`
   align-self: center;
   border-radius: 999px;
   margin-inline: 4px;
-  box-shadow: inset 0 0 0 1px ${({ theme }) => alpha('#000', 0.08)};
+  box-shadow: inset 0 0 0 1px ${() => alpha('#000', 0.08)};
   transition: box-shadow .15s ease, transform .15s ease;
   cursor: pointer;
 

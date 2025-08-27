@@ -1,5 +1,7 @@
 import styled from '@emotion/styled'
-import { Box, Chip, Stack, Typography } from '@mui/material'
+import { Box, Stack, Typography } from '@mui/material'
+
+import { Chip } from '@common'
 
 import { EmptyState } from './EmptyState'
 
@@ -20,9 +22,7 @@ export const Languages = ({ languages }: Props) => (
 					<Chip
 						key={`${l.code}-${l.level}`}
 						color="primary"
-						label={<Typography variant="text_xs_regular">{l.code.toUpperCase()} {l.level}</Typography>}
-						size="small"
-						variant="filled"
+						label={`${l.code.toUpperCase()} ${l.level}`}
 					/>
 				))}
 			</Stack>

@@ -1,10 +1,11 @@
 import styled from '@emotion/styled'
-import { Box, Chip, Stack, Typography } from '@mui/material'
+import { Box, Stack, Typography } from '@mui/material'
 
 import { EmptyState } from './EmptyState'
 import { SkillDots } from './SkillDots'
 
 import type { Skill } from '../model'
+import { Chip } from '@common'
 
 export interface ProfileWidgetProps {
 	skills?: Skill[]
@@ -12,7 +13,7 @@ export interface ProfileWidgetProps {
 
 export const Skills = ({ skills }: ProfileWidgetProps) => (
 	<Container>
-		<Typography color="text.secondary" variant="text_md_regular">
+		<Typography variant="text_md_regular">
 			Компетенции
 		</Typography>
 		{(skills?.length ?? 0) > 0 ? (
@@ -23,7 +24,7 @@ export const Skills = ({ skills }: ProfileWidgetProps) => (
 						color="primary"
 						label={
 							<Box component="span" sx={{ display: 'inline-flex', alignItems: 'center' }}>
-								<Typography variant="text_xs_regular">{s.name}</Typography>
+								<Typography color="primary" variant="text_xs_regular">{s.name}</Typography>
 								<SkillDots level={s.level ?? 0} />
 							</Box>
 						}

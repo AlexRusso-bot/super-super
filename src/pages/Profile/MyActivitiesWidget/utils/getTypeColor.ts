@@ -1,9 +1,12 @@
 export const getTypeColor = (type: string) => {
-	if (type === 'Опрос') {
-		return 'info'
+	if (type === 'опрос') {
+		return '#744abd'
 	}
-	if (type === 'Обратная связь') {
-		return 'warning'
+	if (type === 'обратная связь') {
+		return '#ffb300'
 	}
-	return 'error'
+	if (type === 'timesheet') {
+		return '#ffe22e'
+	}
+	return '#ffe22e'
 }

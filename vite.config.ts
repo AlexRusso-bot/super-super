@@ -18,7 +18,7 @@ const DEV_ENABLE_PWA = false // Enable to test PWA functionality in dev, but it 
 // https://vitejs.dev/config/
 export default defineConfig({
 	server: {
-		port: 3001,
+		port: 5173,
 	},
 	test: {
 		globals: true,

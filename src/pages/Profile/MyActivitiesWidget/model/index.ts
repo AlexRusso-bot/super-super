@@ -1,1 +1,1 @@
-export type { MyActivitie } from './Activities'
+export type { MyActivity } from './Activities'

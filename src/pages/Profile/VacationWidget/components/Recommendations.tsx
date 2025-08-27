@@ -6,7 +6,6 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined'
 import TrendingDownIcon from '@mui/icons-material/TrendingDown'
 import {
-	Box,
 	Button,
 	Chip,
 	IconButton,

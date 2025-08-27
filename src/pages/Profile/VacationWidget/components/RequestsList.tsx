@@ -5,7 +5,6 @@ import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined'
 import DownloadIcon from '@mui/icons-material/Download'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import {
-	Button,
 	Chip,
 	IconButton,
 	Tooltip,
@@ -21,7 +20,7 @@ import {
 	formatRangeRu,
 } from '../utils/formatting'
 
-import type { PtoRequest, PtoStatus } from '../model/types'
+import type { PtoRequest } from '../model/types'
 
 export interface RequestsListProps {
 	requests?: PtoRequest[]
