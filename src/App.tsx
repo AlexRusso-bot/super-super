@@ -10,8 +10,8 @@ import { CustomToaster, PwaInitializer, GlobalModals } from '@buisness'
 import { YupProvider, ErrorBoundary } from '@harness'
 import { useResetUser } from '@hooks'
 import { Router } from '@router'
+import { useSilentSignin } from '@services'
 import { showToast, updatePrompt } from '@utils'
-import { useSilentSignin } from '@services/oidc.ts'
 
 const offlinePreparationCount = Number.parseInt(
 	// prevent toast from showing infinitely on older versions of the app

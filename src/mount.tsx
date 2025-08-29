@@ -12,9 +12,9 @@ import { App } from './App'
 
 export async function mount(container: Element) {
 	await registerRemotes([
-		{ name: 'alba', entry: 'http://localhost:3002/remoteEntry.js', type: 'module' },
+		{ name: 'alba', entry: 'https://alba-template.apps.k8s.bpm.lanit/remoteEntry.js', type: 'module' },
 		{ name: 'rooms', entry: 'https://rooms-qa.apps.k8s.bpm.lanit/remoteEntry.js', type: 'module' },
-		{ name: 'hurma', entry: 'http://localhost:3000/remoteEntry.js', type: 'module' },
+		{ name: 'hurma', entry: 'https://hurma-demo.bpm.lanit/remoteEntry.js', type: 'module' },
 	])
 	await enableMocking()
 

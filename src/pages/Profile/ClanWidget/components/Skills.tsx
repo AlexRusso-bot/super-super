@@ -1,11 +1,12 @@
 import styled from '@emotion/styled'
 import { Box, Stack, Typography } from '@mui/material'
 
+import { Chip } from '@common'
+
 import { EmptyState } from './EmptyState'
 import { SkillDots } from './SkillDots'
 
 import type { Skill } from '../model'
-import { Chip } from '@common'
 
 export interface ProfileWidgetProps {
 	skills?: Skill[]

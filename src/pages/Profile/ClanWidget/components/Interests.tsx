@@ -1,8 +1,9 @@
 import styled from '@emotion/styled'
 import { Box, Stack, Typography } from '@mui/material'
 
-import { EmptyState } from './EmptyState'
 import { Chip } from '@common'
+
+import { EmptyState } from './EmptyState'
 
 export interface ProfileWidgetProps {
 	interests?: string[]
