@@ -39,8 +39,8 @@ volumes:
   - name: super-app-host-environment-variables
     mountPath: /var/www/build/environment.js
     subPath: environment.js
-  # Mock stub for auth
-  - name: super-app-host-authentication-mock
+  # Variables for auth
+  - name: super-app-host-auth-variables
     mountPath: /var/www/build/auth.js
     subPath: auth.js
 

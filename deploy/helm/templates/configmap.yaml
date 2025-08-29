@@ -54,8 +54,8 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Release.Name}}-authentication-mock
+  name: {{ .Release.Name }}-auth-variables
 data:
   auth.js: |
-    window.AUTH_LOGIN = '{{ .Values.auth.data.LOGIN }}'
-    window.AUTH_PASSWORD = '{{ .Values.auth.data.PASSWORD }}'
+    globalThis.KEYCLOAK_AUTHORITY = '{{ .Values.keycloak.AUTHORITY }}'
+    globalThis.KEYCLOAK_CLIENT_ID = '{{ .Values.keycloak.CLIENT_ID }}'

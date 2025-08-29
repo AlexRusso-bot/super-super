@@ -13,6 +13,7 @@ export default [
 		'manifest.ts',
 		'vite.config.ts',
 		'src/locales/**',
+		'src/*.d.ts',
 		'.__mf__temp/*',
 	]),
 	...defineAtomazingConfig({ dirname: import.meta.dirname }),

@@ -15,8 +15,6 @@ environment:
   variables:
     FIRST_VARIABLE: "value for first variable (from k8s QA environment)"
     SECOND_VARIABLE: "value for second variable (from k8s QA environment)"
-
-auth:
-  data:
-    LOGIN: 'login'
-    PASSWORD: 'password'
+keycloak:
+  AUTHORITY: https://sso.bpm.lanit/auth/realms/testing
+  CLIENT_ID: super-app
