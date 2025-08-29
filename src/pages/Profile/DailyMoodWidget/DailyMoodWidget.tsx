@@ -59,7 +59,7 @@ const Icon = styled('img')`
 	object-fit: contain;
 	width: 50px;
 	height: 50px;
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		width: 40px;
 		height: 40px;
 	}

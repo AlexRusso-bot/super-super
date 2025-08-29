@@ -78,7 +78,7 @@ const FormContainer = styled(Box)`
 	flex-direction: column;
 	justify-content: space-between;
 	width: 100%;
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		gap: ${({ theme }) => theme.spacing(1)};
 	}
 `
@@ -88,7 +88,7 @@ const CardContainer = styled(Card)`
 	display: flex;
 	gap: ${({ theme }) => theme.spacing(2)};
 
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		gap: ${({ theme }) => theme.spacing(1)};
 		flex-direction: column;
 	}

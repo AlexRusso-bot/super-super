@@ -15,7 +15,7 @@ export const WidgetContainer = styled(Card, {
 	justify-content: flex-start;
 	gap: ${({ theme }) => theme.spacing(1)};
 
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		width: 100%;
 	}
 `

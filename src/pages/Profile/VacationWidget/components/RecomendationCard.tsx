@@ -90,7 +90,7 @@ const CardContainer = styled(ClickableCard)`
 	overflow: hidden;
 	border: 1px solid ${({ theme }) => theme.palette.divider};
 	width: 300px;
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		width: 100%;
 	}
 `

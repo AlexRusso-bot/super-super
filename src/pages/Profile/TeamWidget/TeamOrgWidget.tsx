@@ -167,7 +167,7 @@ const Actions = styled(Box)`
 	align-items: center;
 	gap: ${({ theme }) => theme.spacing(0.5)};
 	flex: 0 0 auto;
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		max-width: 150px;
 		flex-wrap: wrap-reverse;
 		justify-content: end;

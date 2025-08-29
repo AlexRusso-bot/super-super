@@ -52,7 +52,7 @@ const PageWrapper = styled(Box)`
 	gap: ${({ theme }) => theme.spacing(1)};
 	padding-bottom: 40px;
 	width: calc(100% - ${({ theme }) => theme.spacing(12)});
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		flex-direction: column;
 		width: calc(100% - ${({ theme }) => theme.spacing(4)});
 	}
@@ -64,7 +64,7 @@ const LeftColumn = styled(Box)`
 	flex-wrap: wrap;
 	gap: ${({ theme }) => theme.spacing(1)};
 	flex: 1;
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		flex-direction: column;
 	}
 `

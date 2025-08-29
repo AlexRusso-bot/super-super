@@ -48,7 +48,7 @@ const Section = styled(Box)`
 const RecomendationContainer = styled(Box)`
 	display: flex;
 	gap: ${({ theme }) => theme.spacing(2)};
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		flex-direction: column;
 		gap: ${({ theme }) => theme.spacing(1)};
 	}

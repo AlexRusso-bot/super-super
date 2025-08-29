@@ -36,7 +36,7 @@ const ActivitiesContainer = styled(Box)`
 	gap: ${({ theme }) => theme.spacing(1)};
 	overflow: hidden;
 
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		width: 100%;
 		flex-direction: column;
 	}

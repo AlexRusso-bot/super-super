@@ -73,7 +73,7 @@ const WidgetContainer = styled(Card, {
 	flex-direction: column;
 	justify-content: flex-start;
 	gap: ${({ theme }) => theme.spacing(0.5)};
-	@media (max-width: 425px) {
+	@media (max-width: 768px) {
 		width: 100%;
 	}
 `
