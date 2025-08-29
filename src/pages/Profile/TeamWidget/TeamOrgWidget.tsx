@@ -28,25 +28,21 @@ export interface Props {
 
 export const TeamOrgWidget = ({ members, onOpenProfile, onOpenChat }: Props) => (
 	<WidgetContainer>
-		<Typography variant="text_lg_bold">
-			Команда
-		</Typography>
+		<Typography variant="text_lg_bold">Команда</Typography>
 		<Container>
-		<Box position="relative">
-			<Avatar sx={{ background: "#006837", width: 64, height: 64 }} >S</Avatar>
-		</Box>
-		<InfoContainer>
-			<StretchRow>
-				<Typography variant="text_lg_bold" noWrap>
-					Sber
-				</Typography>
-			</StretchRow>
-			<Stack alignItems="center" direction="row" spacing={1}>
-				<Typography color="text.secondary">
-					Проект: Deal Executive Summary
-				</Typography>
-			</Stack>
-		</InfoContainer>
+			<Box position="relative">
+				<Avatar sx={{ background: '#006837', width: 64, height: 64 }}>S</Avatar>
+			</Box>
+			<InfoContainer>
+				<StretchRow>
+					<Typography variant="text_lg_bold" noWrap>
+						Sber
+					</Typography>
+				</StretchRow>
+				<Stack alignItems="center" direction="row" spacing={1}>
+					<Typography color="text.secondary">Проект: Deal Executive Summary</Typography>
+				</Stack>
+			</InfoContainer>
 		</Container>
 
 		<ToggleButtonGroupStyled color="primary" size="small" value="team">
@@ -104,7 +100,6 @@ const InfoContainer = styled(Box)`
 	width: 100%;
 	gap: ${({ theme }) => theme.spacing(0.5)};
 `
-
 
 const WidgetContainer = styled(Card)`
 	background-color: ${({ theme }) => alpha(theme.palette.primary.main, 0.05)};
@@ -172,6 +167,11 @@ const Actions = styled(Box)`
 	align-items: center;
 	gap: ${({ theme }) => theme.spacing(0.5)};
 	flex: 0 0 auto;
+	@media (max-width: 425px) {
+		max-width: 150px;
+		flex-wrap: wrap-reverse;
+		justify-content: end;
+	}
 `
 
 const ToggleButtonGroupStyled = styled(ToggleButtonGroup)`

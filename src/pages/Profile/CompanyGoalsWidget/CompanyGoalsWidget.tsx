@@ -13,9 +13,7 @@ interface Props {
 
 export const CompanyGoalsWidget = ({ goal, progress, period, currentQuarter }: Props) => (
 	<WidgetContainer>
-		<Typography color="text.secondary" variant="text_md_regular">
-			Цели компании
-		</Typography>
+		<Typography variant="text_lg_bold">Цели компании</Typography>
 		<Box display="flex" gap={2}>
 			<CircularProgress value={progress} />
 			<Box>

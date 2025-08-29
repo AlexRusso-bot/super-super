@@ -9,9 +9,7 @@ interface Props {
 
 export const AnnualBonusWidget = ({ sum, accrualDate }: Props) => (
 	<WidgetContainer>
-		<Typography color="text.secondary" variant="text_md_regular">
-			Годовая премия на текущий момент
-		</Typography>
+		<Typography variant="text_lg_bold">Годовая премия на текущий момент</Typography>
 		<Typography maxWidth={170} variant="header_md_bold">
 			{sum} ₽
 		</Typography>

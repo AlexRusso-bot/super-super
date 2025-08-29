@@ -2,6 +2,8 @@ import { memo } from 'react'
 import styled from '@emotion/styled'
 import { Box } from '@mui/material'
 
+import { IepWidget } from '@pages/Profile/IepWidget'
+
 import { AnnualBonusWidget } from './AnnualBonusWidget'
 import { BirthdaysWidget } from './BirthdaysWidget'
 import { exampleProfile, ClanWidget } from './ClanWidget'
@@ -14,7 +16,6 @@ import { myTasks, MyTasksWidget } from './MyTasksWidget'
 import { ReviewTrackerWidget } from './ReviewTrackerWidget/ReviewTrackerWidget'
 import { mockTeam, TeamOrgWidget } from './TeamWidget'
 import { VacationWidget } from './VacationWidget'
-import { IepWidget } from '@pages/Profile/IepWidget'
 
 export const Profile = memo(() => (
 	<PageWrapper>
@@ -22,13 +23,13 @@ export const Profile = memo(() => (
 		<LeftColumn>
 			<ClanWidget data={exampleProfile} canEdit />
 			<TeamOrgWidget manager={mockTeam[0]} members={mockTeam} teamName="DES • Frontend" />
-			<BirthdaysWidget members={mockTeam}/>
+			<BirthdaysWidget members={mockTeam} />
 			<MyTasksWidget myTasks={myTasks} />
 			<IepWidget data={exampleProfile} />
 			<CompanyInfoWidget averageAge={31} averageTenure={3.4} employeeCount={500} />
 			<ReviewTrackerWidget dayLastReview={333} />
 			<DailyMoodWidget />
-			<MoodAnalyticsWidget />
+			<MoodAnalyticsWidget /> 
 
 			<VacationWidget />
 
@@ -40,7 +41,6 @@ export const Profile = memo(() => (
 			/>
 			<AnnualBonusWidget accrualDate="Апрель 2026" sum="10 000" />
 		</LeftColumn>
-
 	</PageWrapper>
 ))
 
@@ -48,15 +48,23 @@ Profile.displayName = 'Profile'
 
 const PageWrapper = styled(Box)`
 	display: flex;
-	// flex-direction: column;
 	flex-wrap: wrap;
 	gap: ${({ theme }) => theme.spacing(1)};
 	padding-bottom: 40px;
+	width: calc(100% - ${({ theme }) => theme.spacing(12)});
+	@media (max-width: 425px) {
+		flex-direction: column;
+		width: calc(100% - ${({ theme }) => theme.spacing(4)});
+	}
 `
 
 const LeftColumn = styled(Box)`
+	width: 100%;
 	display: flex;
 	flex-wrap: wrap;
 	gap: ${({ theme }) => theme.spacing(1)};
 	flex: 1;
+	@media (max-width: 425px) {
+		flex-direction: column;
+	}
 `

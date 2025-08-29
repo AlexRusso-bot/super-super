@@ -144,10 +144,6 @@ export const Resume = ({
 	)
 }
 
-/* ===========================
-   Styled components (Emotion)
-   =========================== */
-
 const Container = styled(Box)`
 	display: flex;
 	flex-direction: column;

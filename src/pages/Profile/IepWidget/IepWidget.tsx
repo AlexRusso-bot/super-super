@@ -19,10 +19,7 @@ export interface ProfileWidgetProps {
 	onNavigate?: (target: 'profile' | 'org' | 'resume' | 'project' | 'company') => void
 }
 
-export const IepWidget = ({
-	data,
-	loading,
-}: ProfileWidgetProps) => {
+export const IepWidget = ({ data, loading }: ProfileWidgetProps) => {
 	const d = data
 
 	if (loading) {
@@ -51,9 +48,7 @@ export const IepWidget = ({
 
 	return (
 		<WidgetContainer>
-			<Typography variant="text_md_regular">
-				ИПР
-			</Typography>
+			<Typography variant="text_lg_bold">ИПР</Typography>
 			<Skills skills={d.skills} />
 			<Interests interests={d.interests} />
 			<Languages languages={d.languages} />

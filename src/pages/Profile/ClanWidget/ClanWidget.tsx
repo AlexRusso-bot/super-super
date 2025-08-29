@@ -83,4 +83,8 @@ const WidgetContainer = styled(Card)`
 	gap: ${({ theme }) => theme.spacing(1)};
 	max-width: 500px;
 	height: fit-content;
+
+	@media (max-width: 425px) {
+		max-width: 100%;
+	}
 `

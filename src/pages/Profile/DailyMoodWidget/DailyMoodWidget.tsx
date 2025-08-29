@@ -1,10 +1,10 @@
-import { alpha, Box, IconButton, styled, Tooltip, Typography } from '@mui/material'
+import { Box, IconButton as IconButtonMui, styled, Tooltip, Typography } from '@mui/material'
 
-import goodSmile from '@assets/smile/good-smile.svg'
-import happySmile from '@assets/smile/happy-smile.svg'
-import normalSmile from '@assets/smile/normal-smile.svg'
-import sadSmile from '@assets/smile/sad-smile.svg'
-import wickedSmile from '@assets/smile/wicked-smile.svg'
+import goodSmile from '@assets/smile/good.png'
+import happySmile from '@assets/smile/happy.png'
+import normalSmile from '@assets/smile/normal.png'
+import sadSmile from '@assets/smile/sad.png'
+import wickedSmile from '@assets/smile/wicked.png'
 import { WidgetContainer } from '@common'
 
 export const DailyMoodWidget = () => {
@@ -38,29 +38,29 @@ export const DailyMoodWidget = () => {
 
 	return (
 		<WidgetContainer>
-			<Typography color="text.secondary" variant="text_md_regular">
-				Как ты себя чувствуешь сегодня?
-			</Typography>
-			<Container display="flex" gap={2}>
+			<Typography variant="text_lg_bold">Как ты себя чувствуешь сегодня?</Typography>
+			<Box display="flex" gap={2}>
 				{smiles.map(smile => (
 					<Tooltip key={smile.id} title={smile.placeholder}>
 						<IconButton>{smile.icon}</IconButton>
 					</Tooltip>
 				))}
-			</Container>
+			</Box>
 		</WidgetContainer>
 	)
 }
 
 DailyMoodWidget.displayName = 'DailyMoodWidget'
 
+const IconButton = styled(IconButtonMui)`
+	background-color: ${({ theme }) => theme.palette.secondary.main};
+`
 const Icon = styled('img')`
 	object-fit: contain;
 	width: 50px;
 	height: 50px;
-`
-const Container = styled(Box)`
-	background-color: ${({ theme }) => alpha(theme.palette.primary.main, 0.1)};
-	border-radius: ${({ theme }) => theme.spacing(2)};
-	padding: ${({ theme }) => theme.spacing(0.5)};
+	@media (max-width: 425px) {
+		width: 40px;
+		height: 40px;
+	}
 `

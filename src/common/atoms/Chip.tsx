@@ -1,7 +1,7 @@
 import { Chip as MuiChip, styled, Typography } from '@mui/material'
 
 import type { ChipProps} from '@mui/material';
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 export const ChipStyled = styled(MuiChip)`
 	width: fit-content;

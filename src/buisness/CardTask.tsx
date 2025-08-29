@@ -16,7 +16,7 @@ import type { ReactNode } from 'react'
 interface Props {
 	title: string
 	status: string
-	links: { type: string; href: string }[]
+	links?: { type: string; href: string }[]
 	created: string
 	progress?: number
 	statusColor: string
@@ -49,11 +49,12 @@ export const CardTask = memo(
 			<CardContainer flexDirection="column" justifyContent="flex-start">
 				<CardContent deadline={deadline} statusColor={statusColor}>
 					<Header>
-						{links.map((link, index) => (
-							<Fragment key={index}>
-								<IconContainer>{render(link)}</IconContainer>
-							</Fragment>
-						))}
+						{links &&
+							links.map((link, index) => (
+								<Fragment key={index}>
+									<IconContainer>{render(link)}</IconContainer>
+								</Fragment>
+							))}
 						<Typography variant="text_md_bold">{title}</Typography>
 					</Header>
 					<ChipsContainer>
@@ -157,7 +158,6 @@ const CardContainer = styled(ClickableCard)`
 	border-radius: ${({ theme }) => theme.shape.borderRadius}px;
 	overflow: hidden;
 	border: 1px solid ${({ theme }) => theme.palette.divider};
-
 `
 
 const Icon = styled('img')`

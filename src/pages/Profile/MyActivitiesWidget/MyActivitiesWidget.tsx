@@ -9,18 +9,16 @@ import type { MyActivity } from './model'
 
 export const MyActivitiesWidget = ({ myActivities }: { myActivities: MyActivity[] }) => (
 	<WidgetContainer>
-		<Typography variant="text_lg_bold">
-			Активности
-		</Typography>
+		<Typography variant="text_lg_bold">Активности</Typography>
 		<ActivitiesContainer>
 			{myActivities.map(activity => (
 				<CardTask
 					key={activity.id}
+					backgroundImage={activity.backgroundImage}
 					created={activity.created}
 					deadline={activity.deadline}
 					links={[activity.service]}
 					status={activity.type}
-					backgroundImage={activity.backgroundImage}
 					statusColor={getTypeColor(activity.type)}
 					title={activity.title}
 				/>
@@ -37,4 +35,9 @@ const ActivitiesContainer = styled(Box)`
 	justify-content: flex-start;
 	gap: ${({ theme }) => theme.spacing(1)};
 	overflow: hidden;
+
+	@media (max-width: 425px) {
+		width: 100%;
+		flex-direction: column;
+	}
 `

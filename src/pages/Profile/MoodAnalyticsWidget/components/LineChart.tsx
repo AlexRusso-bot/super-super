@@ -10,11 +10,11 @@ import {
 	Tooltip,
 } from 'recharts'
 
-import goodSmile from '@assets/smile/good-smile.svg'
-import happySmile from '@assets/smile/happy-smile.svg'
-import normalSmile from '@assets/smile/normal-smile.svg'
-import sadSmile from '@assets/smile/sad-smile.svg'
-import wickedSmile from '@assets/smile/wicked-smile.svg'
+import goodSmile from '@assets/smile/good.png'
+import happySmile from '@assets/smile/happy.png'
+import normalSmile from '@assets/smile/normal.png'
+import sadSmile from '@assets/smile/sad.png'
+import wickedSmile from '@assets/smile/wicked.png'
 
 const data = [
 	{
@@ -121,12 +121,7 @@ export const LineChart = () => {
 	return (
 		<ResponsiveContainer height="100%" width="100%">
 			<LineChartLib data={data} margin={{ top: 16, bottom: 8, right: 16 }}>
-				<CartesianGrid
-					fill="rgba(32, 57, 89, 1)"
-					fillOpacity={0.1}
-					horizontal={false}
-					strokeDasharray="3 3"
-				/>
+				<CartesianGrid fill="#ffffff" horizontal={false} strokeDasharray="3 3" />
 				<XAxis dataKey="name" tickMargin={12} />
 				<YAxis tick={<CustomTick />} tickLine={false} />
 				<Legend wrapperStyle={{ bottom: -4 }} />
