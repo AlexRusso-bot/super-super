@@ -4,14 +4,27 @@ import styled from '@emotion/styled'
 import { Box, Button, Typography } from '@mui/material'
 
 import { LogoWithText } from '@common'
+import { useAuth } from '@services'
 import { useResponsiveDisplay } from '@utils'
 
 import { SettingsToggleButton } from './SettingsToggleButton'
 
 export const NavBar = () => {
+	const { signinRedirect, revokeTokens, removeUser } = useAuth()
 	const isMobile = useResponsiveDisplay()
 	const navigate = useNavigate()
 	const theme = useTheme()
+
+	const handleLogout = async () => {
+		console.log('logout')
+		await revokeTokens()
+		await removeUser()
+		localStorage.clear()
+		sessionStorage.clear()
+		await signinRedirect({
+			redirect_uri: globalThis.location.href,
+		})
+	}
 
 	return (
 		<StyledAppBar color="transparent">
@@ -47,6 +60,9 @@ export const NavBar = () => {
 					</ActionButton>
 					<ActionButton onClick={() => navigate('/gratitude')}>
 						<Typography variant="text_sm_semibold">Благодарности</Typography>
+					</ActionButton>
+					<ActionButton onClick={handleLogout}>
+						<Typography variant="text_sm_semibold">Logout</Typography>
 					</ActionButton>
 					<SettingsToggleButton />
 				</Box>

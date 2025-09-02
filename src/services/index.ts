@@ -1,1 +1,1 @@
-export { createOidcConfig, useSilentSignin } from './oidc'
+export { createOidcConfig, useSilentSignin, useAuth, getAuthToken } from './oidc'
