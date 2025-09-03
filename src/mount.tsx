@@ -4,7 +4,6 @@ import { Provider } from 'react-redux'
 import { registerRemotes } from '@module-federation/enhanced/runtime'
 import ReactDOM from 'react-dom/client'
 
-import { enableMocking } from '@mocks'
 import { createOidcConfig } from '@services'
 import { store } from '@store'
 import { bridgeActiveModuleToSW, registerMfSW, swHandshake } from '@sw'
@@ -20,7 +19,7 @@ export async function mount(container: Element) {
 		{ name: 'rooms', entry: 'https://rooms-qa.apps.k8s.bpm.lanit/remoteEntry.js', type: 'module' },
 		{ name: 'hurma', entry: 'https://hurma-demo.bpm.lanit/remoteEntry.js', type: 'module' },
 	])
-	await enableMocking()
+	// await enableMocking()
 
 
 	ReactDOM.createRoot(container).render(

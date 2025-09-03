@@ -44,7 +44,7 @@ export default defineConfig({
 				type: 'module',
 			},
 			registerType: 'prompt',
-			workbox, // workbox.config.ts
+			// workbox, // TODO: не дает перехватывать запросы
 			includeAssets: ['**/*', 'sw.js'],
 		}),
 		federation({

@@ -2,15 +2,25 @@
 /* eslint-disable no-undef */
 
 // clientId -> moduleId
+
 const clientToModule = new Map();
 
 /** Активируемся без ожидания закрытия старой версии */
 self.addEventListener('install', (event) => {
+	console.log('[SW] install');
 	event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', (event) => {
+	console.log('[SW] activate');
 	event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('error', e => {
+	console.error('[SW] error:', e.message, e.filename, e.lineno, e.colno);
+});
+self.addEventListener('unhandledrejection', e => {
+	console.error('[SW] unhandledrejection:', e.reason);
 });
 
 /** Получаем активный moduleId от страницы */
@@ -20,11 +30,14 @@ self.addEventListener('message', (event) => {
 		if (!clientId) return;
 
 		const data = event.data || {};
+		console.group('addEventListener(message)');
+		console.log('data:', data);
+		console.groupEnd();
+
 		if (data.type === 'MF_ACTIVE_MODULE') {
 			clientToModule.set(clientId, data.moduleId || null);
 		}
 
-		// Тест «рукопожатия», можно оставить/удалить
 		if (data.type === 'PING') {
 			event.waitUntil((async () => {
 				const client = clientId ? await self.clients.get(clientId) : null;
@@ -40,16 +53,14 @@ function shouldBypass(url) {
 
 	// Статика/служебные
 	const bypassPrefixes = [
-		'/assets/',
+		'/assets',
 		'/auth',
 		'/environment',
 		'/index',
 		'/logo',
 		'/manifest',
 		'/mockServiceWorker',
-		'/mockServiceWorker',
-		'/sw.js',
-		'/sw.mf.js',
+		'/sw',
 		'/workbox',
 	];
 
@@ -60,8 +71,18 @@ function shouldBypass(url) {
 
 /** Перехват и переписывание API-запросов */
 self.addEventListener('fetch', (event) => {
+	console.log('[SW] fetch:', event.request.method, event.request.url, 'clientId=', event.clientId);
 	const req = event.request;
 	const method = req.method.toUpperCase();
+
+	console.group('Fetching ' + new URL(req.url).pathname);
+	console.log('request: ', req);
+	console.log('method: ', method);
+	console.log('self.location.origin: ', self.location.origin);
+	console.log('clientToModule: ', clientToModule);
+	console.log('event.clientId: ', event.clientId);
+	console.log('moduleId: ', clientToModule.get(event.clientId) || null);
+	console.groupEnd()
 
 	// Обрабатываем только обычные HTTP-методы
 	if (!['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'].includes(method)) return;
