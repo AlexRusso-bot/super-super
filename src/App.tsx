@@ -7,10 +7,11 @@ import { CustomToaster, PwaInitializer, GlobalModals } from '@buisness'
 import { YupProvider, ErrorBoundary } from '@harness'
 import { useResetUser } from '@hooks'
 import { Router } from '@router'
+import { useSilentSignin } from '@services'
 
 export const App = memo(() => {
 	useResetUser()
-	// useSilentSignin()
+	useSilentSignin()
 
 	return (
 		<YupProvider>
