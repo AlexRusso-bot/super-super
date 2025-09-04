@@ -2,7 +2,6 @@ import { memo } from 'react'
 import styled from '@emotion/styled'
 import { Box } from '@mui/material'
 
-import { IepWidget } from '@pages/Profile/IepWidget'
 
 import { AnnualBonusWidget } from './AnnualBonusWidget'
 import { BirthdaysWidget } from './BirthdaysWidget'
@@ -10,6 +9,7 @@ import { exampleProfile, ClanWidget } from './ClanWidget'
 import { companyGoals, CompanyGoalsWidget } from './CompanyGoalsWidget'
 import { CompanyInfoWidget } from './CompanyInfoWidget'
 import { DailyMoodWidget } from './DailyMoodWidget'
+import { IepWidget, exampleIpr } from './IepWidget'
 import { MoodAnalyticsWidget } from './MoodAnalyticsWidget'
 import { myActivities, MyActivitiesWidget } from './MyActivitiesWidget'
 import { myTasks, MyTasksWidget } from './MyTasksWidget'
@@ -22,14 +22,14 @@ export const Profile = memo(() => (
 		<MyActivitiesWidget myActivities={myActivities} />
 		<LeftColumn>
 			<ClanWidget data={exampleProfile} canEdit />
-			<TeamOrgWidget manager={mockTeam[0]} members={mockTeam} teamName="DES • Frontend" />
+			<TeamOrgWidget members={mockTeam} />
 			<BirthdaysWidget members={mockTeam} />
 			<MyTasksWidget myTasks={myTasks} />
-			<IepWidget data={exampleProfile} />
+			<IepWidget data={exampleIpr} />
 			<CompanyInfoWidget averageAge={31} averageTenure={3.4} employeeCount={500} />
 			<ReviewTrackerWidget dayLastReview={333} />
 			<DailyMoodWidget />
-			<MoodAnalyticsWidget /> 
+			<MoodAnalyticsWidget />
 
 			<VacationWidget />
 

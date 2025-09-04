@@ -1,6 +1,8 @@
 import styled from '@emotion/styled'
-import { Box, Chip, LinearProgress, Tooltip } from '@mui/material'
+import { Box, Chip, LinearProgress, Tooltip, Typography } from '@mui/material'
 import { alpha } from '@mui/material/styles'
+
+import { Card } from '@common'
 
 import type { PtoBalance } from '../model/types'
 
@@ -19,33 +21,38 @@ export const BalanceCard: React.FC<BalanceCardProps> = ({ balance }) => {
 	const isLow = lowByPercent || lowByDays
 
 	return (
-		<Root aria-label="Баланс отпуска" role="region">
-			<Body>
+		<Root>
+			<Typography variant="text_md_regular">Общая информация</Typography>
+			<Container>
 				<KpiRow>
 					<KPI alignItems="flex-start">
-						<KpiNum data-testid="kpi-total" data-variant="total">
-							{total}
-						</KpiNum>
-						<KpiLabel>Всего</KpiLabel>
+						<Typography variant="header_md_bold">{total}</Typography>
+						<Typography color="text.secondary" variant="text_md_regular">
+							Всего
+						</Typography>
 					</KPI>
 
 					<KPI alignItems="center">
-						<KpiNum data-testid="kpi-used" data-variant="used">
+						<Typography color="info" variant="header_md_bold">
 							{used}
-						</KpiNum>
-						<KpiLabel>Использовано</KpiLabel>
+						</Typography>
+						<Typography color="text.secondary" variant="text_md_regular">
+							Использовано
+						</Typography>
 					</KPI>
 
 					<KPI alignItems="flex-end">
-						<KpiNum data-testid="kpi-remaining" data-variant={isLow ? 'low' : 'remaining'}>
+						<Typography color="success" variant="header_md_bold">
 							{remaining}
-						</KpiNum>
-						<KpiLabel>Остаток</KpiLabel>
+						</Typography>
+						<Typography color="text.secondary" variant="text_md_regular">
+							Остаток
+						</Typography>
 					</KPI>
 				</KpiRow>
 
 				<Tooltip placement="top" title={`Использовано ${used} из ${total} (${percent}%)`} arrow>
-					<ProgressWrap data-low={isLow ? 'true' : undefined}>
+					<ProgressWrap>
 						<LinearProgress
 							aria-label="Прогресс использования отпуска"
 							value={percent}
@@ -70,76 +77,49 @@ export const BalanceCard: React.FC<BalanceCardProps> = ({ balance }) => {
 					</LeftMeta>
 
 					<RightMeta>
-						<Muted>
-							Актуально на{' '}
-							{new Intl.DateTimeFormat('ru-RU', {
-								day: '2-digit',
-								month: 'long',
-								year: 'numeric',
-							}).format(new Date(`${balance.asOf}T00:00:00Z`))}
-						</Muted>
+						<Typography color="text.secondary" variant="text_md_regular">
+							{balance.asOf}
+						</Typography>
 					</RightMeta>
 				</MetaRow>
-			</Body>
+			</Container>
 		</Root>
 	)
 }
 
 export default BalanceCard
 
-const Root = styled('section')`
-	border: 1px solid ${({ theme }) => theme.palette.divider};
-	border-radius: 16px;
-	background: ${({ theme }) => theme.palette.background.paper};
-	overflow: hidden;
+const Root = styled(Box)`
+	display: flex;
+	flex-direction: column;
+	gap: ${({ theme }) => theme.spacing(1)};
 `
 
-const Body = styled(Box)`
-	padding: ${({ theme }) => theme.spacing(1.5)};
-	display: grid;
-	gap: ${({ theme }) => theme.spacing(1.25)};
-`
-
-const KpiRow = styled('div')`
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: ${({ theme }) => theme.spacing(1.5)};
-	align-items: start;
-
-	@media (max-width: 420px) {
-		grid-template-columns: 1fr;
+const Container = styled(Card)`
+	min-width: 500px;
+	height: fit-content;
+	display: flex;
+	flex-direction: column;
+	gap: ${({ theme }) => theme.spacing(2)};
+	background: ${({ theme }) => theme.palette.secondary.main};
+	@media (max-width: 768px) {
+		min-width: auto;
 	}
+`
+
+const KpiRow = styled(Box)`
+	display: flex;
+	justify-content: space-between;
+	gap: ${({ theme }) => theme.spacing(2)};
 `
 
 const KPI = styled(Box)`
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
-	min-width: 0;
+	gap: ${({ theme }) => theme.spacing(0.5)};
 `
 
-const KpiNum = styled('div')`
-	font-size: 1.75rem;
-	line-height: 1.1;
-	font-weight: 700;
-
-	&[data-variant='used'] {
-		color: ${({ theme }) => theme.palette.info.main};
-	}
-	&[data-variant='remaining'] {
-		color: ${({ theme }) => theme.palette.success.main};
-	}
-	&[data-variant='low'] {
-		color: ${({ theme }) => theme.palette.warning.main};
-	}
-`
-
-const KpiLabel = styled('div')`
-	color: ${({ theme }) => theme.palette.text.secondary};
-	font-size: 0.85rem;
-`
-
-const ProgressWrap = styled('div')`
+const ProgressWrap = styled(Box)`
 	.MuiLinearProgress-root {
 		height: 10px;
 		border-radius: 999px;
@@ -155,7 +135,7 @@ const ProgressWrap = styled('div')`
 	}
 `
 
-const MetaRow = styled('div')`
+const MetaRow = styled(Box)`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -163,19 +143,14 @@ const MetaRow = styled('div')`
 	flex-wrap: wrap;
 `
 
-const LeftMeta = styled('div')`
+const LeftMeta = styled(Box)`
 	display: flex;
 	align-items: center;
 	gap: ${({ theme }) => theme.spacing(1)};
 `
 
-const RightMeta = styled('div')`
+const RightMeta = styled(Box)`
 	display: flex;
 	align-items: center;
 	gap: ${({ theme }) => theme.spacing(1)};
-`
-
-const Muted = styled('span')`
-	color: ${({ theme }) => theme.palette.text.secondary};
-	font-size: 0.9rem;
 `

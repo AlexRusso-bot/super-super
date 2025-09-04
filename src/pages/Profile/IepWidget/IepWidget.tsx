@@ -1,67 +1,75 @@
 import styled from '@emotion/styled'
-import { alpha, Avatar, Box, LinearProgress, Stack, Typography } from '@mui/material'
+import DownloadIcon from '@mui/icons-material/Download'
+import OpenInNewIcon from '@mui/icons-material/OpenInNew'
+import { Box, IconButton as IconButtonMui, Tooltip, Typography } from '@mui/material'
 
-import { Card } from '@common'
+import { UploadButton, WidgetContainer } from '@common'
 
-import { EmptyState, Interests, Languages, Skills } from './components'
+import { SkillDots, Tags, StudentsInformation } from './components'
 
-import type { ProfileData, ResumeFile } from './model'
+import type { Language, ProfileData, Skill } from './model'
 
-export interface ProfileWidgetProps {
-	data?: ProfileData
-	loading?: boolean
-	canEdit?: boolean
-	onUploadResumes?: (files: File[]) => Promise<void> | void
-	onDownloadResume?: (resume: ResumeFile) => void
-	onDeleteResume?: (resume: ResumeFile) => Promise<void> | void
-	onMakePrimary?: (resume: ResumeFile) => Promise<void> | void
-	onCopyLink?: (url?: string) => void
-	onNavigate?: (target: 'profile' | 'org' | 'resume' | 'project' | 'company') => void
+export interface Props {
+	data: ProfileData
 }
 
-export const IepWidget = ({ data, loading }: ProfileWidgetProps) => {
-	const d = data
+export const IepWidget = ({ data }: Props) => {
+	const mapLanguagesToTags = (languages: Language[]) =>
+		languages.map(language => `${language.code} ${language.level}`)
 
-	if (loading) {
-		return (
-			<Card sx={{ p: 2 }} variant="outlined">
-				<Stack alignItems="center" direction="row" spacing={2}>
-					<Avatar sx={{ width: 56, height: 56 }} />
-					<Box sx={{ flex: 1 }}>
-						<LinearProgress />
-					</Box>
-				</Stack>
-				<Box sx={{ mt: 2 }}>
-					<LinearProgress />
-				</Box>
-			</Card>
-		)
-	}
-
-	if (!d) {
-		return (
-			<Card sx={{ p: 2 }} variant="outlined">
-				<EmptyState label="Данные профиля недоступны" />
-			</Card>
-		)
-	}
+	const mapSkillsToTags = (languages: Skill[]) =>
+		languages.map(skills => (
+			<Box key={skills.name} alignItems="center" display="flex">
+				<Typography variant="text_xs_regular">{skills.name}</Typography>
+				<SkillDots level={skills.level ?? 0} />
+			</Box>
+		))
 
 	return (
-		<WidgetContainer>
-			<Typography variant="text_lg_bold">ИПР</Typography>
-			<Skills skills={d.skills} />
-			<Interests interests={d.interests} />
-			<Languages languages={d.languages} />
-		</WidgetContainer>
+		<Container>
+			<Header>
+				<Typography variant="text_lg_bold">ИПР</Typography>
+				<Box display="flex" gap={2}>
+					<Tooltip title="Посмотреть в Docs">
+						<IconButton>
+							<OpenInNewIcon fontSize="small" />
+						</IconButton>
+					</Tooltip>
+					<Tooltip title="Скачать">
+						<IconButton>
+							<DownloadIcon fontSize="small" />
+						</IconButton>
+					</Tooltip>
+					<UploadButton accept=".xlsx,.xls" title="Загрузить новый ИПР" onFileSelect={() => null} />
+				</Box>
+			</Header>
+
+			<Tags
+				emptyLabel="Нет указанных компетенций"
+				items={mapSkillsToTags(data.skills || [])}
+				title="Компетенции"
+			/>
+			<Tags emptyLabel="Нет интересов" items={data.interests} title="Интересы" />
+			<Tags
+				emptyLabel="Языки не указаны"
+				items={mapLanguagesToTags(data.languages || [])}
+				title="Языки"
+			/>
+			<StudentsInformation students={data.studens} />
+		</Container>
 	)
 }
 
-const WidgetContainer = styled(Card)`
-	background-color: ${({ theme }) => alpha(theme.palette.primary.main, 0.05)};
+const Header = styled(Box)`
 	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	gap: ${({ theme }) => theme.spacing(1)};
+	justify-content: space-between;
+`
+const Container = styled(WidgetContainer)`
 	max-width: 500px;
-	height: fit-content;
+`
+
+const IconButton = styled(IconButtonMui)`
+	width: 35px;
+	height: 35px;
+	background-color: ${({ theme }) => theme.palette.secondary.main};
 `
