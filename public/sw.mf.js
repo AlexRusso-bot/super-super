@@ -19,6 +19,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('error', e => {
 	console.error('[SW] error:', e.message, e.filename, e.lineno, e.colno);
 });
+
 self.addEventListener('unhandledrejection', e => {
 	console.error('[SW] unhandledrejection:', e.reason);
 });
@@ -71,11 +72,11 @@ function shouldBypass(url) {
 
 /** Перехват и переписывание API-запросов */
 self.addEventListener('fetch', (event) => {
-	console.log('[SW] fetch:', event.request.method, event.request.url, 'clientId=', event.clientId);
 	const req = event.request;
 	const method = req.method.toUpperCase();
 
 	console.group('Fetching ' + new URL(req.url).pathname);
+	console.log('[SW] fetch:', event.request.method, event.request.url, 'clientId=', event.clientId);
 	console.log('request: ', req);
 	console.log('method: ', method);
 	console.log('self.location.origin: ', self.location.origin);
