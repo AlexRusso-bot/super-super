@@ -34,6 +34,8 @@ data:
         location ~ ^/mf/hurma(/.*)$ {
             # "хвост" пути попадает в $1 (например, /api/garm)
             set $tail $1;
+            access_log /var/log/nginx/hurma_access.log main;
+            error_log  /var/log/nginx/hurma_error.log debug;
 
             # Базовые прокси-заголовки
             proxy_set_header Host              $host;
