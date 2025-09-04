@@ -31,28 +31,6 @@ data:
         client_max_body_size 1000M;
         send_timeout                600;
 
-        location ~ ^/mf/hurma(/.*)$ {
-            # "хвост" пути попадает в $1 (например, /api/garm)
-            set $tail $1;
-            access_log /var/log/nginx/hurma_access.log main;
-            error_log  /var/log/nginx/hurma_error.log debug;
-
-            # Базовые прокси-заголовки
-            proxy_set_header Host              $host;
-            proxy_set_header X-Real-IP         $remote_addr;
-            proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-
-            # (опционально) прокинуть идентификатор модуля
-            proxy_set_header X-MF-Module-Id    hurma;
-
-            proxy_http_version 1.1;
-
-            # Прокидываем на кластерный DNS сервис (порт 80),
-            # добавляя "хвост" без /mf/hurma
-            proxy_pass http://hurma-back.hurma-qa.svc.cluster.local$tail;
-        }
-
         location / {
             try_files $uri $uri/ /index.html;
         }

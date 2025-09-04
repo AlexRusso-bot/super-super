@@ -26,3 +26,35 @@ spec:
         - {{ $.Values.ingress.hosts.host }}
       secretName: {{ $.Values.ingress.hosts.certSecretName }}
   {{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-ingress-mf
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}
+    app.kubernetes.io/part-of: ingress
+  annotations:
+    # Включаем регулярные выражения в path:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    # Снимаем префикс /mf/<moduleId>, оставляя только то, что поймали во второй группе (/...):
+    # Для пути /mf/hurma(/.*) это будет /$1  -> например, /api/garm
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+
+    # Размеры/таймауты по желанию (можно убрать или изменить):
+    nginx.ingress.kubernetes.io/proxy-body-size: 10m
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: {{ .Values.ingress.hosts.host }}
+      http:
+        paths:
+          # Пример: модуль hurma. Любой путь после /mf/hurma/... попадёт в сервис hurma-back
+          # и будет переписан на /... (без /mf/hurma)
+          - path: /mf/hurma(/.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: hurma-back.hurma-qa.svc.cluster.local
+                port:
+                  number: 80
