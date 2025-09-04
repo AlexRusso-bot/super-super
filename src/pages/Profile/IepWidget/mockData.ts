@@ -1,6 +1,6 @@
 import type { ProfileData } from './model'
 
-export const exampleProfile: ProfileData = {
+export const exampleIpr: ProfileData = {
 	id: 'u_1',
 	fullName: 'Анна Козлова',
 	photoUrl: '',
@@ -10,11 +10,6 @@ export const exampleProfile: ProfileData = {
 	project: { name: 'DES', role: 'UI/UX Lead' },
 	startDate: new Date(2020, 1, 1),
 	status: 'online',
-	resumes: [
-		{ id: 'r1', name: 'ВТБ_Козлова_Анна.pdf', url: '#', updatedAt: new Date(), isPrimary: true },
-		{ id: 'r1', name: 'Сбер_Козлова_Анна.pdf', url: '#', updatedAt: new Date() },
-		{ id: 'r2', name: 'CV_Kozlova_EN.pdf', url: '#', updatedAt: new Date() },
-	],
 	skills: [
 		{ name: 'TypeScript', level: 5, primary: true },
 		{ name: 'JavaScript (ES2023+)', level: 5, primary: true },
@@ -30,4 +25,20 @@ export const exampleProfile: ProfileData = {
 	],
 	sourceMeta: { syncedAt: '2025-08-10', provider: 'TeamWidget' },
 	profileUrl: '#',
+	studens: [
+		{
+			id: '1',
+			fullName: 'Маргарита Соколова',
+			grade: 'Младший разработчик',
+			iprUrl: '#',
+			iprFile: '#',
+		},
+		{
+			id: '2',
+			fullName: 'Александра Титова',
+			grade: 'Разработчик',
+			iprUrl: '#',
+			iprFile: '#',
+		},
+	],
 }

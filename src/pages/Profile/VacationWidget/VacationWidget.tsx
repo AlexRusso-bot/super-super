@@ -4,9 +4,16 @@ import { Box, Typography } from '@mui/material'
 import { WidgetContainer } from '@common'
 
 import { BalanceCard, RecomendationCard, RequestForm } from './components'
-import { balanceFixture, recommendations, substitutesOptions, vacationOptions } from './mockData'
+import { VacationColleagues } from './components/VacationColleagues'
+import {
+	balanceFixture,
+	recommendations,
+	substitutesOptions,
+	vacationColleagues,
+	vacationOptions,
+} from './mockData'
 
-import type { PtoBalance } from './model/types'
+import type { PtoBalance } from './model'
 
 interface Props {
 	initialBalance?: PtoBalance
@@ -15,7 +22,10 @@ interface Props {
 export const VacationWidget = ({ initialBalance = balanceFixture }: Props) => (
 	<WidgetContainer>
 		<Typography variant="text_lg_bold">Отпуск</Typography>
-		<BalanceCard balance={initialBalance} />
+		<RecomendationContainer>
+			<BalanceCard balance={initialBalance} />
+			<VacationColleagues colleagues={vacationColleagues} />
+		</RecomendationContainer>
 		<Section>
 			<Typography variant="text_md_regular">Рекомендации</Typography>
 			<RecomendationContainer>

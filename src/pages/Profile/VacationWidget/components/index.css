@@ -104,10 +104,46 @@
 	right: 16px;
 }
 
+.react-datepicker__day--approved {
+	background-color: #2e7d32;
+	color: white;
+	border-radius: 50%;
+}
+
+.react-datepicker__day--planned {
+	background-color: #0288d1;
+	color: white;
+	border-radius: 50%;
+}
+
 @media only screen and (max-width: 768px) {
 	.react-datepicker__day,
 	.react-datepicker__day--today {
 		height: 40px;
 		width: 40px;
+	}
+}
+
+@media only screen and (max-width: 425px) {
+	.react-datepicker__day,
+	.react-datepicker__day--today {
+		height: 35px;
+		width: 35px;
+	}
+
+	.react-datepicker__header {
+		margin: 4px 2px;
+	}
+
+	.react-datepicker__navigation {
+		top: 0px;
+	}
+
+	.react-datepicker__navigation--previous {
+		left: 4px;
+	}
+
+	.react-datepicker__navigation--next {
+		right: 4px;
 	}
 }
