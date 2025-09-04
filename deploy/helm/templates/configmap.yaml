@@ -50,7 +50,7 @@ data:
 
             # Прокидываем на кластерный DNS сервис (порт 80),
             # добавляя "хвост" без /mf/hurma
-            proxy_pass http://hurma-back.hurma-demo.svc.cluster.local$tail;
+            proxy_pass http://hurma-back.hurma-qa.svc.cluster.local$tail;
         }
 
         location / {
