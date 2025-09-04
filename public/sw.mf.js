@@ -97,7 +97,7 @@ self.addEventListener('fetch', (event) => {
 	if (shouldBypass(url)) return;
 
 	// Работает только для /api/**
-	if (!url.pathname.startsWith('/api/')) return;
+	// if (!url.pathname.startsWith('/api/')) return;
 
 	// moduleId для этой вкладки
 	const moduleId = clientToModule.get(event.clientId) || null;
