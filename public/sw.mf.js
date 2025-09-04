@@ -107,6 +107,9 @@ self.addEventListener('fetch', (event) => {
 	const rewritten = new URL(url.href);
 	rewritten.pathname = `/mf/${encodeURIComponent(moduleId)}${url.pathname}`;
 
+	console.log('rewritten: ', rewritten)
+	console.log('pathname: ', rewritten.pathname)
+
 	// ВОЖНО: создаём новый Request с новым URL, сохраняя остальное поведение
 	// В body нужно передавать поток. Для GET/HEAD тела нет.
 	const init = {
