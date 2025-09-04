@@ -55,6 +55,6 @@ spec:
             pathType: ImplementationSpecific
             backend:
               service:
-                name: hurma-back.hurma-qa.svc.cluster.local
+                name: hurma-back
                 port:
                   number: 80
