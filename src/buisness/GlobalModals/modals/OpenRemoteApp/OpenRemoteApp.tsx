@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useState } from 'react'
 import styled from '@emotion/styled'
 import Close from '@mui/icons-material/Close'
 import { Box, Fab } from '@mui/material'
@@ -16,12 +16,6 @@ interface Props {
 
 export const OpenRemoteApp = ({ open, onClose: handleClose, appId }: Props) => {
 	const [loading, setLoading] = useState(true)
-
-	useEffect(() => {
-		setInterval(() => {
-			fetch("/api/garm")
-		}, 2000)
-	}, [])
 
 	setTimeout(() => {
 		setLoading(false)
