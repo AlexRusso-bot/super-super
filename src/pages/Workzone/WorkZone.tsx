@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
 import styled from '@emotion/styled'
 import { alpha, Box, Typography } from '@mui/material'
 
@@ -12,6 +12,12 @@ import type { LinkItem } from './model'
 
 export const WorkZone = memo(() => {
 	const isMobile = useResponsiveDisplay(1051)
+
+	useEffect(() => {
+		fetch(
+			'/api/v1/appointments?startDate=2025-09-05%2010:37:52&endDate=2025-09-11%2023:59:59&meetingRoomId=room634',
+		)
+	}, [])
 
 	return (
 		<Wrapper display="flex" flexDirection="column" gap={2}>
