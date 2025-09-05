@@ -13,10 +13,23 @@ import type { LinkItem } from './model'
 export const WorkZone = memo(() => {
 	const isMobile = useResponsiveDisplay(1051)
 
+	const getAuthToken = () => {
+		const user = localStorage.getItem(`oidc.user:https://sso.bpm.lanit/auth/realms/testing:hurma`)
+
+		if (user) {
+			const { access_token } = JSON.parse(user)
+			return `Bearer ${String(access_token)}`
+		}
+		return ''
+	}
+
 	useEffect(() => {
-		fetch(
-			'/api/v1/appointments?startDate=2025-09-05%2010:37:52&endDate=2025-09-11%2023:59:59&meetingRoomId=room634',
-		)
+		fetch('/api/feature-toggle', {
+			headers: {
+				'Content-Type': 'application/json',
+				Authorization: getAuthToken(),
+			},
+		})
 	}, [])
 
 	return (
