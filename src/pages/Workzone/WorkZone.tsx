@@ -14,7 +14,7 @@ export const WorkZone = memo(() => {
 	const isMobile = useResponsiveDisplay(1051)
 
 	const getAuthToken = () => {
-		const user = localStorage.getItem(`oidc.user:https://sso.bpm.lanit/auth/realms/testing:hurma`)
+		const user = localStorage.getItem(`oidc.user:https://sso.bpm.lanit/auth/realms/testing:super-app`)
 
 		if (user) {
 			const { access_token } = JSON.parse(user)
