@@ -40,7 +40,7 @@ data:
             proxy_set_header Authorization "Basic TOKEN";
         }
 
-        location /api {
+        location /api/feature-toggle {
             proxy_pass http://hurma-back.hurma-qa.svc.cluster.local;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
