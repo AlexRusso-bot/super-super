@@ -18,6 +18,7 @@ export const WorkZone = memo(() => {
 
 		if (user) {
 			const { access_token } = JSON.parse(user)
+			console.log(access_token)
 			return `Bearer ${String(access_token)}`
 		}
 		return ''
