@@ -25,7 +25,7 @@ export const WorkZone = memo(() => {
 	}
 
 	useEffect(() => {
-		fetch('/api/feature-toggle', {
+		fetch('/feature-toggle', {
 			headers: {
 				'Content-Type': 'application/json',
 				Authorization: getAuthToken(),
