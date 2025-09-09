@@ -12,7 +12,7 @@ nginx:
 ingress:
   hosts:
     host: "portal.bpm.lanit"
-  secretName: portal-tls-cert
+  	  secretName: portal-tls-cert
 
 environment:
   kind: prod
