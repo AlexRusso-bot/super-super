@@ -1,3 +1,6 @@
+docker:
+  repository: releases
+
 # количество подов
 replicaCount: 1
 
