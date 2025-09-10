@@ -85,5 +85,4 @@ const StyledDialog = styled(Dialog)<{ full: boolean }>`
 	border-radius: 0 !important;
 	display: flex;
 	flex-direction: column;
-
 `

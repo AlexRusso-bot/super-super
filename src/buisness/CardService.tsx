@@ -60,9 +60,9 @@ export const CardService: FC<CardAboutProps> = ({
 		return (
 			<Link
 				rel="noopener noreferrer"
+				style={{ height: '-webkit-fill-available' }}
 				target="_blank"
 				to={href}
-				style={{ height: '-webkit-fill-available' }}
 			>
 				<InfoCard>{content}</InfoCard>
 				{backgroundImage}

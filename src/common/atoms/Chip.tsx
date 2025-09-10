@@ -1,6 +1,6 @@
 import { Chip as MuiChip, styled, Typography } from '@mui/material'
 
-import type { ChipProps} from '@mui/material';
+import type { ChipProps } from '@mui/material'
 import type { ReactNode } from 'react'
 
 export const ChipStyled = styled(MuiChip)`
@@ -20,7 +20,7 @@ interface Props {
 	variant?: ChipProps['variant']
 }
 
-export const Chip = ({ label, color = 'primary', variant = "outlined" }: Props) => (
+export const Chip = ({ label, color = 'primary', variant = 'outlined' }: Props) => (
 	<ChipStyled
 		color={color}
 		label={<Typography variant="text_xs_regular">{label}</Typography>}

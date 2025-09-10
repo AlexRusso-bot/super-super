@@ -6,11 +6,11 @@ import { NavBar } from './NavBar'
 import { PwaInstallBanner } from './PwaInstallBanner'
 
 export const Header = memo(() => (
-		<HeaderContainer>
-			<PwaInstallBanner />
-			<NavBar />
-		</HeaderContainer>
-	))
+	<HeaderContainer>
+		<PwaInstallBanner />
+		<NavBar />
+	</HeaderContainer>
+))
 
 Header.displayName = 'Header'
 

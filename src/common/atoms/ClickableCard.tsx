@@ -2,8 +2,13 @@ import styled from '@emotion/styled'
 import { alpha, Box } from '@mui/material'
 
 export const ClickableCard = styled(Box, {
-	shouldForwardProp: prop => prop !== 'flexDirection' && prop !== 'justifyContent' && prop !== 'alignItems',
-})<{ flexDirection?: 'row' | 'column', justifyContent?: 'flex-start' | 'space-between', alignItems?: string }>`
+	shouldForwardProp: prop =>
+		prop !== 'flexDirection' && prop !== 'justifyContent' && prop !== 'alignItems',
+})<{
+	flexDirection?: 'row' | 'column'
+	justifyContent?: 'flex-start' | 'space-between'
+	alignItems?: string
+}>`
 	cursor: pointer;
 	display: flex;
 	align-items: ${({ alignItems }) => alignItems || `flex-start`};

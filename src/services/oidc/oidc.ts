@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { hasAuthParams, useAuth as useOidcAuth } from 'react-oidc-context'
 import { WebStorageStateStore } from 'oidc-client-ts'
 
-const KEYCLOAK_AUTHORITY = "https://sso.bpm.lanit/auth/realms/testing"
-const KEYCLOAK_CLIENT_ID = "super-app"
+const KEYCLOAK_AUTHORITY = 'https://sso.bpm.lanit/auth/realms/lanitbpm'
+// const KEYCLOAK_AUTHORITY = 'https://sso.bpm.lanit/auth/realms/testing'
+const KEYCLOAK_CLIENT_ID = 'super-app'
 
 export const createOidcConfig = () => ({
 	authority: `${KEYCLOAK_AUTHORITY}`,
@@ -29,10 +30,8 @@ export const useSilentSignin = () => {
 	const auth = useOidcAuth()
 	const [hasTriedSignin, setHasTriedSignin] = useState(false)
 
-
 	useEffect(() => {
 		;(async () => {
-
 			console.group('Signing in...')
 			console.log('hasAuthParams():', hasAuthParams())
 			console.log('auth:', auth)
@@ -54,7 +53,12 @@ export const useSilentSignin = () => {
 				setHasTriedSignin(true)
 			}
 		})()
-	}, [auth.activeNavigator, hasTriedSignin, auth.isAuthenticated, auth.isLoading, auth.signinRedirect])
+	}, [
+		auth.activeNavigator,
+		hasTriedSignin,
+		auth.isAuthenticated,
+		auth.isLoading,
+		auth.signinRedirect,
+		auth,
+	])
 }
-
-

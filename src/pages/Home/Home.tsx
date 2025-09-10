@@ -2,59 +2,54 @@ import { memo } from 'react'
 import { Box, styled, Typography } from '@mui/material'
 
 import { CardService, CardTask } from '@buisness'
-import { useResponsiveDisplay } from '@utils'
 
 import { getMainLinks, getServicesLinks, party } from './mockData'
 
-export const Home = memo(() => {
-	const isMobile = useResponsiveDisplay(1051)
-
-	return (
-		<PageContainer>
-			<Typography variant="header_sm_bold">Мероприятия</Typography>
-			<Box display="flex" gap={2}>
-				{party.map(item => (
-					<CardTask
-						key={item.id}
-						date={item.date}
-						desc={item.desc}
-						status={item.status}
-						statusColor=""
-						title={item.title}
-						deadline
+export const Home = memo(() => (
+	<PageContainer>
+		<Typography variant="header_sm_bold">Мероприятия</Typography>
+		<Box display="flex" gap={2}>
+			{party.map(item => (
+				<CardTask
+					key={item.id}
+					date={item.date}
+					desc={item.desc}
+					status={item.status}
+					statusColor=""
+					title={item.title}
+					deadline
+				/>
+			))}
+		</Box>
+		<Typography variant="header_sm_bold">Основные ссылки</Typography>
+		<Container>
+			{getMainLinks().map(link => (
+				<Box key={link.id} sx={{ position: 'relative', height: '100%' }}>
+					<CardService
+						backgroundImage={link.backgroundImage}
+						desc={link.desc}
+						href={link.link}
+						title={link.title}
 					/>
-				))}
-			</Box>
-			<Typography variant="header_sm_bold">Основные ссылки</Typography>
-			<Container>
-				{getMainLinks().map(link => (
-					<Box key={link.id} sx={{ position: 'relative', height: '100%' }}>
-						<CardService
-							backgroundImage={link.backgroundImage}
-							desc={link.desc}
-							href={link.link}
-							title={link.title}
-						/>
-					</Box>
-				))}
-			</Container>
-			<Typography variant="header_sm_bold">Основные Сервисы</Typography>
-			<Container>
-				{getServicesLinks().map(link => (
-					<Box key={link.id} sx={{ position: 'relative', height: '100%' }}>
-						<CardService
-							backgroundImage={link.backgroundImage}
-							desc={link.desc}
-							href={link.link}
-							icon={link.icon}
-							title={link.title}
-						/>
-					</Box>
-				))}
-			</Container>
-		</PageContainer>
-	)
-})
+				</Box>
+			))}
+		</Container>
+		<Typography variant="header_sm_bold">Основные Сервисы</Typography>
+		<Container>
+			{getServicesLinks().map(link => (
+				<Box key={link.id} sx={{ position: 'relative', height: '100%' }}>
+					<CardService
+						backgroundImage={link.backgroundImage}
+						desc={link.desc}
+						href={link.link}
+						icon={link.icon}
+						title={link.title}
+					/>
+				</Box>
+			))}
+		</Container>
+	</PageContainer>
+))
 
 Home.displayName = 'Home'
 
