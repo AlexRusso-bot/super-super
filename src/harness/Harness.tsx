@@ -4,7 +4,6 @@ import { Box } from '@mui/material'
 
 import { useResponsiveDisplay } from '@hooks'
 
-import { BottomNav } from './BottomNav'
 import { Header } from './Header'
 
 import type { ReactNode } from 'react'
@@ -20,7 +19,6 @@ export const Harness = memo(({ children }: Props) => {
 		<StyledContainer>
 			<Header />
 			<PageContext isMobile={isMobile}>{children}</PageContext>
-			<BottomNav />
 		</StyledContainer>
 	)
 })
@@ -39,5 +37,4 @@ const PageContext = styled(Box, {
 	overflow: auto;
 	padding: 0 ${({ theme, isMobile }) => (isMobile ? theme.spacing(2) : theme.spacing(6))};
 	padding-bottom: ${({ isMobile }) => (isMobile ? '64px' : '0')};
-	padding-top: ${({ theme }) => theme.spacing(3)};
 `

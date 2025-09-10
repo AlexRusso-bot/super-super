@@ -1,7 +1,6 @@
 import { memo } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { ThemeProviderWrapper } from '@atomazing-org/design-system'
-import './assets/rooms_background.png'
 
 import { CustomToaster, PwaInitializer, GlobalModals } from '@buisness'
 import { YupProvider, ErrorBoundary } from '@harness'

@@ -1,8 +1,0 @@
-export { DropZone } from './DropZone'
-export { EmptyState } from './EmptyState'
-export { Header } from './Header'
-export { Interests } from './Interests'
-export { Languages } from './Languages'
-export { Resume } from './Resume'
-export { SkillDots } from './SkillDots'
-export { Skills } from './Skills'
