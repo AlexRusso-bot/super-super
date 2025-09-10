@@ -2,13 +2,7 @@ import { useCallback } from 'react'
 
 import { useAppSelector, useAppDispatch, closeModal } from '@store'
 
-import {
-	LogoutModal,
-	PwaSuccessInstalledModal,
-	SettingsModal,
-	ConfirmDelete,
-	OpenRemoteApp,
-} from './modals'
+import { LogoutModal, PwaSuccessInstalledModal, OpenRemoteApp } from './modals'
 
 export const GlobalModals = () => {
 	const { modalType, modalProps } = useAppSelector(state => state.modal)
@@ -21,14 +15,6 @@ export const GlobalModals = () => {
 
 	if (modalType === 'logoutModal') {
 		return <LogoutModal open onClose={handleClose} />
-	}
-
-	if (modalType === 'settingsModal') {
-		return <SettingsModal open onClose={handleClose} />
-	}
-
-	if (modalType === 'confirmDelete') {
-		return <ConfirmDelete open onClose={handleClose} {...modalProps} />
 	}
 
 	if (modalType === 'remoteAppModal' && modalProps?.appId) {

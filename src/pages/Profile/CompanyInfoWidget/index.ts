@@ -1,1 +1,0 @@
-export { CompanyInfoWidget } from './CompanyInfoWidget'

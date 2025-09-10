@@ -1,1 +1,0 @@
-export { pluralizeDays } from './pluralizeDays'

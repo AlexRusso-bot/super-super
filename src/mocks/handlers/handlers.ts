@@ -2,7 +2,6 @@ import { http, HttpResponse } from 'msw'
 
 // MOCK IMPORTS
 import { mockAuth } from './mockAuth'
-import { mockPosts } from './mockPosts'
 
 const mockMainGet = http.get('/', () =>
 	// Respond with a simple text message
@@ -12,6 +11,5 @@ const mockMainGet = http.get('/', () =>
 export const handlers = [
 	mockMainGet,
 	// MOCK EXPORTS
-	...mockPosts,
 	...mockAuth,
 ]

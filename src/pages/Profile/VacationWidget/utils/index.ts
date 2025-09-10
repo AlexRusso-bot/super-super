@@ -1,1 +1,0 @@
-export { getVacationLabel } from './vacationLabel'

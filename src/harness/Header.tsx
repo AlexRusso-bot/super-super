@@ -2,28 +2,21 @@ import { memo } from 'react'
 import styled from '@emotion/styled'
 import { Box } from '@mui/material'
 
-import { useResponsiveDisplay } from '@hooks'
-
 import { NavBar } from './NavBar'
 import { PwaInstallBanner } from './PwaInstallBanner'
-import { Sidebar, SidebarButton } from './Sidebar'
 
-export const Header = memo(() => {
-	const isMobile = useResponsiveDisplay()
-	return (
+export const Header = memo(() => (
 		<HeaderContainer>
 			<PwaInstallBanner />
-			{isMobile ? <SidebarButton /> : <NavBar />}
-			<Sidebar />
+			<NavBar />
 		</HeaderContainer>
-	)
-})
+	))
 
 Header.displayName = 'Header'
 
 const HeaderContainer = styled(Box)`
 	position: sticky;
-	height: 100px;
+	height: 60px;
 	left: 0;
 	top: 0;
 	z-index: 100;

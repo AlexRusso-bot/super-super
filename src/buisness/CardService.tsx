@@ -9,7 +9,6 @@ import type { ModuleName } from '@models'
 import type { FC, ReactNode } from 'react'
 
 interface CardAboutProps {
-	icon: ReactNode
 	title: string
 	id?: ModuleName
 	desc: string
@@ -18,6 +17,7 @@ interface CardAboutProps {
 	isCustom?: boolean
 	isLarge?: boolean
 	status?: string
+	icon?: ReactNode
 }
 
 export const CardService: FC<CardAboutProps> = ({
@@ -49,7 +49,7 @@ export const CardService: FC<CardAboutProps> = ({
 		<ItemContent>
 			<Box display="flex" gap={2} justifyContent="space-between" width="100%">
 				<Typography variant={isLarge ? 'header_xl_bold' : 'text_lg_semibold'}>{title}</Typography>
-				<IconWrapper>{icon}</IconWrapper>
+				{icon && <IconWrapper>{icon}</IconWrapper>}
 			</Box>
 			<Typography variant={isLarge ? 'text_lg_regular' : 'text_sm_regular'}>{desc}</Typography>
 			{status && <Chip color={getColor()} label={status} variant="filled" />}
@@ -58,7 +58,12 @@ export const CardService: FC<CardAboutProps> = ({
 
 	if (href) {
 		return (
-			<Link rel="noopener noreferrer" target="_blank" to={href}>
+			<Link
+				rel="noopener noreferrer"
+				target="_blank"
+				to={href}
+				style={{ height: '-webkit-fill-available' }}
+			>
 				<InfoCard>{content}</InfoCard>
 				{backgroundImage}
 			</Link>
@@ -90,7 +95,6 @@ const ItemContent = styled(Box)`
 	flex-direction: column;
 	align-items: flex-start;
 	justify-content: space-between;
-
 	height: 100%;
 	gap: ${({ theme }) => theme.spacing(1)};
 `
@@ -106,12 +110,5 @@ const InfoCard = styled(Card)`
 	cursor: pointer;
 	text-decoration: none;
 	color: inherit;
-	transition: all 0.2s ease;
-
-	&:hover {
-		transform: translateY(-2px);
-		opacity: 0.8;
-	}
-
 	max-width: 100%;
 `

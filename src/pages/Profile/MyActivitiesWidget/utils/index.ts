@@ -1,1 +1,0 @@
-export { getTypeColor } from './getTypeColor'
