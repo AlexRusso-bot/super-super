@@ -111,4 +111,6 @@ const InfoCard = styled(Card)`
 	text-decoration: none;
 	color: inherit;
 	max-width: 100%;
+	box-sizing: border-box;
+	height: 100%;
 `

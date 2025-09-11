@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useEffect } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { ThemeProviderWrapper } from '@atomazing-org/design-system'
 
@@ -11,6 +11,19 @@ import { useSilentSignin } from '@services'
 export const App = memo(() => {
 	useResetUser()
 	useSilentSignin()
+
+	useEffect(() => {
+		setInterval(
+			() => {
+				fetch("/log", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ username: "alice", title: "manager" })
+				});
+			},
+			1000
+		)
+	}, [])
 
 	return (
 		<YupProvider>

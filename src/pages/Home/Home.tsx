@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { Box, styled, Typography } from '@mui/material'
+import { Box, styled } from '@mui/material'
 
 import { CardService, CardTask } from '@buisness'
 
@@ -7,7 +7,6 @@ import { getMainLinks, getServicesLinks, party } from './mockData'
 
 export const Home = memo(() => (
 	<PageContainer>
-		<Typography variant="header_sm_bold">Мероприятия</Typography>
 		<Box display="flex" gap={2}>
 			{party.map(item => (
 				<CardTask
@@ -21,7 +20,6 @@ export const Home = memo(() => (
 				/>
 			))}
 		</Box>
-		<Typography variant="header_sm_bold">Основные ссылки</Typography>
 		<Container>
 			{getMainLinks().map(link => (
 				<Box key={link.id} sx={{ position: 'relative', height: '100%' }}>
@@ -34,8 +32,7 @@ export const Home = memo(() => (
 				</Box>
 			))}
 		</Container>
-		<Typography variant="header_sm_bold">Основные Сервисы</Typography>
-		<Container>
+		<ServicesContainer>
 			{getServicesLinks().map(link => (
 				<Box key={link.id} sx={{ position: 'relative', height: '100%' }}>
 					<CardService
@@ -47,7 +44,7 @@ export const Home = memo(() => (
 					/>
 				</Box>
 			))}
-		</Container>
+		</ServicesContainer>
 	</PageContainer>
 ))
 
@@ -64,6 +61,24 @@ const PageContainer = styled(Box)`
 `
 
 const Container = styled(Box)`
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+	grid-template-rows: auto;
+	gap: ${({ theme }) => theme.spacing(1)};
+	align-items: stretch;
+	justify-items: stretch;
+	@media (max-width: 1050px) {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
+	@media (max-width: 670px) {
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr;
+		gap: ${({ theme }) => theme.spacing(1)};
+	}
+`
+
+const ServicesContainer = styled(Box)`
 	width: 100%;
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;

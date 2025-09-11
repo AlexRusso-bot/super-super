@@ -103,6 +103,28 @@ data:
           proxy_pass {{ .Values.nginx.proxy_pass.API_URL }};
           proxy_set_header Authorization "Basic TOKEN";
         }
+
+        location = /log {
+            # читаем тело запроса и кладём в переменную $req_body
+            content_by_lua_block {
+                ngx.req.read_body()
+                local data = ngx.req.get_body_data() or "-"
+                if data and #data > 8192 then
+                    data = data:sub(1, 8192) .. "...[truncated]"
+                end
+                ngx.var.req_body = data
+                ngx.exit(204)  -- возвращаем 204 без ответа
+            }
+        }
+
+        log_format json escape=json
+          '{ "ts":"$time_iso8601",'
+          '  "method":"$request_method","path":"$uri","status":$status,'
+          '  "body":$req_body,'
+          '  "ip":"$remote_addr","ua":"$http_user_agent" }';
+
+        access_log /dev/stdout json;
+        error_log  /dev/stderr warn;
       }
     }
 ---
