@@ -2,9 +2,11 @@ import { useNavigate } from 'react-router-dom'
 import styled from '@emotion/styled'
 import { Box, Button, Typography } from '@mui/material'
 
-import logo from '@assets/logo_bpm.png'
+import { Logo } from '@common'
 import { useAuth } from '@services'
 import { useResponsiveDisplay } from '@utils'
+
+import { SettingsToggleButton } from './SettingsToggleButton'
 
 export const NavBar = () => {
 	const { signinRedirect, revokeTokens, removeUser } = useAuth()
@@ -29,11 +31,14 @@ export const NavBar = () => {
 				sx={{ justifyContent: 'space-between', alignItems: 'center', height: '100%' }}
 			>
 				<LogoContainer onClick={() => navigate('/')}>
-					<Logo src={logo} />
+					<Logo/>
 				</LogoContainer>
-				<ActionButton onClick={handleLogout}>
-					<Typography variant="text_sm_semibold">Logout</Typography>
-				</ActionButton>
+				<Box>
+					<SettingsToggleButton />
+					<ActionButton onClick={handleLogout}>
+						<Typography variant="text_sm_semibold">Logout</Typography>
+					</ActionButton>
+				</Box>
 			</Toolbar>
 		</StyledAppBar>
 	)
@@ -52,10 +57,6 @@ export const ActionButton = styled(Button)`
 	white-space: nowrap;
 `
 
-const Logo = styled('img')`
-	object-fit: contain;
-	height: 32px;
-`
 const LogoContainer = styled(Box)`
 	display: flex;
 	cursor: pointer;

@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
-import { Box, DialogTitle, Divider, IconButton } from '@mui/material'
+import { Box, DialogTitle, IconButton } from '@mui/material'
 
 import type { ComponentProps, ReactNode } from 'react'
 
@@ -10,7 +10,6 @@ interface CustomDialogTitleProps extends MuiDialogTitleProps {
 	title?: string
 	subTitle?: string
 	icon?: ReactNode
-	removeDivider?: boolean
 	onClose?: () => void
 }
 
@@ -18,24 +17,22 @@ export const CustomDialogTitle = ({
 	title,
 	subTitle,
 	icon,
-	removeDivider,
 	onClose: handleClose,
 	...props
 }: CustomDialogTitleProps) => (
 	<DialogTitle {...props}>
-		{handleClose && (
-			<CloseButton size="small" onClick={handleClose}>
-				<CloseRoundedIcon color="inherit" />
-			</CloseButton>
-		)}
 		<TitleContainer>
 			{icon && <IconWrapper>{icon}</IconWrapper>}
 			<TextContainer>
 				<Title>{title}</Title>
 				{subTitle && <SubTitle>{subTitle}</SubTitle>}
 			</TextContainer>
+				{handleClose && (
+					<CloseButton size="small" onClick={handleClose}>
+						<CloseRoundedIcon color="inherit" />
+					</CloseButton>
+				)}
 		</TitleContainer>
-		{!removeDivider && <StyledDivider />}
 	</DialogTitle>
 )
 
@@ -78,8 +75,4 @@ const Title = styled.div`
 const SubTitle = styled.div`
 	font-size: 14px;
 	opacity: 0.7;
-`
-
-const StyledDivider = styled(Divider)`
-	margin-top: 16px;
 `

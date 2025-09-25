@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { hasAuthParams, useAuth as useOidcAuth } from 'react-oidc-context'
 import { WebStorageStateStore } from 'oidc-client-ts'
 
-const KEYCLOAK_AUTHORITY = 'https://sso.bpm.lanit/auth/realms/lanitbpm'
-// const KEYCLOAK_AUTHORITY = 'https://sso.bpm.lanit/auth/realms/testing'
+// const KEYCLOAK_AUTHORITY = 'https://sso.bpm.lanit/auth/realms/lanitbpm'
+const KEYCLOAK_AUTHORITY = 'https://sso.bpm.lanit/auth/realms/testing'
 const KEYCLOAK_CLIENT_ID = 'super-app'
 
 export const createOidcConfig = () => ({

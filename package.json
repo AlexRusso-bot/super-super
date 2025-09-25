@@ -28,7 +28,7 @@
 		"plop": "plop"
 	},
 	"dependencies": {
-		"@atomazing-org/design-system": "1.0.46",
+		"@atomazing-org/design-system": "1.0.52",
 		"@emotion/babel-plugin": "^11.13.5",
 		"@emotion/css": "^11.13.5",
 		"@emotion/react": "^11.14.0",

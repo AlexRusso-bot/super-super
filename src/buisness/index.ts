@@ -1,4 +1,5 @@
 export * from './GlobalModals'
+export * from './CardLink'
 export * from './CardService'
 export * from './CardTask'
 export * from './PwaInitializer'
